@@ -34,3 +34,7 @@ Le site est une vitrine : il n'y a pas de vente en ligne. Les objets se découvr
 ## Autres pages
 
 - [Mentions légales](https://chezdecosud.fr/mentions-legales.html) : éditeur du site, hébergement, données personnelles
+
+## Presse
+
+- [Déco Sud, l'adresse qui réinvente l'art de recevoir](https://www.cotemagazine.com/deco-sud-ladresse-qui-reinvente-lart-de-recevoir) : article de Côté Magazine consacré à la boutique
