@@ -1,4 +1,4 @@
-/* Déco Sud — comportements du site. Rien à modifier ici : voir donnees.js */
+/* Déco Sud - comportements du site. Rien à modifier ici : voir donnees.js */
 (function () {
   "use strict";
   var D = window.DECOSUD || { contact: {}, pieces: [] };

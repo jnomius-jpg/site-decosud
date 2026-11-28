@@ -1,5 +1,5 @@
 /* ==========================================================
-   Déco Sud — feuille de style
+   Déco Sud - feuille de style
    Les couleurs et les polices se règlent ici, dans :root.
    ========================================================== */
 
@@ -17,7 +17,7 @@
   --taupe: #5E554C;      /* texte secondaire, prix, légendes */
   --terre-cuite: #A4532F;/* accent principal : liens, boutons (4 %) */
   --argile: #C98A5E;     /* variante claire de la terre cuite (2 %) */
-  --olive-charte: #6E6B45; /* accent végétal (2 %) — nommé ainsi car --olive est déjà l'aplat vert du site */
+  --olive-charte: #6E6B45; /* accent végétal (2 %) - nommé ainsi car --olive est déjà l'aplat vert du site */
   --mediterranee: #2F5D7C; /* contre-point froid (2 %) */
   --ciel: #8FB1C4;       /* bleu clair d'ambiance (1 %) */
   --mimosa: #E9B93B;     /* étincelle, jamais pour du texte (1 % max) */
