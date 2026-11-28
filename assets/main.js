@@ -70,7 +70,9 @@
       p._teinteLabel = p.coloris ? "Coloris" : "Camaïeu";
       p._teintes = String(p.coloris || p.camaieux).split(" · ").map(function (n) {
         var j = photoOf(n);
-        return { nom: n, cols: hexOf(n), img: j, src: "", photo: j > -1 };
+        /* teintes propres à la pièce (ex. Madeira) : priment sur DECOSUD.teintes */
+        var own = p.teintes && (p.teintes[n] || p.teintes[n.toLowerCase()]);
+        return { nom: n, cols: own ? [own] : hexOf(n), img: j, src: "", photo: j > -1 };
       });
     }
   });
@@ -117,9 +119,9 @@
   /* Nuancier : une pastille par teinte (25 émaux pour La Sardine, sinon les coloris de l'objet),
      une ligne « Teinte : … » au-dessus. Plusieurs teintes possibles, un second clic retire. */
   function nuancierHTML(p) {
-    var list = p._teintes, L = p._teinteLabel;
-    return '<div class="nuancier"><p class="teinte"><span><span class="teinte-label">' + esc(L) + '\u00a0: </span><span class="teinte-name">à choisir</span></span><span class="teinte-mark">' +
-      list.length + " " + (L === "Camaïeu" ? "camaïeux" : "coloris") + (list.length > 1 ? " · choix multiple" : "") + "</span></p>" +
+    var list = p._teintes, L = p._teinteLabel, seul = list.length === 1;
+    return '<div class="nuancier"><p class="teinte"><span><span class="teinte-label">' + esc(seul ? L + " unique" : L) + '\u00a0: </span><span class="teinte-name">' + esc(seul ? list[0].nom : "à choisir") + '</span></span><span class="teinte-mark">' +
+      (seul ? "" : list.length + " " + (L === "Camaïeu" ? "camaïeux" : "coloris") + " · choix multiple") + "</span></p>" +
       '<div class="swatches" role="group" aria-label="' + esc(L === "Camaïeu" ? "Camaïeux" : "Nuancier des " + list.length + " coloris") + '">' + list.map(function (t) {
         var bg = t.cols.length > 1 ? "linear-gradient(135deg, " + t.cols[0] + " 50%, " + t.cols[1] + " 50%)" : t.cols[0];
         return '<button type="button" class="swatch" aria-pressed="false" data-teinte="' + esc(t.nom) + '" title="' + esc(t.nom) + '" aria-label="' + esc(t.nom) + (t.photo ? ", en photo" : "") + '" style="--c:' + esc(bg) + '"></button>';
@@ -136,7 +138,7 @@
     var vue2 = M && p._images[1] ? '<img class="vue2" src="' + src(p._images[1].src) + '" alt="" loading="lazy">' : "";
     var points = M && p._images.length > 1 ? '<span class="points" aria-hidden="true">' + new Array(Math.min(p._images.length, 5) + 1).join("<i></i>") + "</span>" : "";
     var visual = p._image
-      ? '<img src="' + src(vue1) + '" alt="' + esc(p.nom + ", " + p.par) + '" loading="lazy">' + vue2 + points
+      ? '<img src="' + src(vue1) + '" alt="' + esc(p.nom + ", " + p.par) + '" loading="lazy"' + (p.cadrage ? ' style="object-position:' + esc(p.cadrage) + '"' : "") + '>' + vue2 + points
       : '<div class="placeholder grain" style="background:' + (COLORS[p.couleur] || COLORS.terra) + '">' + cig() + '<span>Photo à venir</span></div>';
     return '<a class="piece reveal" data-id="' + esc(p.id) + '" data-univers="' + esc(p._univ.join(" ")) + '" href="visite.html?objet=' + encodeURIComponent(p.id) + '#demande">' +
       '<div class="zoom">' + visual + giftHTML(p) + views + '</div>' +
@@ -354,7 +356,7 @@
             ? '<div class="ask-gallery"><div class="ask-main"><img src="' + src(p._images[0].src) + '" alt="' + esc(p.nom + (p._images[0].legende ? ", " + p._images[0].legende : "")) + '">' +
               (many ? '<button type="button" class="ask-nav prev" data-step="-1" aria-label="Photo précédente">‹</button><button type="button" class="ask-nav next" data-step="1" aria-label="Photo suivante">›</button>' : "") + "</div>" +
               '<p class="ask-cap"><span>' + esc(fr(p._images[0].legende)) + '</span>' + (p._teintes ? '<button type="button" class="ask-overview" hidden>Vue d’ensemble</button>' : "") + "</p>" +
-              (many && !p._teintes ? '<div class="ask-thumbs">' + p._images.map(function (im, i) {
+              (many && (!p._teintes || p.vignettes) ? '<div class="ask-thumbs">' + p._images.map(function (im, i) {
                 return '<button type="button" aria-label="' + esc(im.legende || "Photo " + (i + 1)) + '" title="' + esc(im.legende) + '" aria-pressed="' + (i === 0) + '" data-i="' + i + '"><img src="' + src(im.src) + '" alt="" loading="lazy"></button>';
               }).join("") + "</div>" : "") + "</div>"
             : '<div class="ask-thumb">' + (p._image ? '<img src="' + src(p._image) + '" alt="">' : '<div class="placeholder grain" style="background:' + (COLORS[p.couleur] || COLORS.terra) + '">' + cig() + "</div>") + "</div>") +
@@ -463,6 +465,12 @@
       var nm = head.querySelector(".teinte-name"), mark = head.querySelector(".teinte-mark"), clr = head.querySelector(".teinte-clear");
       if (!nm) return;
       var L = current._teinteLabel, n = current._teintes.length;
+      if (n === 1) {
+        head.querySelector(".teinte-label").textContent = L + " unique : ";
+        nm.textContent = current._teintes[0].nom; mark.textContent = ""; clr.hidden = !teintes.length;
+        head.querySelectorAll(".swatch").forEach(function (b) { b.setAttribute("aria-pressed", teintes.length > 0); });
+        return;
+      }
       head.querySelector(".teinte-label").textContent = (teintes.length > 1 ? (L === "Teinte" ? "Teintes" : L === "Camaïeu" ? "Camaïeux" : L) : L) + " : ";
       nm.textContent = teintes.length ? teintes.join(", ") : "à choisir";
       if (!teintes.length || !last) mark.textContent = n + " " + (L === "Camaïeu" ? "camaïeux" : "coloris") + (n > 1 ? " · choix multiple" : "");
@@ -497,14 +505,20 @@
       var nav = e.target.closest(".ask-nav");
       var t = e.target.closest(".ask-thumbs button");
       if (!t && !nav) return;
-      var n = current._images.length;
-      var i = nav ? (shown + +nav.getAttribute("data-step") + n) % n : +t.getAttribute("data-i");
+      var n = current._images.length, i;
+      /* Flèches : avec des coloris choisis qui ont leurs photos, on ne parcourt que celles-là */
+      var pool = [];
+      if (nav && teintes.length) current._images.forEach(function (im, k) { if (im.variante && teintes.some(function (x) { return vkey(x) === vkey(im.variante); })) pool.push(k); });
+      if (nav && pool.length > 1) {
+        var at = pool.indexOf(shown), step = +nav.getAttribute("data-step");
+        i = pool[at < 0 ? (step > 0 ? 0 : pool.length - 1) : (at + step + pool.length) % pool.length];
+      } else i = nav ? (shown + +nav.getAttribute("data-step") + n) % n : +t.getAttribute("data-i");
       showImage(i);
       /* Une vignette (pas les flèches) ajoute sa variante à la demande */
       var im = current._images[i];
       if (t && im && im.variante) {
         var tt = current._teintes && current._teintes.filter(function (x) { return vkey(x.nom) === vkey(im.variante); })[0];
-        if (tt) { toggleTeinte(tt.nom, true); return; }
+        if (tt) { toggleTeinte(tt.nom, true); showImage(i); return; }
         var opt = [].filter.call(details.querySelectorAll(".opt"), function (b) { return vkey(b.getAttribute("data-val")) === vkey(im.variante); })[0];
         if (opt) addOpt(opt.getAttribute("data-key"), opt.getAttribute("data-val"));
         else addOpt("Modèle souhaité", im.variante);

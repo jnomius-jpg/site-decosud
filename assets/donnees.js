@@ -93,7 +93,7 @@ window.DECOSUD = {
   */
   pieces: [
     /* Noël */
-    { id: "creche-resine",    univers: "noel", nom: "Crèche complète en résine",   par: "Aspect bois blanchi & détails dorés", image: "assets/img/creche-resine.jpg", coupDeCoeur: 5,
+    { id: "creche-resine",    univers: "noel", nom: "Crèche complète en résine",   par: "Aspect bois blanchi & détails dorés", image: "assets/img/creche-resine.jpg", coupDeCoeur: 6,
       formats: "Ensemble complet (7 pièces)", tarif: "109 €",
       description: "Crèche en résine à l'aspect bois sculpté, rehaussée de touches dorées. Réunit Marie, Joseph, l'enfant Jésus, l'ange et les trois Rois mages." },
     { id: "sapin-perles",     univers: "noel", nom: "Suspension sapin en perles",  par: "Brodé à la main",                     image: "assets/img/sapin-perles.jpg",
@@ -150,10 +150,10 @@ window.DECOSUD = {
     { id: "verres-piano",     univers: "arts-de-la-table", nom: "Verres Piano",              par: "Véritable cristallin · Eau & Vin", image: "assets/img/verres-piano.jpg",
       formats: "Verre à eau · Verre à vin", tarif: "9 € pièce",
       description: "Verres à eau et à vin en véritable cristallin, à la silhouette fine et intemporelle." },
-    { id: "plat-poisson",     univers: "arts-de-la-table", nom: "Plat ovale Poisson",        par: "Céramique blanche en relief",      image: "assets/img/plat-poisson.jpg", coupDeCoeur: 3,
+    { id: "plat-poisson",     univers: "arts-de-la-table", nom: "Plat ovale Poisson",        par: "Céramique blanche en relief",      image: "assets/img/plat-poisson.jpg", coupDeCoeur: 4,
       tarif: "42 €",
       description: "Grand plat de service ovale en céramique émaillée blanche, délicatement sculpté d'un motif poisson en relief." },
-    { id: "carafe-verre",     univers: "arts-de-la-table", nom: "Carafe en verre recyclé",   par: "Verre côtelé teinté olive",        image: "assets/img/carafe-verre-recycle.jpg", coupDeCoeur: 4,
+    { id: "carafe-verre",     univers: "arts-de-la-table", nom: "Carafe en verre recyclé",   par: "Verre côtelé teinté olive",        image: "assets/img/carafe-verre-recycle.jpg", coupDeCoeur: 5,
       formatsTarifs: "Petit modèle (28 €) · Grand modèle (32 €)",
       description: "Pichet en verre recyclé côtelé à col festonné, aussi juste en carafe à table qu'en vase de saison." },
     { id: "verres-bord-dore", univers: ["arts-de-la-table", "noel"], cadeau: true, nom: "Série de verres à bord doré", par: "Verre fin & liseré doré · 3 formats", image: "assets/img/Serie de verre bord dore.jpeg",
@@ -195,7 +195,7 @@ window.DECOSUD = {
       images: [ { src: "assets/img/Théière verte ouverte.jpeg", legende: "Vue ouverte avec filtre inox", variante: false } ],
       tarif: "32 €",
       description: "Grande théière en grès vert mat aux lignes droites, dotée d'un couvercle en céramique claire et d'un filtre amovible en acier inoxydable intégré. Contenance 1 L." },
-    { id: "carafe-rayures", univers: "arts-de-la-table", nom: "Carafe en céramique à rayures", par: "Céramique émaillée craquelée · Rayures brunes & ocre", image: "assets/img/carafe lignes.jpeg", coupDeCoeur: 6,
+    { id: "carafe-rayures", univers: "arts-de-la-table", nom: "Carafe en céramique à rayures", par: "Céramique émaillée craquelée · Rayures brunes & ocre", image: "assets/img/carafe lignes.jpeg", coupDeCoeur: 7,
       tarif: "54 €",
       description: "Carafe généreuse en céramique émaillée à l'effet craquelé et finement moucheté, rythmée de rayures verticales brunes et ocre peintes à la main. Aussi belle sur une table d'été que détournée en vase." },
     { id: "poissons-dori", univers: "arts-de-la-table", nom: "Collection « Dori », poissons en grès émaillé", par: "Grès émaillé bleu profond & vert céladon · 4 formats", image: "assets/img/Poisson en grès.jpeg",
@@ -470,16 +470,61 @@ window.DECOSUD = {
     { id: "vase-ananas", univers: "objets-de-decoration", nom: "Vase ananas en verre teinté", par: "Verre épais moulé · Dégradé vert mousse & fumé · H. 20 cm ou 24 cm",
       image: { src: "assets/img/Vase ananas duo.jpeg", legende: "Duo grand et petit modèle", variante: false },
       images: [
-        { src: "assets/img/ananas PM.jpeg", legende: "Petit modèle, H. 20 cm", variante: "Petit modèle — PM, H. 20 cm (29 €)" },
-        { src: "assets/img/ananas GM.jpeg", legende: "Grand modèle, H. 24 cm", variante: "Grand modèle — GM, H. 24 cm (39 €)" }
+        { src: "assets/img/ananas PM.jpeg", legende: "Petit modèle, H. 20 cm", variante: "Petit modèle - PM, H. 20 cm (29 €)" },
+        { src: "assets/img/ananas GM.jpeg", legende: "Grand modèle, H. 24 cm", variante: "Grand modèle - GM, H. 24 cm (39 €)" }
       ],
-      formatsTarifs: "Petit modèle — PM, H. 20 cm (29 €) · Grand modèle — GM, H. 24 cm (39 €)", tarif: "À partir de 29 €",
+      formatsTarifs: "Petit modèle - PM, H. 20 cm (29 €) · Grand modèle - GM, H. 24 cm (39 €)", tarif: "À partir de 29 €",
       description: "Vase sculptural en verre épais moulé façonné en silhouette d'ananas, avec un travail d'écailles facettées qui accrochent la lumière et un col découpé en couronne. Sa teinte nuancée mêle le vert mousse profond à des reflets fumés et ambrés. Décliné en deux hauteurs (20 cm et 24 cm) à exposer seul, garni de quelques tiges séchées ou en duo." },
     { id: "vase-lotus", univers: "objets-de-decoration", nom: "Vase sculptural « Lotus » en céramique", par: "Céramique émaillée ivoire nacré · Reliefs floraux · H. 34 × Ø 27 cm",
       image: "assets/img/Vase lotus.jpeg", tarif: "159 €",
       description: "Vase sculptural en céramique habillé d'un émail blanc ivoire aux reflets subtilement nacrés, animé sur tout son pourtour de tiges organiques et de capsules de lotus modelées en haut-relief. Avec son col ondulant et ses proportions généreuses (34 cm de hauteur pour 27 cm de diamètre extérieur), cette pièce maîtresse habille une console, un bout de canapé ou un centre de table, seule comme accompagnée de branchages séchés." },
     { id: "photophore-givre-dore", univers: ["matieres-et-lumieres", "noel"], cadeau: true, nom: "Photophore en verre givré & feuillage doré", par: "Verre texturé céladon · Nervures dorées en relief",
       image: "assets/img/Photophore givre dore.jpeg", tarif: "12 €",
-      description: "Photophore cylindrique en verre texturé subtilement givré aux nuances vert céladon, parcouru de nervures végétales dorées en relief et souligné d'un fin liseré or sur le buvant. Une fois éclairé d'une bougie chauffe-plat, son grain sablé filtre la flamme pour diffuser une lueur douce et chaleureuse sur une table de fête comme sur une console." }
+      description: "Photophore cylindrique en verre texturé subtilement givré aux nuances vert céladon, parcouru de nervures végétales dorées en relief et souligné d'un fin liseré or sur le buvant. Une fois éclairé d'une bougie chauffe-plat, son grain sablé filtre la flamme pour diffuser une lueur douce et chaleureuse sur une table de fête comme sur une console." },
+    /* Lot du 28/11 : n° 69 à 75 · gamme Madeira (teintes calibrées propres à la gamme) et lampe Arbuscule */
+    { id: "madeira-assiettes", univers: "arts-de-la-table", nom: "Service d'assiettes « Madeira » en grès émaillé", par: "Grès émaillé réactif · 3 formats · 3 coloris à mixer",
+      image: { src: "assets/img/Madeira assiettes melange.jpeg", legende: "Vue d'ensemble, les 3 coloris panachés", variante: false },
+      images: [
+        { src: "assets/img/Madeira assiettes bleu.jpeg", legende: "Coloris bleu", variante: "Bleu" },
+        { src: "assets/img/Madeira assiettes creme.jpeg", legende: "Coloris crème", variante: "Crème" },
+        { src: "assets/img/Madeira assiettes gris.jpeg", legende: "Coloris gris", variante: "Gris" }
+      ],
+      coloris: "Bleu · Crème · Gris", teintes: { "Bleu": "#76C3BC", "Gris": "#8C8F8E", "Crème": "#EAE2CE" },
+      formatsTarifs: "Assiette dessert (15 €) · Assiette pasta / creuse (16 €) · Assiette plate (17 €)", tarif: "À partir de 15 €",
+      description: "Service de table en grès émaillé de la gamme Madeira, habillé d'un émail réactif subtilement craquelé aux bordures nuancées et mouchetées qui rend chaque pièce singulière. Décliné en trois formats (assiette à dessert, assiette creuse à pâtes et assiette plate) et trois teintes minérales (bleu céladon, crème et gris) pensées pour être coordonnées ou librement panachées à table." },
+    { id: "madeira-bols", univers: "arts-de-la-table", nom: "Bols « Madeira » en grès émaillé", par: "Grès émaillé réactif · 4 tailles (3 en crème) · 3 coloris à mixer",
+      image: { src: "assets/img/Madeira bols bleu emboites.jpeg", legende: "Bleu, emboîtés", variante: "Bleu" },
+      images: [
+        { src: "assets/img/Madeira bols bleu profil.jpeg", legende: "Bleu, les 4 tailles de profil", variante: "Bleu" },
+        { src: "assets/img/Madeira bols bleu dessus.jpeg", legende: "Bleu, vue de dessus", variante: "Bleu" },
+        { src: "assets/img/Madeira bols gris emboites.jpeg", legende: "Gris, emboîtés", variante: "Gris" },
+        { src: "assets/img/Madeira bols gris profil.jpeg", legende: "Gris, de profil", variante: "Gris" },
+        { src: "assets/img/Madeira bols gris dessus.jpeg", legende: "Gris, vue de dessus", variante: "Gris" },
+        { src: "assets/img/Madeira bols creme emboites.jpeg", legende: "Crème, emboîtés", variante: "Crème" },
+        { src: "assets/img/Madeira bols creme dessus.jpeg", legende: "Crème, les 3 tailles vues de dessus", variante: "Crème" }
+      ],
+      coloris: "Bleu · Gris · Crème", teintes: { "Bleu": "#76C3BC", "Gris": "#8C8F8E", "Crème": "#EAE2CE" },
+      formatsTarifs: "Mini bol / coupelle - Ø 6,5 cm (6 €, bleu ou gris uniquement) · Petit bol - Ø 9 cm (7,50 €) · Bol moyen - Ø 11 cm (10 €) · Grand bol - Ø 14 cm (16 €)", tarif: "À partir de 6 €",
+      description: "Bols gigognes en grès émaillé de la gamme Madeira, habillés d'un émail réactif subtilement craquelé aux bordures nuancées et mouchetées qui rend chaque pièce singulière. Déclinés en quatre diamètres, de la petite coupelle de 6,5 cm au grand bol de 14 cm, et trois teintes minérales à panacher (bleu céladon, gris et crème, ce dernier étant proposé uniquement dans les trois plus grands formats de 9, 11 et 14 cm)." },
+    { id: "madeira-mug", univers: "arts-de-la-table", nom: "Mug « Madeira » en grès émaillé", par: "Grès émaillé réactif · Anse galbée · 3 coloris à mixer",
+      image: { src: "assets/img/Madeira mugs.jpeg", legende: "Les 3 coloris : bleu, gris et crème", variante: false },
+      coloris: "Bleu · Gris · Crème", teintes: { "Bleu": "#76C3BC", "Gris": "#8C8F8E", "Crème": "#EAE2CE" }, tarif: "14 € pièce",
+      description: "Mug en grès émaillé de la gamme Madeira, habillé d'un émail réactif subtilement craquelé aux bordures nuancées et mouchetées, posé sur un petit pied en terre brute et doté d'une anse galbée à volute. Décliné dans les trois teintes minérales de la collection (bleu céladon, gris et crème), à assortir ou panacher pour le thé comme pour le café." },
+    { id: "madeira-saladier", univers: "arts-de-la-table", nom: "Saladier « Madeira » en grès émaillé", par: "Grès émaillé réactif · Ø 44 × H. 12 cm · 3 coloris à mixer",
+      image: { src: "assets/img/Madeira saladiers.jpeg", legende: "Les 3 coloris empilés : crème, gris et bleu", variante: false },
+      coloris: "Bleu · Gris · Crème", teintes: { "Bleu": "#76C3BC", "Gris": "#8C8F8E", "Crème": "#EAE2CE" }, tarif: "48 € pièce",
+      description: "Grand saladier en grès émaillé de la gamme Madeira (Ø 44 × H. 12 cm), habillé d'un émail réactif subtilement craquelé aux bordures nuancées et mouchetées et monté sur un petit pied en terre brute. Ses lignes amples et équilibrées mettent en valeur les salades composées, fruits de saison ou plats à partager, dans les trois teintes minérales de la collection à assortir ou panacher." },
+    { id: "madeira-carafe", univers: "arts-de-la-table", nom: "Carafe « Madeira » en grès émaillé", par: "Grès émaillé réactif · Bec verseur & anse galbée · Coloris gris",
+      image: { src: "assets/img/Madeira carafe gris.jpeg", legende: "Coloris gris", variante: false },
+      coloris: "Gris", teintes: { "Bleu": "#76C3BC", "Gris": "#8C8F8E", "Crème": "#EAE2CE" }, tarif: "48 € pièce",
+      description: "Carafe en grès émaillé de la gamme Madeira, habillée de l'émail gris réactif subtilement craquelé aux bordures mouchetées et posée sur un talon de terre brute. Sa silhouette généreuse, prolongée d'un large bec verseur et d'une anse galbée, accompagne aussi bien le service de l'eau à table qu'un bouquet de saison, proposée uniquement en coloris gris." },
+    { id: "madeira-plat-rectangulaire", univers: "arts-de-la-table", nom: "Plat de service rectangulaire « Madeira » en grès émaillé", par: "Grès émaillé réactif · 3 formats · Bleu, gris ou crème",
+      image: { src: "assets/img/Madeira plats rectangulaires.jpeg", legende: "Les 3 formats emboîtés : grand en gris, moyen en crème, petit en bleu", variante: false },
+      coloris: "Bleu · Gris · Crème", teintes: { "Bleu": "#76C3BC", "Gris": "#8C8F8E", "Crème": "#EAE2CE" },
+      formatsTarifs: "Petit format - 27 × 10,5 cm (21 €) · Format moyen - 33 × 17 cm (34 €) · Grand format - 34,5 × 24 cm (52 €, bleu ou gris uniquement)", tarif: "À partir de 21 €",
+      description: "Plat de service rectangulaire en grès émaillé de la gamme Madeira, habillé d'un émail réactif subtilement craquelé aux bordures nuancées et mouchetées qui rend chaque pièce singulière. Décliné en trois formats complémentaires, du plat allongé de 27 × 10,5 cm pour les mises en bouche au grand plat de présentation de 34,5 × 24 cm, et trois teintes minérales à panacher (bleu céladon, gris et crème, ce dernier étant proposé uniquement dans les formats petit et moyen)." },
+    { id: "lampe-arbuscule", univers: ["matieres-et-lumieres", "objets-de-decoration"], coupDeCoeur: 3, nom: "Lampe à poser « Arbuscule » en résine", par: "Résine texturée ivoire · Lumière diffuse · Pièce sculpturale",
+      image: "assets/img/Lampe Arbuscule.jpeg", tarif: "85 €",
+      description: "Lampe à poser sculpturale en résine texturée blanc ivoire, inspirée d'une concrétion marine ou d'un bouquet de coraux tubulaires finement striés. Une fois allumée, sa matière translucide filtre l'ampoule de l'intérieur pour diffuser une lumière chaude, ambrée et enveloppante, créant un point focal poétique sur une console, une bibliothèque ou une table de chevet." }
   ]
 };
