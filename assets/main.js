@@ -505,8 +505,14 @@
       var nav = e.target.closest(".ask-nav");
       var t = e.target.closest(".ask-thumbs button");
       if (!t && !nav) return;
-      var n = current._images.length;
-      var i = nav ? (shown + +nav.getAttribute("data-step") + n) % n : +t.getAttribute("data-i");
+      var n = current._images.length, i;
+      /* Flèches : avec des coloris choisis qui ont leurs photos, on ne parcourt que celles-là */
+      var pool = [];
+      if (nav && teintes.length) current._images.forEach(function (im, k) { if (im.variante && teintes.some(function (x) { return vkey(x) === vkey(im.variante); })) pool.push(k); });
+      if (nav && pool.length > 1) {
+        var at = pool.indexOf(shown), step = +nav.getAttribute("data-step");
+        i = pool[at < 0 ? (step > 0 ? 0 : pool.length - 1) : (at + step + pool.length) % pool.length];
+      } else i = nav ? (shown + +nav.getAttribute("data-step") + n) % n : +t.getAttribute("data-i");
       showImage(i);
       /* Une vignette (pas les flèches) ajoute sa variante à la demande */
       var im = current._images[i];

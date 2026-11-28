@@ -76,7 +76,6 @@ window.DECOSUD = {
        Un clic sur la vignette écrit « Modèle souhaité : Lune noire » dans le message.
        Pour une simple vue (intérieur, détail) : ajouter variante: false.
        La photo principale peut aussi s'écrire ainsi : image: { src: "…", legende: "…" }.
-     - cadrage : facultatif, recentre la photo de la carte quand elle est en largeur (ex. "8% 50%").
      - couleur : couleur de la cigale de remplacement (terra, cobalt, ocre, olive).
      - coupDeCoeur : 1, 2, 3… = l'objet apparaît aussi sur la page d'accueil, dans cet ordre.
      - cadeau : true = badge « Idée cadeau » avec un petit nœud rouge (sur la carte et dans le volet).
@@ -489,22 +488,21 @@ window.DECOSUD = {
         { src: "assets/img/Madeira assiettes bleu.jpeg", legende: "Coloris bleu", variante: "Bleu" },
         { src: "assets/img/Madeira assiettes creme.jpeg", legende: "Coloris crème", variante: "Crème" },
         { src: "assets/img/Madeira assiettes gris.jpeg", legende: "Coloris gris", variante: "Gris" }
-      ], vignettes: true,
+      ],
       coloris: "Bleu · Crème · Gris", teintes: { "Bleu": "#76C3BC", "Gris": "#8C8F8E", "Crème": "#EAE2CE" },
       formatsTarifs: "Assiette dessert (15 €) · Assiette pasta / creuse (16 €) · Assiette plate (17 €)", tarif: "À partir de 15 €",
       description: "Service de table en grès émaillé de la gamme Madeira, habillé d'un émail réactif subtilement craquelé aux bordures nuancées et mouchetées qui rend chaque pièce singulière. Décliné en trois formats (assiette à dessert, assiette creuse à pâtes et assiette plate) et trois teintes minérales (bleu céladon, crème et gris) pensées pour être coordonnées ou librement panachées à table." },
     { id: "madeira-bols", univers: "arts-de-la-table", nom: "Bols « Madeira » en grès émaillé", par: "Grès émaillé réactif · 4 tailles (3 en crème) · 3 coloris à mixer",
-      image: { src: "assets/img/Madeira bols bleu profil.jpeg", legende: "Bleu, les 4 tailles de profil", variante: "Bleu" },
-      cadrage: "8% 50%", /* photo en largeur : la carte (portrait) garde les bols de gauche */
+      image: { src: "assets/img/Madeira bols bleu emboites.jpeg", legende: "Bleu, emboîtés", variante: "Bleu" },
       images: [
+        { src: "assets/img/Madeira bols bleu profil.jpeg", legende: "Bleu, les 4 tailles de profil", variante: "Bleu" },
         { src: "assets/img/Madeira bols bleu dessus.jpeg", legende: "Bleu, vue de dessus", variante: "Bleu" },
-        { src: "assets/img/Madeira bols bleu emboites.jpeg", legende: "Bleu, emboîtés", variante: "Bleu" },
+        { src: "assets/img/Madeira bols gris emboites.jpeg", legende: "Gris, emboîtés", variante: "Gris" },
         { src: "assets/img/Madeira bols gris profil.jpeg", legende: "Gris, de profil", variante: "Gris" },
         { src: "assets/img/Madeira bols gris dessus.jpeg", legende: "Gris, vue de dessus", variante: "Gris" },
-        { src: "assets/img/Madeira bols gris emboites.jpeg", legende: "Gris, emboîtés", variante: "Gris" },
-        { src: "assets/img/Madeira bols creme dessus.jpeg", legende: "Crème, les 3 tailles vues de dessus", variante: "Crème" },
-        { src: "assets/img/Madeira bols creme emboites.jpeg", legende: "Crème, emboîtés", variante: "Crème" }
-      ], vignettes: true,
+        { src: "assets/img/Madeira bols creme emboites.jpeg", legende: "Crème, emboîtés", variante: "Crème" },
+        { src: "assets/img/Madeira bols creme dessus.jpeg", legende: "Crème, les 3 tailles vues de dessus", variante: "Crème" }
+      ],
       coloris: "Bleu · Gris · Crème", teintes: { "Bleu": "#76C3BC", "Gris": "#8C8F8E", "Crème": "#EAE2CE" },
       formatsTarifs: "Mini bol / coupelle - Ø 6,5 cm (6 €, bleu ou gris uniquement) · Petit bol - Ø 9 cm (7,50 €) · Bol moyen - Ø 11 cm (10 €) · Grand bol - Ø 14 cm (16 €)", tarif: "À partir de 6 €",
       description: "Bols gigognes en grès émaillé de la gamme Madeira, habillés d'un émail réactif subtilement craquelé aux bordures nuancées et mouchetées qui rend chaque pièce singulière. Déclinés en quatre diamètres, de la petite coupelle de 6,5 cm au grand bol de 14 cm, et trois teintes minérales à panacher (bleu céladon, gris et crème, ce dernier étant proposé uniquement dans les trois plus grands formats de 9, 11 et 14 cm)." },
