@@ -430,13 +430,20 @@
       if (cap) cap.textContent = fr(legende);
       main.alt = current.nom + (legende ? ", " + legende : "");
       if (main.getAttribute("src") === url) return;
+      /* La nouvelle photo est chargée et décodée en coulisse avant d'être affichée :
+         pas d'image à moitié dessinée pendant le fondu (Safari iPhone). */
+      var token = (setMain.n = (setMain.n || 0) + 1);
       main.classList.add("fading");
-      setTimeout(function () {
-        var done = function () { main.classList.remove("fading"); };
-        main.onload = done; main.onerror = done;
+      var pre = new Image();
+      var ready = new Promise(function (ok) {
+        pre.onload = pre.onerror = function () { (pre.decode ? pre.decode() : Promise.resolve()).then(ok, ok); };
+      });
+      pre.src = url;
+      Promise.all([ready, new Promise(function (ok) { setTimeout(ok, 250); })]).then(function () {
+        if (token !== setMain.n || !main.isConnected) return;
         main.src = url;
-        if (main.complete) done();
-      }, 250);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { if (token === setMain.n) main.classList.remove("fading"); }); });
+      });
     };
     var showImage = function (i) {
       var im = current._images[i];

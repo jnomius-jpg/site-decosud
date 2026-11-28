@@ -500,7 +500,9 @@ body::before {
   .saison-img { aspect-ratio: 4 / 4.2; }
   .saison-img figcaption { left: 18px; bottom: 12px; font-size: 3.2rem; }
   .saison-txt { padding: 26px 12px 14px; }
-  .saison-txt .cig { margin-bottom: 14px; }
+  .saison-txt { justify-content: flex-start; }
+  .saison-txt > * { flex-shrink: 0; }
+  .saison-txt .cig { margin: 4px 0 14px; }
   .saison-txt p { margin-bottom: 22px; }
   .saison-close { top: 26px; right: 26px; width: 32px; height: 32px; border-radius: 50%; background: var(--lin); opacity: .92; font-size: 22px; }
 }
