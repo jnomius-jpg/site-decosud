@@ -129,7 +129,16 @@
   }
   /* Charte couleurs : vues grille étalonnées, ordre et tuiles d'ambiance (assets/grille.js, généré par outils/ordonner_grille.py) */
   var G = window.DECOSUD_GRILLE || null;
-  function pieceHTML(p, grille) {
+  /* Coups de cœur : pastille cigale ; un clic affiche le nom, le mot sur la pièce et le prix */
+  function chanteHTML(p) {
+    var price = priceOf(p);
+    return '<span class="chante" role="button" tabindex="0" aria-expanded="false" aria-label="' + esc("En savoir plus sur " + fr(p.nom)) + '">' + cig() + '</span>' +
+      '<span class="mot"><span class="mot-nom">' + esc(fr(p.nom)) + '</span>' +
+      (p.description ? '<span class="mot-txt">' + esc(fr(p.description)) + '</span>' : '') +
+      (price ? '<span class="mot-prix">' + esc(fr(price)) + '</span>' : '') +
+      '<span class="mot-ask">Se renseigner</span></span>';
+  }
+  function pieceHTML(p, grille, coups) {
     if (p.attente) return waitHTML(p);
     var price = priceOf(p);
     var views = p._images.length > 1 && !p.nuancier ? '<span class="views" aria-label="' + p._images.length + ' photos">' + p._images.length + " vues</span>" : "";
@@ -141,7 +150,7 @@
       ? '<img src="' + src(vue1) + '" alt="' + esc(p.nom + ", " + p.par) + '" loading="lazy"' + (p.cadrage ? ' style="object-position:' + esc(p.cadrage) + '"' : "") + '>' + vue2 + points
       : '<div class="placeholder grain" style="background:' + (COLORS[p.couleur] || COLORS.terra) + '">' + cig() + '<span>Photo à venir</span></div>';
     return '<a class="piece reveal" data-id="' + esc(p.id) + '" data-univers="' + esc(p._univ.join(" ")) + '" href="visite.html?objet=' + encodeURIComponent(p.id) + '#demande">' +
-      '<div class="zoom">' + visual + giftHTML(p) + views + '</div>' +
+      '<div class="zoom">' + visual + giftHTML(p) + views + (coups ? chanteHTML(p) : '') + '</div>' +
       '<div class="cap"><p class="name">' + esc(fr(p.nom)) + '</p>' +
       '<p class="by">' + esc(fr(p.par)) + '</p>' +
       (price ? '<p class="price">' + esc(fr(price)) + "</p>" : "") +
@@ -152,7 +161,7 @@
     if (coups) {
       el.innerHTML = D.pieces.filter(function (p) { return p.coupDeCoeur && !p.attente; })
         .sort(function (a, b) { return (+a.coupDeCoeur || 99) - (+b.coupDeCoeur || 99); })
-        .map(function (p) { return pieceHTML(p); }).join("");
+        .map(function (p) { return pieceHTML(p, false, true); }).join("");
       return;
     }
     /* Guides : data-pieces="ids:verres-piano,nappe-monza" = ces pièces-là, dans cet ordre */
@@ -196,10 +205,16 @@
     filterBar.innerHTML = [{ id: "", nom: "Tout" }].concat(univers).map(function (u) {
       return '<button type="button" data-u="' + esc(u.id) + '" aria-pressed="false">' + esc(u.nom) + '<span class="count">' + countOf(u.id) + "</span></button>";
     }).join("");
+    /* Smartphone : on n'affiche que l'univers en cours ; un toucher déplie la liste */
+    filterBar.insertAdjacentHTML("afterbegin", '<button type="button" class="f-cur" aria-expanded="false"><span class="f-nom">Tout</span><span class="f-chev" aria-hidden="true"></span></button>');
+    var fCur = filterBar.querySelector(".f-cur");
     var applyFilter = function () {
       var id = decodeURIComponent(location.hash.slice(1));
       if (!univers.some(function (u) { return u.id === id; })) id = "";
-      filterBar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-u") === id); });
+      filterBar.querySelectorAll("button[data-u]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-u") === id); });
+      var cur = univers.filter(function (u) { return u.id === id; })[0];
+      fCur.querySelector(".f-nom").textContent = cur ? cur.nom : "Tout";
+      filterBar.classList.remove("open"); fCur.setAttribute("aria-expanded", "false");
       var shown = 0;
       document.querySelectorAll('[data-pieces="all"] .piece').forEach(function (el) {
         var ok = !id || (el.getAttribute("data-univers") || "").split(" ").indexOf(id) > -1;
@@ -225,6 +240,7 @@
     filterBar.addEventListener("click", function (e) {
       var b = e.target.closest("button");
       if (!b) return;
+      if (b === fCur) { var o = filterBar.classList.toggle("open"); fCur.setAttribute("aria-expanded", o ? "true" : "false"); return; }
       var id = b.getAttribute("data-u");
       if (history.replaceState) history.replaceState(null, "", id ? "#" + id : location.pathname + location.search);
       applyFilter();
@@ -554,6 +570,20 @@
       sendForm(askForm, extra, function () { askForm.hidden = true; intro.hidden = true; done.hidden = false; });
     });
     var byId = function (id) { return D.pieces.filter(function (p) { return p.id === id; })[0]; };
+    /* Pastille cigale : un clic affiche le texte sur la photo, sans ouvrir le volet */
+    var toggleMot = function (pin) {
+      var piece = pin.closest(".piece"), open = !piece.classList.contains("mot-open");
+      document.querySelectorAll(".piece.mot-open").forEach(function (x) { x.classList.remove("mot-open"); x.querySelector(".chante").setAttribute("aria-expanded", "false"); });
+      if (open) { piece.classList.add("mot-open"); pin.setAttribute("aria-expanded", "true"); }
+    };
+    document.addEventListener("click", function (e) {
+      var pin = e.target.closest(".chante");
+      if (pin) { e.preventDefault(); e.stopPropagation(); toggleMot(pin); }
+    }, true);
+    document.addEventListener("keydown", function (e) {
+      var pin = e.target.closest && e.target.closest(".chante");
+      if (pin && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); toggleMot(pin); }
+    }, true);
     document.addEventListener("click", function (e) {
       var a = e.target.closest("a.piece, [data-ask]");
       if (!a) return;
