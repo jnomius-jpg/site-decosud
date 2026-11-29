@@ -208,7 +208,7 @@ a:hover .placeholder { transform: scale(1.03); }
 .manifeste .panel { background: var(--cobalt); color: var(--creme); display: flex; flex-direction: column; justify-content: center; padding: clamp(48px, 7vw, 120px); }
 .manifeste .eyebrow { color: var(--creme); opacity: .85; text-align: center; margin-bottom: clamp(32px, 5vw, 64px); }
 .manifeste blockquote { margin: 0 auto; max-width: 36ch; font-family: var(--serif); font-size: 1.15rem; line-height: 1.65; font-weight: 400; }
-.manifeste blockquote em { color: var(--ocre); }
+.manifeste blockquote em { color: #fff; font-style: normal; font-weight: 600; }
 .manifeste blockquote p { margin: 0; }
 .manifeste blockquote p + p { margin-top: 1em; }
 .manifeste blockquote .insecable { white-space: nowrap; }
