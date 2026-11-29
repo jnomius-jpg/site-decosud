@@ -84,27 +84,6 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
-  /* Jour / nuit : la boutique « s'allume ». Les images qui ont une version de nuit la portent en data-nuit. */
-  var bar = document.querySelector(".header .bar");
-  if (bar) {
-    var jn = document.createElement("button");
-    jn.type = "button"; jn.className = "jn"; jn.setAttribute("aria-pressed", "false");
-    jn.innerHTML = '<span class="jn-l">Jour</span><span class="jn-track" aria-hidden="true"><span class="jn-dot"></span></span><span class="jn-l">Nuit</span>';
-    jn.setAttribute("aria-label", "Passer la boutique en version nuit");
-    bar.insertBefore(jn, bar.querySelector(".menu-btn"));
-    var setNuit = function (on) {
-      document.documentElement.classList.toggle("nuit", on);
-      jn.setAttribute("aria-pressed", on ? "true" : "false");
-      document.querySelectorAll("img[data-nuit]").forEach(function (im) {
-        if (!im.dataset.jour) im.dataset.jour = im.getAttribute("src");
-        im.src = on ? im.dataset.nuit : im.dataset.jour;
-      });
-      try { localStorage.setItem("decosud-nuit", on ? "1" : "0"); } catch (e) {}
-    };
-    var saved = null; try { saved = localStorage.getItem("decosud-nuit"); } catch (e) {}
-    if (saved === "1") setNuit(true);
-    jn.addEventListener("click", function () { setNuit(!document.documentElement.classList.contains("nuit")); });
-  }
   var menuBtn = document.querySelector(".menu-btn");
   if (menuBtn) {
     menuBtn.addEventListener("click", function () {
@@ -159,7 +138,7 @@
     var vue2 = M && p._images[1] ? '<img class="vue2" src="' + src(p._images[1].src) + '" alt="" loading="lazy">' : "";
     var points = M && p._images.length > 1 ? '<span class="points" aria-hidden="true">' + new Array(Math.min(p._images.length, 5) + 1).join("<i></i>") + "</span>" : "";
     var visual = p._image
-      ? '<img src="' + src(vue1) + '" alt="' + esc(p.nom + ", " + p.par) + '" loading="lazy"' + (p.cadrage ? ' style="object-position:' + esc(p.cadrage) + '"' : "") + '>' + vue2 + points
+      ? '<img src="' + src(vue1) + '" alt="' + esc(p.nom + ", " + p.par) + '" loading="lazy"' + (p.nuit ? ' data-nuit="' + src(p.nuit) + '" data-jour="' + src(vue1) + '"' : '') + (p.cadrage ? ' style="object-position:' + esc(p.cadrage) + '"' : "") + '>' + vue2 + points
       : '<div class="placeholder grain" style="background:' + (COLORS[p.couleur] || COLORS.terra) + '">' + cig() + '<span>Photo à venir</span></div>';
     return '<a class="piece reveal" data-id="' + esc(p.id) + '" data-univers="' + esc(p._univ.join(" ")) + '" href="visite.html?objet=' + encodeURIComponent(p.id) + '#demande">' +
       '<div class="zoom">' + visual + giftHTML(p) + views + (p.coupDeCoeur ? '<span class="chante" role="button" tabindex="0" aria-expanded="false" aria-label="Pourquoi cette pièce chante">' + cig() + '</span>' + (p.description ? '<span class="mot"><span class="mot-txt">' + esc(fr(p.description)) + '</span><span class="mot-ask">Se renseigner</span></span>' : '') : '') + '</div>' +
@@ -217,9 +196,28 @@
     filterBar.innerHTML = [{ id: "", nom: "Tout" }].concat(univers).map(function (u) {
       return '<button type="button" data-u="' + esc(u.id) + '" aria-pressed="false">' + esc(u.nom) + '<span class="count">' + countOf(u.id) + "</span></button>";
     }).join("");
+    /* Jour / nuit, seulement sur l'univers des luminaires : de jour les lampes sont éteintes,
+       de nuit on voit la boutique allumée (photo « nuit » de chaque pièce, champ nuit dans donnees.js). */
+    var LUMIERE = "matieres-et-lumieres";
+    var grille = filterBar.closest(".grille-charte");
+    var jn = document.createElement("div");
+    jn.className = "jn-bar"; jn.hidden = true;
+    jn.innerHTML = '<button type="button" class="jn" aria-pressed="false" aria-label="Voir les luminaires allumés, la boutique de nuit">' +
+      '<span class="jn-l">Jour</span><span class="jn-track" aria-hidden="true"><span class="jn-dot"></span></span><span class="jn-l">Nuit</span></button>' +
+      '<p class="jn-note">De jour, lampes éteintes. De nuit, la boutique allumée.</p>';
+    filterBar.insertAdjacentElement("afterend", jn);
+    var jnBtn = jn.querySelector(".jn");
+    var setNuit = function (on) {
+      if (grille) grille.classList.toggle("nuit", on);
+      jnBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      document.querySelectorAll('[data-pieces="all"] img[data-nuit]').forEach(function (im) { im.src = on ? im.dataset.nuit : im.dataset.jour; });
+    };
+    jnBtn.addEventListener("click", function () { setNuit(!(grille && grille.classList.contains("nuit"))); });
     var applyFilter = function () {
       var id = decodeURIComponent(location.hash.slice(1));
       if (!univers.some(function (u) { return u.id === id; })) id = "";
+      jn.hidden = id !== LUMIERE;
+      if (id !== LUMIERE) setNuit(false);
       filterBar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-u") === id); });
       var shown = 0;
       document.querySelectorAll('[data-pieces="all"] .piece').forEach(function (el) {

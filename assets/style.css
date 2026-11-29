@@ -829,30 +829,26 @@ a.guide:hover .soon.lire { border-color: var(--encre); }
 .amb-txt .h2 { margin-top: 0; }
 @media (max-width: 700px) { .motif { min-height: 200px; } }
 
-/* Interrupteur jour / nuit */
-.jn { display: inline-flex; align-items: center; gap: 8px; margin-left: clamp(18px, 2.4vw, 38px); padding: 6px 0; background: none; border: 0; cursor: pointer;
-  color: inherit; font: 400 12.5px/1 var(--sans); letter-spacing: .04em; }
-.jn-track { position: relative; width: 30px; height: 16px; border-radius: 8px; border: 1px solid currentColor; opacity: .8; }
-.jn-dot { position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--ocre); transition: transform .45s cubic-bezier(.22,.61,.36,1), box-shadow .45s; }
-.jn-l { opacity: .55; transition: opacity .3s; }
+/* Interrupteur jour / nuit (univers Matières & lumières de la Sélection) */
+.jn-bar { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 26px auto 8px; }
+.jn-bar[hidden] { display: none; }
+.jn { display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; background: none; border: 0; cursor: pointer;
+  color: inherit; font: 400 13px/1 var(--sans); letter-spacing: .04em; }
+.jn-track { position: relative; width: 34px; height: 18px; border-radius: 9px; border: 1px solid currentColor; }
+.jn-dot { position: absolute; top: 3px; left: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--ocre); transition: transform .45s cubic-bezier(.22,.61,.36,1), box-shadow .45s; }
+.jn-l { opacity: .5; transition: opacity .3s; }
 .jn-l:first-child { opacity: 1; }
-html.nuit .jn-l:first-child { opacity: .55; }
-html.nuit .jn-l:last-child { opacity: 1; }
-html.nuit .jn-dot { transform: translateX(14px); box-shadow: 0 0 8px 2px rgba(242, 183, 5, .7); }
-.header .bar { gap: 0; }
-.header .nav { margin-left: auto; }
-@media (max-width: 900px) { .jn { margin-left: auto; margin-right: 14px; } .jn-l { display: none; } }
-/* Version nuit : la boutique après la fermeture, lampes allumées */
-html.nuit { --lin: #1D1814; --sable: #27201B; --pierre: #352C25; --chanvre: #6B5D50; --encre: #F1E9DC; --taupe: #C2B29E; --line: rgba(241, 233, 220, .16);
-  --terre-cuite: #E0935F; }
-html.nuit body, html.nuit .header, html.nuit .footer { transition: background-color .8s ease, color .8s ease; }
-body, .header, .footer { transition: background-color .8s ease, color .8s ease; }
-html.nuit .header.solid, html.nuit body.page .header, html.nuit body.home .header { border-bottom-color: rgba(241, 233, 220, .18); }
-html.nuit .footer { border-top-color: rgba(241, 233, 220, .18); }
-html.nuit .logo .cig, html.nuit .footer .devise { color: var(--ocre); }
-html.nuit .logo .cig { filter: drop-shadow(0 0 6px rgba(242, 183, 5, .65)); }
-html.nuit img { filter: none; }
-html.nuit .piece .zoom .mot { background: rgba(29, 24, 20, .94); }
-html.nuit .pill.ink { border-color: var(--encre); color: var(--encre); }
-html.nuit .amb.c-creme .amb-txt, html.nuit .amb.c-terra .amb-txt, html.nuit .amb.c-olive .amb-txt { background: var(--sable); color: var(--encre); }
-@media (prefers-reduced-motion: reduce) { body, .header, .footer, .jn-dot { transition: none; } }
+.jn-note { margin: 0; font-family: var(--serif); font-style: italic; font-size: .98rem; color: var(--taupe); }
+/* La grille passe « de nuit » : fond de boutique fermée, lampes allumées */
+.grille-charte { transition: background-color .8s ease, color .8s ease; }
+.grille-charte.nuit { background: #1D1814; color: #F1E9DC; }
+.grille-charte.nuit .jn-l:first-child { opacity: .5; }
+.grille-charte.nuit .jn-l:last-child { opacity: 1; }
+.grille-charte.nuit .jn-dot { transform: translateX(16px); box-shadow: 0 0 9px 3px rgba(242, 183, 5, .7); }
+.grille-charte.nuit .jn-note, .grille-charte.nuit .piece .by, .grille-charte.nuit .piece .price, .grille-charte.nuit .filters button { color: #C2B29E; }
+.grille-charte.nuit .filters button[aria-pressed="true"] { color: #F1E9DC; }
+.grille-charte.nuit .piece .name { color: #F1E9DC; }
+.grille-charte.nuit .piece .ask { color: #E0935F; }
+.grille-charte.nuit .piece .zoom { background: #27201B; }
+.grille-charte .piece .zoom img[data-nuit] { transition: opacity .5s ease; }
+@media (prefers-reduced-motion: reduce) { .grille-charte, .jn-dot { transition: none; } }
