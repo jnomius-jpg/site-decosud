@@ -196,6 +196,9 @@
     filterBar.innerHTML = [{ id: "", nom: "Tout" }].concat(univers).map(function (u) {
       return '<button type="button" data-u="' + esc(u.id) + '" aria-pressed="false">' + esc(u.nom) + '<span class="count">' + countOf(u.id) + "</span></button>";
     }).join("");
+    /* Smartphone : on n'affiche que l'univers en cours ; un toucher déplie la liste */
+    filterBar.insertAdjacentHTML("afterbegin", '<button type="button" class="f-cur" aria-expanded="false"><span class="f-nom">Tout</span><span class="f-chev" aria-hidden="true"></span></button>');
+    var fCur = filterBar.querySelector(".f-cur");
     /* Jour / nuit, seulement sur l'univers des luminaires : de jour les lampes sont éteintes,
        de nuit on voit la boutique allumée (photo « nuit » de chaque pièce, champ nuit dans donnees.js). */
     var LUMIERE = "matieres-et-lumieres";
@@ -218,7 +221,10 @@
       if (!univers.some(function (u) { return u.id === id; })) id = "";
       jn.hidden = id !== LUMIERE;
       if (id !== LUMIERE) setNuit(false);
-      filterBar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-u") === id); });
+      filterBar.querySelectorAll("button[data-u]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-u") === id); });
+      var cur = univers.filter(function (u) { return u.id === id; })[0];
+      fCur.querySelector(".f-nom").textContent = cur ? cur.nom : "Tout";
+      filterBar.classList.remove("open"); fCur.setAttribute("aria-expanded", "false");
       var shown = 0;
       document.querySelectorAll('[data-pieces="all"] .piece').forEach(function (el) {
         var ok = !id || (el.getAttribute("data-univers") || "").split(" ").indexOf(id) > -1;
@@ -244,6 +250,7 @@
     filterBar.addEventListener("click", function (e) {
       var b = e.target.closest("button");
       if (!b) return;
+      if (b === fCur) { var o = filterBar.classList.toggle("open"); fCur.setAttribute("aria-expanded", o ? "true" : "false"); return; }
       var id = b.getAttribute("data-u");
       if (history.replaceState) history.replaceState(null, "", id ? "#" + id : location.pathname + location.search);
       applyFilter();

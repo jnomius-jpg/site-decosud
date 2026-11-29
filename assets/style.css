@@ -852,3 +852,18 @@ a.guide:hover .soon.lire { border-color: var(--encre); }
 .grille-charte.nuit .piece .zoom { background: #27201B; }
 .grille-charte .piece .zoom img[data-nuit] { transition: opacity .5s ease; }
 @media (prefers-reduced-motion: reduce) { .grille-charte, .jn-dot { transition: none; } }
+/* Filtres de la Sélection : sur smartphone, seulement l'univers en cours, la liste se déplie au toucher */
+.filters .f-cur { display: none; }
+@media (max-width: 700px) {
+  .filters { flex-direction: column; align-items: center; gap: 0; }
+  .filters .count { display: none; }
+  .filters .f-cur { display: inline-flex; align-items: center; gap: 10px; padding: 6px 2px; border: 0; border-bottom: 1px solid currentColor;
+    background: none; color: var(--encre); font-family: var(--serif); font-size: 1.3rem; font-weight: 400; letter-spacing: 0; text-transform: none; cursor: pointer; }
+  .filters .f-chev { width: 7px; height: 7px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .3s; }
+  .filters.open .f-chev { transform: translateY(2px) rotate(-135deg); }
+  .filters button[data-u] { display: none; }
+  .filters.open button[data-u] { display: block; padding: 10px 0; border-bottom: 0; }
+  .filters.open .f-cur { margin-bottom: 14px; }
+  .filters.open button[aria-pressed="true"] { display: none; }
+  .grille-charte.nuit .filters .f-cur { color: #F1E9DC; }
+}
