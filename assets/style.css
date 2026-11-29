@@ -788,3 +788,47 @@ a.guide:hover .soon.lire { border-color: var(--encre); }
 .manifeste .presse-citation { margin-top: 14px !important; font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.5; }
 .manifeste .presse-lien { display: inline-block; margin-top: 16px; font-family: var(--serif); font-style: italic; font-size: .98rem; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: rgba(252, 250, 246, .5); transition: text-decoration-color .35s; }
 .manifeste .presse-lien:hover, .manifeste .presse-lien:focus-visible { text-decoration-color: currentColor; }
+
+/* ==========================================================
+   ESSAI DA (29/11/2026, brouillon) : enseigne en logo, « Est-ce que ça chante ? »,
+   cigale = marque des pièces choisies, ménage des étiquettes, bande de Noël.
+   Pour annuler : supprimer ce bloc et revenir aux fichiers de main.
+   ========================================================== */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Lettrage de l'enseigne peinte de la façade, teinté par la couleur du texte */
+.enseigne { display: inline-block; aspect-ratio: 1351 / 292; height: 1em; background: currentColor;
+  -webkit-mask: url(img/enseigne-deco-sud.png) center / contain no-repeat; mask: url(img/enseigne-deco-sud.png) center / contain no-repeat; }
+.logo .enseigne { height: 30px; }
+.footer .logo .enseigne { height: 26px; }
+.cover-title.enseigne-titre { margin: 0 0 30px; line-height: 0; }
+.cover-title.enseigne-titre .enseigne { height: clamp(64px, 9vw, 128px); color: var(--encre); }
+/* Ouverture : la vitrine */
+.passe { aspect-ratio: 24 / 10; }
+.passe img { object-position: 50% 44%; }
+/* La devise */
+.devise-titre { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(2.2rem, 3.6vw, 3.4rem); line-height: 1.1;
+  text-align: center; color: var(--ocre); margin: 0 auto clamp(32px, 4.5vw, 56px); text-wrap: balance; }
+.manifeste blockquote .insecable { font-style: italic; }
+.manifeste .sign { text-align: left; }
+.footer .devise { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--encre); }
+/* La cigale, poinçon des pièces choisies par Lucie */
+.coups-note { margin: 14px 0 0; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--taupe); }
+.coups-note .cig, .legende-cigale .cig { font-size: 7px; color: var(--terra); margin-right: 10px; transform: rotate(18deg); vertical-align: -1px; }
+.legende-cigale { margin: 18px 0 0; font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--taupe); }
+.piece .zoom .chante { position: absolute; top: 12px; right: 12px; z-index: 3; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--lin); color: var(--terra); display: grid; place-items: center; font-size: 6px; box-shadow: 0 1px 6px rgba(43, 38, 34, .18); }
+.piece .zoom .chante .cig { transform: rotate(18deg); }
+/* Univers : plus d'étiquette au-dessus des titres */
+.amb-txt .h2 { margin-top: 0; }
+/* Bande de Noël sous l'en-tête, à la place de la fenêtre */
+.bande-noel { display: block; text-align: center; background: #1E4D36; color: var(--creme); font-size: 13px; letter-spacing: .02em; padding: 9px var(--gutter); }
+.bande-noel span { font-family: var(--serif); font-style: italic; font-size: 14px; margin-left: 8px; border-bottom: 1px solid rgba(252, 250, 246, .5); }
+body.avec-bande .cover { padding-top: calc(76px + 38px + 48px); }
+@media (max-width: 700px) {
+  .logo .enseigne { height: 24px; }
+  .bande-noel { font-size: 12px; line-height: 1.45; }
+  body.avec-bande .cover { padding-top: calc(76px + 56px + 32px); }
+  .passe { aspect-ratio: 4 / 5; }
+  .passe img { object-position: 50% 60%; }
+  .motif { min-height: 200px; }
+}
