@@ -790,68 +790,36 @@ a.guide:hover .soon.lire { border-color: var(--encre); }
 .manifeste .presse-lien:hover, .manifeste .presse-lien:focus-visible { text-decoration-color: currentColor; }
 
 /* ==========================================================
-   ESSAI DA (29/11/2026, brouillon) : enseigne en logo, « Est-ce que ça chante ? »,
-   cigale = marque des pièces choisies, ménage des étiquettes, bande de Noël.
-   Pour annuler : supprimer ce bloc et revenir aux fichiers de main.
+   COUPS DE CŒUR « Ce qui chante en ce moment » (29/11/2026)
+   Photos nues ; une pastille cigale par pièce, un clic affiche nom, texte et prix.
    ========================================================== */
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* La devise */
-.devise-titre { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(2.2rem, 3.6vw, 3.4rem); line-height: 1.1;
-  text-align: center; color: var(--ocre); margin: 0 auto clamp(32px, 4.5vw, 56px); text-wrap: balance; }
-.manifeste blockquote .insecable { font-style: italic; }
-
-.footer .devise { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--encre); }
-/* La cigale, poinçon des pièces choisies par Lucie */
 .coups-note { margin: 14px 0 0; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--taupe); }
-.coups-note .cig, .legende-cigale .cig { font-size: 7px; color: var(--terra); margin-right: 10px; transform: rotate(18deg); vertical-align: -1px; }
-.legende-cigale { margin: 18px 0 0; font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--taupe); }
-.piece .zoom .chante { position: absolute; top: 12px; right: 12px; z-index: 5; width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
-  background: var(--lin); color: var(--terra); display: grid; place-items: center; font-size: 6px; box-shadow: 0 1px 6px rgba(43, 38, 34, .18); transition: transform .3s ease, background .3s, color .3s; }
-.piece .zoom .chante .cig { transform: rotate(18deg); transition: transform .4s ease; }
-.piece .zoom .chante:hover, .piece .zoom .chante:focus-visible { transform: scale(1.1); }
-.piece.mot-open .zoom .chante { background: var(--terra); color: var(--lin); }
-.piece.mot-open .zoom .chante .cig { transform: rotate(0deg); }
-/* Le mot qui s'affiche au clic sur la pastille */
-.piece .zoom .mot { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px;
-  padding: 18% 12%; background: rgba(252, 250, 246, .95); color: var(--encre); text-align: center;
+.coups-note .cig { font-size: 7px; color: var(--terra); margin-right: 10px; transform: rotate(18deg); vertical-align: -1px; }
+.coups .piece > .cap { display: none; }
+.coups .piece .zoom::after { content: none; }
+.coups .piece .chante { position: absolute; top: 12px; right: 12px; z-index: 5; width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+  background: var(--lin); color: var(--terra); display: grid; place-items: center; font-size: 6px; box-shadow: 0 1px 6px rgba(43, 38, 34, .18);
+  transition: transform .3s ease, background .3s, color .3s; }
+.coups .piece .chante .cig { transform: rotate(18deg); transition: transform .4s ease; }
+.coups .piece .chante:hover, .coups .piece .chante:focus-visible { transform: scale(1.1); }
+.coups .piece.mot-open .chante { background: var(--terra); color: var(--lin); }
+.coups .piece.mot-open .chante .cig { transform: rotate(0deg); }
+.coups .piece .mot { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px;
+  padding: 16% 11%; background: rgba(252, 250, 246, .95); color: var(--encre); text-align: center;
   opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
-.piece.mot-open .zoom .mot { opacity: 1; visibility: visible; }
-.piece .zoom .mot-txt { font-family: var(--serif); font-style: italic; font-size: clamp(1rem, 1.15vw, 1.15rem); line-height: 1.5; }
-.piece .zoom .mot-ask { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--terre-cuite); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-.coups .piece.mot-open .cap { visibility: hidden; }
+.coups .piece.mot-open .mot { opacity: 1; visibility: visible; }
+.coups .piece .mot-nom { font-family: var(--serif); font-size: clamp(1.05rem, 1.3vw, 1.3rem); line-height: 1.25; }
+.coups .piece .mot-txt { font-family: var(--serif); font-style: italic; font-size: clamp(.95rem, 1.05vw, 1.05rem); line-height: 1.5; color: var(--taupe);
+  display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
+.coups .piece .mot-prix { font-family: var(--serif); font-size: 1rem; }
+.coups .piece .mot-ask { margin-top: 4px; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--terre-cuite); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 @media (max-width: 700px) {
-  .piece .zoom .chante { top: 8px; right: 8px; width: 22px; height: 22px; font-size: 4.5px; }
-  .piece .zoom .mot { padding: 14% 9%; gap: 12px; }
-  .piece .zoom .mot-txt { font-size: .95rem; line-height: 1.45; }
+  .coups .piece .chante { top: 8px; right: 8px; width: 22px; height: 22px; font-size: 4.5px; }
+  .coups .piece .mot { padding: 12% 9%; gap: 10px; }
+  .coups .piece .mot-txt { font-size: .95rem; line-height: 1.45; }
 }
-@media (prefers-reduced-motion: reduce) { .piece .zoom .mot, .piece .zoom .chante, .piece .zoom .chante .cig { transition: none; } }
-/* Univers : plus d'étiquette au-dessus des titres */
-.amb-txt .h2 { margin-top: 0; }
-@media (max-width: 700px) { .motif { min-height: 200px; } }
+@media (prefers-reduced-motion: reduce) { .coups .piece .mot, .coups .piece .chante, .coups .piece .chante .cig { transition: none; } }
 
-/* Interrupteur jour / nuit (univers Matières & lumières de la Sélection) */
-.jn-bar { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 26px auto 8px; }
-.jn-bar[hidden] { display: none; }
-.jn { display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; background: none; border: 0; cursor: pointer;
-  color: inherit; font: 400 13px/1 var(--sans); letter-spacing: .04em; }
-.jn-track { position: relative; width: 34px; height: 18px; border-radius: 9px; border: 1px solid currentColor; }
-.jn-dot { position: absolute; top: 3px; left: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--ocre); transition: transform .45s cubic-bezier(.22,.61,.36,1), box-shadow .45s; }
-.jn-l { opacity: .5; transition: opacity .3s; }
-.jn-l:first-child { opacity: 1; }
-.jn-note { margin: 0; font-family: var(--serif); font-style: italic; font-size: .98rem; color: var(--taupe); }
-/* La grille passe « de nuit » : fond de boutique fermée, lampes allumées */
-.grille-charte { transition: background-color .8s ease, color .8s ease; }
-.grille-charte.nuit { background: #1D1814; color: #F1E9DC; }
-.grille-charte.nuit .jn-l:first-child { opacity: .5; }
-.grille-charte.nuit .jn-l:last-child { opacity: 1; }
-.grille-charte.nuit .jn-dot { transform: translateX(16px); box-shadow: 0 0 9px 3px rgba(242, 183, 5, .7); }
-.grille-charte.nuit .jn-note, .grille-charte.nuit .piece .by, .grille-charte.nuit .piece .price, .grille-charte.nuit .filters button { color: #C2B29E; }
-.grille-charte.nuit .filters button[aria-pressed="true"] { color: #F1E9DC; }
-.grille-charte.nuit .piece .name { color: #F1E9DC; }
-.grille-charte.nuit .piece .ask { color: #E0935F; }
-.grille-charte.nuit .piece .zoom { background: #27201B; }
-.grille-charte .piece .zoom img[data-nuit] { transition: opacity .5s ease; }
-@media (prefers-reduced-motion: reduce) { .grille-charte, .jn-dot { transition: none; } }
 /* Filtres de la Sélection : sur smartphone, seulement l'univers en cours, la liste se déplie au toucher */
 .filters .f-cur { display: none; }
 @media (max-width: 700px) {
@@ -862,8 +830,7 @@ a.guide:hover .soon.lire { border-color: var(--encre); }
   .filters .f-chev { width: 7px; height: 7px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .3s; }
   .filters.open .f-chev { transform: translateY(2px) rotate(-135deg); }
   .filters button[data-u] { display: none; }
-  .filters.open button[data-u] { display: block; padding: 10px 0; border-bottom: 0; }
   .filters.open .f-cur { margin-bottom: 14px; }
+  .filters.open button[data-u] { display: block; padding: 10px 0; border-bottom: 0; }
   .filters.open button[aria-pressed="true"] { display: none; }
-  .grille-charte.nuit .filters .f-cur { color: #F1E9DC; }
 }

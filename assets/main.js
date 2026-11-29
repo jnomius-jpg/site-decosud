@@ -129,7 +129,16 @@
   }
   /* Charte couleurs : vues grille étalonnées, ordre et tuiles d'ambiance (assets/grille.js, généré par outils/ordonner_grille.py) */
   var G = window.DECOSUD_GRILLE || null;
-  function pieceHTML(p, grille) {
+  /* Coups de cœur : pastille cigale ; un clic affiche le nom, le mot sur la pièce et le prix */
+  function chanteHTML(p) {
+    var price = priceOf(p);
+    return '<span class="chante" role="button" tabindex="0" aria-expanded="false" aria-label="' + esc("En savoir plus sur " + fr(p.nom)) + '">' + cig() + '</span>' +
+      '<span class="mot"><span class="mot-nom">' + esc(fr(p.nom)) + '</span>' +
+      (p.description ? '<span class="mot-txt">' + esc(fr(p.description)) + '</span>' : '') +
+      (price ? '<span class="mot-prix">' + esc(fr(price)) + '</span>' : '') +
+      '<span class="mot-ask">Se renseigner</span></span>';
+  }
+  function pieceHTML(p, grille, coups) {
     if (p.attente) return waitHTML(p);
     var price = priceOf(p);
     var views = p._images.length > 1 && !p.nuancier ? '<span class="views" aria-label="' + p._images.length + ' photos">' + p._images.length + " vues</span>" : "";
@@ -138,21 +147,21 @@
     var vue2 = M && p._images[1] ? '<img class="vue2" src="' + src(p._images[1].src) + '" alt="" loading="lazy">' : "";
     var points = M && p._images.length > 1 ? '<span class="points" aria-hidden="true">' + new Array(Math.min(p._images.length, 5) + 1).join("<i></i>") + "</span>" : "";
     var visual = p._image
-      ? '<img src="' + src(vue1) + '" alt="' + esc(p.nom + ", " + p.par) + '" loading="lazy"' + (p.nuit ? ' data-nuit="' + src(p.nuit) + '" data-jour="' + src(vue1) + '"' : '') + (p.cadrage ? ' style="object-position:' + esc(p.cadrage) + '"' : "") + '>' + vue2 + points
+      ? '<img src="' + src(vue1) + '" alt="' + esc(p.nom + ", " + p.par) + '" loading="lazy"' + (p.cadrage ? ' style="object-position:' + esc(p.cadrage) + '"' : "") + '>' + vue2 + points
       : '<div class="placeholder grain" style="background:' + (COLORS[p.couleur] || COLORS.terra) + '">' + cig() + '<span>Photo à venir</span></div>';
     return '<a class="piece reveal" data-id="' + esc(p.id) + '" data-univers="' + esc(p._univ.join(" ")) + '" href="visite.html?objet=' + encodeURIComponent(p.id) + '#demande">' +
-      '<div class="zoom">' + visual + giftHTML(p) + views + (p.coupDeCoeur ? '<span class="chante" role="button" tabindex="0" aria-expanded="false" aria-label="Pourquoi cette pièce chante">' + cig() + '</span>' + (p.description ? '<span class="mot"><span class="mot-txt">' + esc(fr(p.description)) + '</span><span class="mot-ask">Se renseigner</span></span>' : '') : '') + '</div>' +
+      '<div class="zoom">' + visual + giftHTML(p) + views + (coups ? chanteHTML(p) : '') + '</div>' +
       '<div class="cap"><p class="name">' + esc(fr(p.nom)) + '</p>' +
       '<p class="by">' + esc(fr(p.par)) + '</p>' +
       (price ? '<p class="price">' + esc(fr(price)) + "</p>" : "") +
-      '<span class="ask">Se renseigner</span></div></a>';
+      '<span class="ask">Se renseigner <span aria-hidden="true">→</span></span></div></a>';
   }
   document.querySelectorAll("[data-pieces]").forEach(function (el) {
     var coups = el.getAttribute("data-pieces") === "coups";
     if (coups) {
       el.innerHTML = D.pieces.filter(function (p) { return p.coupDeCoeur && !p.attente; })
         .sort(function (a, b) { return (+a.coupDeCoeur || 99) - (+b.coupDeCoeur || 99); })
-        .map(function (p) { return pieceHTML(p); }).join("");
+        .map(function (p) { return pieceHTML(p, false, true); }).join("");
       return;
     }
     /* Guides : data-pieces="ids:verres-piano,nappe-monza" = ces pièces-là, dans cet ordre */
@@ -199,28 +208,9 @@
     /* Smartphone : on n'affiche que l'univers en cours ; un toucher déplie la liste */
     filterBar.insertAdjacentHTML("afterbegin", '<button type="button" class="f-cur" aria-expanded="false"><span class="f-nom">Tout</span><span class="f-chev" aria-hidden="true"></span></button>');
     var fCur = filterBar.querySelector(".f-cur");
-    /* Jour / nuit, seulement sur l'univers des luminaires : de jour les lampes sont éteintes,
-       de nuit on voit la boutique allumée (photo « nuit » de chaque pièce, champ nuit dans donnees.js). */
-    var LUMIERE = "matieres-et-lumieres";
-    var grille = filterBar.closest(".grille-charte");
-    var jn = document.createElement("div");
-    jn.className = "jn-bar"; jn.hidden = true;
-    jn.innerHTML = '<button type="button" class="jn" aria-pressed="false" aria-label="Voir les luminaires allumés, la boutique de nuit">' +
-      '<span class="jn-l">Jour</span><span class="jn-track" aria-hidden="true"><span class="jn-dot"></span></span><span class="jn-l">Nuit</span></button>' +
-      '<p class="jn-note">De jour, lampes éteintes. De nuit, la boutique allumée.</p>';
-    filterBar.insertAdjacentElement("afterend", jn);
-    var jnBtn = jn.querySelector(".jn");
-    var setNuit = function (on) {
-      if (grille) grille.classList.toggle("nuit", on);
-      jnBtn.setAttribute("aria-pressed", on ? "true" : "false");
-      document.querySelectorAll('[data-pieces="all"] img[data-nuit]').forEach(function (im) { im.src = on ? im.dataset.nuit : im.dataset.jour; });
-    };
-    jnBtn.addEventListener("click", function () { setNuit(!(grille && grille.classList.contains("nuit"))); });
     var applyFilter = function () {
       var id = decodeURIComponent(location.hash.slice(1));
       if (!univers.some(function (u) { return u.id === id; })) id = "";
-      jn.hidden = id !== LUMIERE;
-      if (id !== LUMIERE) setNuit(false);
       filterBar.querySelectorAll("button[data-u]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-u") === id); });
       var cur = univers.filter(function (u) { return u.id === id; })[0];
       fCur.querySelector(".f-nom").textContent = cur ? cur.nom : "Tout";
@@ -580,7 +570,7 @@
       sendForm(askForm, extra, function () { askForm.hidden = true; intro.hidden = true; done.hidden = false; });
     });
     var byId = function (id) { return D.pieces.filter(function (p) { return p.id === id; })[0]; };
-    /* Pastille cigale : un clic affiche le mot sur la pièce, sans ouvrir le volet */
+    /* Pastille cigale : un clic affiche le texte sur la photo, sans ouvrir le volet */
     var toggleMot = function (pin) {
       var piece = pin.closest(".piece"), open = !piece.classList.contains("mot-open");
       document.querySelectorAll(".piece.mot-open").forEach(function (x) { x.classList.remove("mot-open"); x.querySelector(".chante").setAttribute("aria-expanded", "false"); });
@@ -622,7 +612,7 @@
           '<div class="saison-txt">' + cig() +
             '<h2 id="saison-titre">Noël chez <em>Déco Sud</em></h2>' +
             '<p>Découvrez notre sélection de décorations, de lumières d\u2019hiver et d\u2019idées cadeaux pour les fêtes.</p>' +
-            '<a class="pill ink" href="selection.html#noel">Découvrir l\u2019univers Noël</a>' +
+            '<a class="pill ink" href="selection.html#noel">Découvrir l\u2019univers Noël <span aria-hidden="true">→</span></a>' +
           '</div>' +
         '</div>';
       document.body.appendChild(pop);
