@@ -71,7 +71,7 @@ window.DECOSUD = {
        majuscules, espaces et accents compris (ex. "assets/img/Vase Écume bleu.jpg").
        Laisser "" tant que la photo n'est pas prête : une cigale colorée s'affiche à la place.
      - images : photos supplémentaires (facultatif), ex. images: ["assets/img/vase-2.jpg", "assets/img/vase-3.jpg"].
-       Elles apparaissent en petites vignettes dans le volet « Se renseigner ».
+       On les parcourt avec les flèches du volet « Se renseigner » (pas de vignettes).
        Avec un libellé : { src: "assets/img/carnet-lune-noir.jpeg", legende: "Lune noire" }.
        Un clic sur la vignette écrit « Modèle souhaité : Lune noire » dans le message.
        Pour une simple vue (intérieur, détail) : ajouter variante: false.

@@ -372,9 +372,8 @@
             ? '<div class="ask-gallery"><div class="ask-main"><img src="' + src(p._images[0].src) + '" alt="' + esc(p.nom + (p._images[0].legende ? ", " + p._images[0].legende : "")) + '">' +
               (many ? '<button type="button" class="ask-nav prev" data-step="-1" aria-label="Photo précédente">‹</button><button type="button" class="ask-nav next" data-step="1" aria-label="Photo suivante">›</button>' : "") + "</div>" +
               '<p class="ask-cap"><span>' + esc(fr(p._images[0].legende)) + '</span>' + (p._teintes ? '<button type="button" class="ask-overview" hidden>Vue d’ensemble</button>' : "") + "</p>" +
-              (many && (!p._teintes || p.vignettes) ? '<div class="ask-thumbs">' + p._images.map(function (im, i) {
-                return '<button type="button" aria-label="' + esc(im.legende || "Photo " + (i + 1)) + '" title="' + esc(im.legende) + '" aria-pressed="' + (i === 0) + '" data-i="' + i + '"><img src="' + src(im.src) + '" alt="" loading="lazy"></button>';
-              }).join("") + "</div>" : "") + "</div>"
+              /* Pas de vignettes sous la photo (choix de Jules, 29/11) : les flèches suffisent */
+              "</div>"
             : '<div class="ask-thumb">' + (p._image ? '<img src="' + src(p._image) + '" alt="">' : '<div class="placeholder grain" style="background:' + (COLORS[p.couleur] || COLORS.terra) + '">' + cig() + "</div>") + "</div>") +
           '<div><p class="eyebrow">' + esc(p._univ.map(univName).filter(Boolean).join(" · ")) + '</p><h2 id="ask-titre">' + esc(fr(p.nom)) + '</h2><p class="by">' + esc(fr(p.par)) + "</p>" + giftHTML(p) +
           (p._teintes ? nuancierHTML(p) : "") + "</div>"
