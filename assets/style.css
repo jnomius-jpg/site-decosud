@@ -795,21 +795,11 @@ a.guide:hover .soon.lire { border-color: var(--encre); }
    Pour annuler : supprimer ce bloc et revenir aux fichiers de main.
    ========================================================== */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* Lettrage de l'enseigne peinte de la façade, teinté par la couleur du texte */
-.enseigne { display: inline-block; aspect-ratio: 1351 / 292; height: 1em; background: currentColor;
-  -webkit-mask: url(img/enseigne-deco-sud.png) center / contain no-repeat; mask: url(img/enseigne-deco-sud.png) center / contain no-repeat; }
-.logo .enseigne { height: 30px; }
-.footer .logo .enseigne { height: 26px; }
-.cover-title.enseigne-titre { margin: 0 0 30px; line-height: 0; }
-.cover-title.enseigne-titre .enseigne { height: clamp(64px, 9vw, 128px); color: var(--encre); }
-/* Ouverture : la vitrine */
-.passe { aspect-ratio: 24 / 10; }
-.passe img { object-position: 50% 44%; }
 /* La devise */
 .devise-titre { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(2.2rem, 3.6vw, 3.4rem); line-height: 1.1;
   text-align: center; color: var(--ocre); margin: 0 auto clamp(32px, 4.5vw, 56px); text-wrap: balance; }
 .manifeste blockquote .insecable { font-style: italic; }
-.manifeste .sign { text-align: left; }
+
 .footer .devise { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--encre); }
 /* La cigale, poinçon des pièces choisies par Lucie */
 .coups-note { margin: 14px 0 0; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--taupe); }
@@ -820,15 +810,17 @@ a.guide:hover .soon.lire { border-color: var(--encre); }
 .piece .zoom .chante .cig { transform: rotate(18deg); }
 /* Univers : plus d'étiquette au-dessus des titres */
 .amb-txt .h2 { margin-top: 0; }
-/* Bande de Noël sous l'en-tête, à la place de la fenêtre */
-.bande-noel { display: block; text-align: center; background: #1E4D36; color: var(--creme); font-size: 13px; letter-spacing: .02em; padding: 9px var(--gutter); }
-.bande-noel span { font-family: var(--serif); font-style: italic; font-size: 14px; margin-left: 8px; border-bottom: 1px solid rgba(252, 250, 246, .5); }
-body.avec-bande .cover { padding-top: calc(76px + 38px + 48px); }
-@media (max-width: 700px) {
-  .logo .enseigne { height: 24px; }
-  .bande-noel { font-size: 12px; line-height: 1.45; }
-  body.avec-bande .cover { padding-top: calc(76px + 56px + 32px); }
-  .passe { aspect-ratio: 4 / 5; }
-  .passe img { object-position: 50% 60%; }
-  .motif { min-height: 200px; }
-}
+.home .cover { padding-bottom: clamp(56px, 7vw, 96px); }
+@media (max-width: 700px) { .motif { min-height: 200px; } }
+/* Piste : cigales-repères posées sur les photos (rien n'est retouché, ce sont des boutons par-dessus) */
+.passe { position: relative; }
+.pin { position: absolute; z-index: 2; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; color: var(--encre); }
+.pin-cig { width: 34px; height: 34px; border-radius: 50%; background: rgba(252, 250, 246, .92); display: grid; place-items: center; font-size: 7px; color: var(--terra);
+  box-shadow: 0 2px 10px rgba(20, 12, 6, .28); transition: transform .35s ease; }
+.pin-cig .cig { transform: rotate(18deg); }
+.pin-txt { background: var(--lin); padding: 8px 12px; font-family: var(--serif); font-size: 15px; line-height: 1.2; white-space: nowrap;
+  opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .3s; pointer-events: none; box-shadow: 0 2px 12px rgba(20, 12, 6, .2); }
+.pin-txt em { display: block; font-family: var(--sans); font-style: normal; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--terre-cuite); margin-top: 4px; }
+.pin:hover .pin-cig, .pin:focus-visible .pin-cig { transform: scale(1.12); }
+.pin:hover .pin-txt, .pin:focus-visible .pin-txt { opacity: 1; transform: none; }
+@media (max-width: 700px) { .pin-cig { width: 28px; height: 28px; font-size: 6px; } .pin-txt { display: none; } }
