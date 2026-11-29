@@ -84,6 +84,27 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
+  /* Jour / nuit : la boutique « s'allume ». Les images qui ont une version de nuit la portent en data-nuit. */
+  var bar = document.querySelector(".header .bar");
+  if (bar) {
+    var jn = document.createElement("button");
+    jn.type = "button"; jn.className = "jn"; jn.setAttribute("aria-pressed", "false");
+    jn.innerHTML = '<span class="jn-l">Jour</span><span class="jn-track" aria-hidden="true"><span class="jn-dot"></span></span><span class="jn-l">Nuit</span>';
+    jn.setAttribute("aria-label", "Passer la boutique en version nuit");
+    bar.insertBefore(jn, bar.querySelector(".menu-btn"));
+    var setNuit = function (on) {
+      document.documentElement.classList.toggle("nuit", on);
+      jn.setAttribute("aria-pressed", on ? "true" : "false");
+      document.querySelectorAll("img[data-nuit]").forEach(function (im) {
+        if (!im.dataset.jour) im.dataset.jour = im.getAttribute("src");
+        im.src = on ? im.dataset.nuit : im.dataset.jour;
+      });
+      try { localStorage.setItem("decosud-nuit", on ? "1" : "0"); } catch (e) {}
+    };
+    var saved = null; try { saved = localStorage.getItem("decosud-nuit"); } catch (e) {}
+    if (saved === "1") setNuit(true);
+    jn.addEventListener("click", function () { setNuit(!document.documentElement.classList.contains("nuit")); });
+  }
   var menuBtn = document.querySelector(".menu-btn");
   if (menuBtn) {
     menuBtn.addEventListener("click", function () {
@@ -141,7 +162,7 @@
       ? '<img src="' + src(vue1) + '" alt="' + esc(p.nom + ", " + p.par) + '" loading="lazy"' + (p.cadrage ? ' style="object-position:' + esc(p.cadrage) + '"' : "") + '>' + vue2 + points
       : '<div class="placeholder grain" style="background:' + (COLORS[p.couleur] || COLORS.terra) + '">' + cig() + '<span>Photo à venir</span></div>';
     return '<a class="piece reveal" data-id="' + esc(p.id) + '" data-univers="' + esc(p._univ.join(" ")) + '" href="visite.html?objet=' + encodeURIComponent(p.id) + '#demande">' +
-      '<div class="zoom">' + visual + giftHTML(p) + views + (p.coupDeCoeur ? '<span class="chante" title="Ça chante : une pièce marquée par Lucie">' + cig() + '</span>' : '') + '</div>' +
+      '<div class="zoom">' + visual + giftHTML(p) + views + (p.coupDeCoeur ? '<span class="chante" role="button" tabindex="0" aria-expanded="false" aria-label="Pourquoi cette pièce chante">' + cig() + '</span>' + (p.description ? '<span class="mot"><span class="mot-txt">' + esc(fr(p.description)) + '</span><span class="mot-ask">Se renseigner</span></span>' : '') : '') + '</div>' +
       '<div class="cap"><p class="name">' + esc(fr(p.nom)) + '</p>' +
       '<p class="by">' + esc(fr(p.par)) + '</p>' +
       (price ? '<p class="price">' + esc(fr(price)) + "</p>" : "") +
@@ -554,6 +575,20 @@
       sendForm(askForm, extra, function () { askForm.hidden = true; intro.hidden = true; done.hidden = false; });
     });
     var byId = function (id) { return D.pieces.filter(function (p) { return p.id === id; })[0]; };
+    /* Pastille cigale : un clic affiche le mot sur la pièce, sans ouvrir le volet */
+    var toggleMot = function (pin) {
+      var piece = pin.closest(".piece"), open = !piece.classList.contains("mot-open");
+      document.querySelectorAll(".piece.mot-open").forEach(function (x) { x.classList.remove("mot-open"); x.querySelector(".chante").setAttribute("aria-expanded", "false"); });
+      if (open) { piece.classList.add("mot-open"); pin.setAttribute("aria-expanded", "true"); }
+    };
+    document.addEventListener("click", function (e) {
+      var pin = e.target.closest(".chante");
+      if (pin) { e.preventDefault(); e.stopPropagation(); toggleMot(pin); }
+    }, true);
+    document.addEventListener("keydown", function (e) {
+      var pin = e.target.closest && e.target.closest(".chante");
+      if (pin && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); toggleMot(pin); }
+    }, true);
     document.addEventListener("click", function (e) {
       var a = e.target.closest("a.piece, [data-ask]");
       if (!a) return;
