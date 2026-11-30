@@ -29,34 +29,47 @@ body.cc::before { display: none; }
 .cc .passe { aspect-ratio: 16 / 9; }
 .cc .passe img { object-position: 50% 60%; }
 
-/* Widgets : petits carrés arrondis, relief doux */
 .cc .todo { background: none; padding: 0; font-style: italic; color: #8A8780; }
-.cc .todo::before { content: "["; } .cc .todo::after { content: "]"; }
-.w-zone { padding: clamp(80px, 9vw, 130px) 0 0; }
-.w-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 1120px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 34px); }
+.w-zone { padding: clamp(90px, 9vw, 130px) 0 0; }
+/* Widgets : bandeaux fins, arrondis, qui se déploient au survol */
+.w-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 1120px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px); align-items: start; }
 .w-card {
-  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: clamp(34px, 3.4vw, 48px) clamp(22px, 2.4vw, 34px) clamp(30px, 3vw, 42px);
-  border-radius: 26px; background: linear-gradient(180deg, #fff 0%, #FCFAF6 100%);
-  border: 1px solid #EEE7DC;
-  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(43,38,34,.05), 0 10px 22px -10px rgba(43,38,34,.14), 0 30px 60px -30px rgba(43,38,34,.22);
-  transition: transform .6s cubic-bezier(.22,.61,.36,1), box-shadow .6s cubic-bezier(.22,.61,.36,1);
+  border-radius: 22px; background: linear-gradient(180deg, #fff 0%, #FCFAF6 100%);
+  border: 1px solid #EEE7DC; padding: 18px 22px; cursor: default; outline: none;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(43,38,34,.05), 0 10px 22px -12px rgba(43,38,34,.16), 0 26px 50px -30px rgba(43,38,34,.2);
+  transition: box-shadow .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1);
 }
-.w-card:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(43,38,34,.05), 0 16px 30px -12px rgba(43,38,34,.18), 0 40px 70px -32px rgba(43,38,34,.26); }
-.w-card .cig { width: 22px; height: 22px; color: #2B2622; margin-bottom: 22px; }
-.w-card .cig.m { color: #E9B93B; }
-.w-eyebrow { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; margin: 0 0 14px; }
-.w-big { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.2vw, 2.05rem); line-height: 1.1; margin: 0 0 12px; }
+.w-top { display: flex; align-items: center; gap: 16px; }
+.w-top .cig { flex: none; width: 18px; height: 18px; color: #2B2622; }
+.w-top .cig.m { color: #E9B93B; }
+.w-id { flex: 1; min-width: 0; }
+.w-eyebrow { font-family: var(--sans); font-size: 10.5px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; margin: 0 0 3px; }
+.w-big { font-family: var(--serif); font-weight: 400; font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.15; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w-plus { position: relative; flex: none; width: 14px; height: 14px; }
+.w-plus::before, .w-plus::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: #2B2622; transition: transform .5s ease; }
+.w-plus::after { transform: rotate(90deg); }
+.w-more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s cubic-bezier(.22,.61,.36,1), opacity .45s ease; }
+.w-in { overflow: hidden; min-height: 0; padding: 0 6px 10px; margin: 0 -6px; }
+.w-in > :first-child { margin-top: 20px; padding-top: 18px; border-top: 1px solid #EEE7DC; }
+.w-card.open .w-more { grid-template-rows: 1fr; opacity: 1; }
+.w-card.open .w-plus::after { transform: rotate(0); }
+.w-card.open { transform: translateY(-3px); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(43,38,34,.05), 0 16px 30px -12px rgba(43,38,34,.2), 0 40px 70px -32px rgba(43,38,34,.26); }
+@media (hover: hover) {
+  .w-card:hover .w-more, .w-card:focus-within .w-more { grid-template-rows: 1fr; opacity: 1; }
+  .w-card:hover .w-plus::after, .w-card:focus-within .w-plus::after { transform: rotate(0); }
+  .w-card:hover, .w-card:focus-within { transform: translateY(-3px); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(43,38,34,.05), 0 16px 30px -12px rgba(43,38,34,.2), 0 40px 70px -32px rgba(43,38,34,.26); }
+}
 .w-txt { font-size: 15px; line-height: 1.6; margin: 0; }
-.w-prix { margin-top: auto; padding-top: 22px; font-family: var(--serif); font-size: 1.35rem; }
+.w-prix { margin: 14px 0 2px; font-family: var(--serif); font-size: 1.3rem; }
 .w-list { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 1.5; }
-.w-list li { padding: 9px 0; border-top: 1px solid #EEE7DC; }
+.w-list li { padding: 8px 0; border-top: 1px solid #EEE7DC; }
 .w-list li:first-child { border-top: 0; padding-top: 0; }
+.w-in > .w-list:first-child { padding-top: 18px; }
 .w-list .bonus { font-family: var(--serif); font-style: italic; font-size: 15.5px; }
-.w-cta { margin-top: auto; padding-top: 24px; }
-.w-btn { display: inline-block; padding: 13px 26px; border-radius: 999px; background: #2B2622; color: #fff !important; font-size: 14px; letter-spacing: .02em; text-decoration: none; box-shadow: 0 8px 18px -8px rgba(43,38,34,.5); transition: transform .4s ease; }
+.w-cta { margin: 16px 0 4px; }
+.w-btn { display: inline-block; padding: 12px 24px; border-radius: 999px; background: #2B2622; color: #fff !important; font-size: 14px; letter-spacing: .02em; text-decoration: none; box-shadow: 0 8px 18px -8px rgba(43,38,34,.5); transition: transform .4s ease; }
 .w-btn:hover { transform: translateY(-2px); }
-.w-under { text-align: center; margin: clamp(34px, 3.4vw, 46px) auto 0; font-size: 14px; }
+.w-under { text-align: center; margin: clamp(30px, 3vw, 42px) auto 0; font-size: 14px; }
 
 /* Le mot de Lucie */
 .mot { padding: clamp(130px, 14vw, 210px) 0 0; }
@@ -109,6 +122,7 @@ body.cc::before { display: none; }
 
 @media (max-width: 900px) {
   .w-grid { grid-template-columns: 1fr; max-width: 460px; }
+  .w-big { white-space: normal; }
   .mot-in { grid-template-columns: 1fr; }
   .mot figure { max-width: 420px; }
   .cc .passe { aspect-ratio: 4 / 5; }
@@ -143,39 +157,40 @@ body.cc::before { display: none; }
   <figure class="passe">
     <picture>
       <source media="(max-width: 900px)" srcset="assets/img/concours/plage-portrait.jpg">
-      <img src="assets/img/concours/plage-large.jpg" width="2000" height="1250" alt="Le fauteuil Chehoma en velours curcuma brodé, posé seul sur le sable sous un grand ciel bleu." fetchpriority="high">
+      <img src="assets/img/concours/plage-large.jpg" width="2000" height="1250" alt="Le Guépard, fauteuil Chehoma en velours curcuma brodé, posé seul sur le sable sous un grand ciel bleu." fetchpriority="high">
     </picture>
   </figure>
 </section>
 
-<!-- 2. Les trois widgets -->
+<!-- 2. Les trois widgets : bandeaux fins qui se déploient au survol (ou au toucher) -->
 <section class="w-zone k-noprint" aria-label="L'essentiel">
   <div class="wrap">
     <ul class="w-grid">
-      <li class="w-card reveal">
-        <svg class="cig" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg>
-        <p class="w-eyebrow">Le lot</p>
-        <p class="w-big"><span class="todo">Nom du fauteuil</span></p>
-        <p class="w-txt">Maison <a href="https://www.chehoma.com/fr/" target="_blank" rel="noopener">Chehoma</a><br>Velours curcuma brodé<br>Structure en bois</p>
-        <p class="w-prix">849&nbsp;€</p>
+      <li class="w-card reveal" tabindex="0">
+        <div class="w-top"><svg class="cig" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg><div class="w-id"><p class="w-eyebrow">Le lot</p><p class="w-big">Le Guépard</p></div><span class="w-plus" aria-hidden="true"></span></div>
+        <div class="w-more"><div class="w-in">
+          <p class="w-txt">Un fauteuil de la maison <a href="https://www.chehoma.com/fr/" target="_blank" rel="noopener">Chehoma</a><br>Velours curcuma brodé<br>Structure en bois</p>
+          <p class="w-prix">849&nbsp;€</p>
+        </div></div>
       </li>
-      <li class="w-card reveal">
-        <svg class="cig m" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg>
-        <p class="w-eyebrow">Tirage au sort</p>
-        <p class="w-big">Vendredi<br>18 décembre</p>
-        <p class="w-txt">À 18&nbsp;h, à la boutique,<br>en direct sur Instagram.</p>
-        <p class="w-prix">Livraison offerte</p>
+      <li class="w-card reveal" tabindex="0">
+        <div class="w-top"><svg class="cig m" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg><div class="w-id"><p class="w-eyebrow">Tirage au sort</p><p class="w-big">Vendredi 18 décembre</p></div><span class="w-plus" aria-hidden="true"></span></div>
+        <div class="w-more"><div class="w-in">
+          <p class="w-txt">À 18&nbsp;h, à la boutique,<br>en direct sur Instagram.</p>
+          <p class="w-prix">Livraison offerte</p>
+        </div></div>
       </li>
-      <li class="w-card reveal">
-        <svg class="cig" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg>
-        <p class="w-eyebrow">Pour participer</p>
-        <ul class="w-list">
-          <li>Aimez le post du concours</li>
-          <li>Abonnez-vous à @decosud_83740</li>
-          <li>Identifiez au moins deux amis en commentaire</li>
-          <li class="bonus">Et dites-nous où irait ce fauteuil, si ce n'est pas trop demander&#8239;!</li>
-        </ul>
-        <p class="w-cta"><a class="w-btn" href="https://www.instagram.com/decosud_83740/" target="_blank" rel="noopener" data-umami-event="clic-instagram-concours">Je participe sur Instagram</a></p>
+      <li class="w-card reveal" tabindex="0">
+        <div class="w-top"><svg class="cig" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg><div class="w-id"><p class="w-eyebrow">Pour participer</p><p class="w-big">Trois gestes</p></div><span class="w-plus" aria-hidden="true"></span></div>
+        <div class="w-more"><div class="w-in">
+          <ul class="w-list">
+            <li>Aimez le post du concours</li>
+            <li>Abonnez-vous à @decosud_83740</li>
+            <li>Identifiez au moins deux amis en commentaire</li>
+            <li class="bonus">Et dites-nous où irait ce fauteuil, si ce n'est pas trop demander&#8239;!</li>
+          </ul>
+          <p class="w-cta"><a class="w-btn" href="https://www.instagram.com/decosud_83740/" target="_blank" rel="noopener" data-umami-event="clic-instagram-concours">Je participe sur Instagram</a></p>
+        </div></div>
       </li>
     </ul>
     <p class="w-under">Gratuit, sans obligation d'achat. Ouvert aux majeurs résidant en France métropolitaine.</p>
@@ -293,6 +308,16 @@ body.cc::before { display: none; }
   </div>
 </section>
 
+<script>
+/* Bandeaux du concours : au toucher (mobile), un appui ouvre ou referme */
+document.querySelectorAll('.w-card').forEach(function (c) {
+  c.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    if (window.matchMedia('(hover: hover)').matches) return;
+    c.classList.toggle('open');
+  });
+});
+</script>
 </main>
 <footer class="footer">
   <div class="wrap">
