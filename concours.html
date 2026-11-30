@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Un fauteuil pour Noël - Déco Sud, La Cadière-d'Azur</title>
-<meta name="description" content="Jeu-concours de Noël de Déco Sud, boutique de décoration à La Cadière-d'Azur : un fauteuil Chehoma à gagner, tirage le 15 décembre à la boutique, livraison offerte. Gratuit et sans obligation d'achat.">
+<meta name="description" content="Jeu-concours de Noël de Déco Sud, boutique de décoration à La Cadière-d'Azur : un fauteuil Chehoma en velours curcuma brodé à gagner, du 1er au 18 décembre sur Instagram, tirage le 18 décembre à la boutique, livraison offerte en France métropolitaine. Gratuit et sans obligation d'achat.">
 <link rel="canonical" href="https://chezdecosud.fr/concours.html">
 <meta property="og:title" content="Un fauteuil pour Noël - Déco Sud">
-<meta property="og:description" content="Un fauteuil Chehoma à gagner pour Noël. Participation gratuite sur Instagram jusqu'au 13 décembre, livraison offerte en France métropolitaine.">
+<meta property="og:description" content="Un fauteuil Chehoma à gagner pour Noël. Participation gratuite sur Instagram jusqu'au 18 décembre, livraison offerte en France métropolitaine.">
 <meta property="og:url" content="https://chezdecosud.fr/concours.html">
 <meta property="og:image" content="https://chezdecosud.fr/assets/img/concours/plage-large.jpg">
 <meta name="theme-color" content="#FCFAF6">
@@ -19,151 +19,108 @@
 <script defer src="https://cloud.umami.is/script.js" data-website-id="2d82ac18-5d5f-419b-af55-7a590ce804e8"></script>
 <style>
 /* ==========================================================
-   PAGE CONCOURS - styles propres à cette page
-   Modèle : Kinfolk. Fond papier, filets noirs de structure, grands titres
-   en capitales, photos en grand, cigales pleines (noires ou moutarde) en
-   quelques points précis. Aucun aplat de couleur.
+   PAGE CONCOURS (v4, 30/11) - sur le modèle de l'accueil :
+   fond blanc, texte noir, titre centré, grande photo en passe-partout,
+   trois « widgets » arrondis, le mot de Lucie, puis les infos légales.
    ========================================================== */
-.cc { --moutarde: #D99A1E; }
-.cc main { padding-top: 76px; }
+body.cc, .cc .header, .cc .footer, .cc .header .nav { background: #fff; }
+body.cc::before { display: none; }
+.cc .cover-sub { margin: -14px auto 46px; font-family: var(--serif); font-style: italic; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.45; }
+.cc .passe { aspect-ratio: 16 / 9; }
+.cc .passe img { object-position: 50% 60%; }
 
-/* Typo maison Kinfolk : capitales serif, légendes sans en bas de casse */
-.k-caps { font-family: var(--serif); font-weight: 400; text-transform: uppercase; letter-spacing: -.005em; line-height: .95; margin: 0; }
-.k-deck { font-family: var(--serif); font-weight: 400; line-height: 1.12; margin: 0; letter-spacing: -.005em; }
-.k-meta { font-family: var(--sans); font-weight: 400; font-size: 15px; letter-spacing: .01em; margin: 0; }
-.k-rule { border: 0; border-top: 2px solid var(--ink); margin: 0; }
-.k-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 22px; border-bottom: 2px solid var(--ink); }
-.k-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 3.4vw, 3.2rem); line-height: 1; margin: 0; }
-.k-head .cig { font-size: 15px; color: var(--ink); margin-bottom: 4px; }
-.k-head .cig.m { color: var(--moutarde); }
-.k-sec { padding: clamp(110px, 12vw, 190px) 0 0; }
+/* Widgets : petits carrés arrondis, relief doux */
+.cc .todo { background: none; padding: 0; font-style: italic; color: #8A8780; }
+.cc .todo::before { content: "["; } .cc .todo::after { content: "]"; }
+.w-zone { padding: clamp(80px, 9vw, 130px) 0 0; }
+.w-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 1120px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 34px); }
+.w-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: clamp(34px, 3.4vw, 48px) clamp(22px, 2.4vw, 34px) clamp(30px, 3vw, 42px);
+  border-radius: 26px; background: linear-gradient(180deg, #fff 0%, #FCFAF6 100%);
+  border: 1px solid #EEE7DC;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(43,38,34,.05), 0 10px 22px -10px rgba(43,38,34,.14), 0 30px 60px -30px rgba(43,38,34,.22);
+  transition: transform .6s cubic-bezier(.22,.61,.36,1), box-shadow .6s cubic-bezier(.22,.61,.36,1);
+}
+.w-card:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(43,38,34,.05), 0 16px 30px -12px rgba(43,38,34,.18), 0 40px 70px -32px rgba(43,38,34,.26); }
+.w-card .cig { width: 22px; height: 22px; color: #2B2622; margin-bottom: 22px; }
+.w-card .cig.m { color: #E9B93B; }
+.w-eyebrow { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; margin: 0 0 14px; }
+.w-big { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.2vw, 2.05rem); line-height: 1.1; margin: 0 0 12px; }
+.w-txt { font-size: 15px; line-height: 1.6; margin: 0; }
+.w-prix { margin-top: auto; padding-top: 22px; font-family: var(--serif); font-size: 1.35rem; }
+.w-list { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 1.5; }
+.w-list li { padding: 9px 0; border-top: 1px solid #EEE7DC; }
+.w-list li:first-child { border-top: 0; padding-top: 0; }
+.w-list .bonus { font-family: var(--serif); font-style: italic; font-size: 15.5px; }
+.w-cta { margin-top: auto; padding-top: 24px; }
+.w-btn { display: inline-block; padding: 13px 26px; border-radius: 999px; background: #2B2622; color: #fff !important; font-size: 14px; letter-spacing: .02em; text-decoration: none; box-shadow: 0 8px 18px -8px rgba(43,38,34,.5); transition: transform .4s ease; }
+.w-btn:hover { transform: translateY(-2px); }
+.w-under { text-align: center; margin: clamp(34px, 3.4vw, 46px) auto 0; font-size: 14px; }
 
-/* ---------- 1. Couverture : photo pleine largeur, titre géant en capitales ---------- */
-.k-cover { position: relative; height: calc(100svh - 76px); min-height: 560px; overflow: hidden; color: #fff; }
-.k-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
-.k-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,18,14,.28) 0%, rgba(20,18,14,0) 30%, rgba(20,18,14,0) 62%, rgba(20,18,14,.34) 100%); }
-.k-cover .haut, .k-cover .bas { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); }
-.k-cover .haut { top: clamp(26px, 3.4vw, 48px); }
-.k-cover .haut p { font-family: var(--serif); font-size: clamp(1.3rem, 2.2vw, 2.1rem); line-height: 1.2; margin: 0; max-width: 24em; }
-.k-cover .bas { bottom: clamp(18px, 2.6vw, 36px); }
-.k-cover h1 { font-size: clamp(3rem, 7.4vw, 9rem); white-space: nowrap; letter-spacing: -.015em; }
-.k-cover .cig { position: absolute; z-index: 2; right: var(--gutter); top: clamp(30px, 3.6vw, 52px); font-size: 17px; color: var(--moutarde); transform: rotate(16deg); }
+/* Le mot de Lucie */
+.mot { padding: clamp(130px, 14vw, 210px) 0 0; }
+.mot-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 120px); align-items: center; max-width: 1120px; margin: 0 auto; }
+.mot figure { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; }
+.mot figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mot .eyebrow { margin: 0 0 26px; }
+.mot h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 3vw, 2.8rem); line-height: 1.1; margin: 0 0 30px; }
+.mot h3 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 1.3rem; margin: 30px 0 8px; }
+.mot p { font-family: var(--serif); font-size: 1.15rem; line-height: 1.7; margin: 0 0 1em; max-width: 34em; }
+.mot .sign { margin-top: 30px; font-family: var(--sans); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
 
-/* ---------- 2. Le mot de Lucie : texte à gauche, photo à droite ---------- */
-.k-split { display: grid; grid-template-columns: 1fr minmax(0, 31%); gap: clamp(40px, 8vw, 160px); align-items: start; padding-top: clamp(80px, 9vw, 140px); }
-.k-split .titre { font-size: clamp(2.6rem, 4.4vw, 4.4rem); }
-.k-split .deck { font-size: clamp(2rem, 3.4vw, 3.4rem); margin-top: .1em; max-width: 15em; }
-.k-split .k-meta { margin-top: clamp(30px, 3vw, 44px); }
-.k-split figure { margin: 0; }
-.k-split .img { aspect-ratio: 4 / 5; overflow: hidden; }
-.k-split img, .k-grid img, .k-fauteuil img { width: 100%; height: 100%; object-fit: cover; }
-
-/* ---------- 3. Participer : grille de trois, comme une sélection de magazine ---------- */
-.k-grid { list-style: none; margin: clamp(60px, 7vw, 100px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.k-grid .img { aspect-ratio: 4 / 5; overflow: hidden; background: var(--sable); }
-.k-grid .k-meta { margin: 14px 0 12px; }
-.k-grid h3 { font-size: clamp(1.7rem, 2.3vw, 2.2rem); margin-bottom: 14px; }
-.k-grid p { font-size: 15px; max-width: 25em; }
-.k-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; margin: clamp(60px, 6vw, 90px) 0 0; padding-top: 18px; border-top: 1px solid var(--ink); font-size: 13.5px; }
-.k-note p { margin: 0; }
-
-/* ---------- 4. Les dates : tableau à filets ---------- */
-.k-table { list-style: none; margin: 0; padding: 0; }
-.k-table li { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--ink); }
-.k-table .quoi { font-family: var(--serif); font-size: clamp(1.3rem, 1.9vw, 1.7rem); }
-.k-table .quand { font-size: 15px; text-align: right; }
-.k-table .note { grid-column: 1 / -1; margin-top: -8px; font-size: 13.5px; }
-
-/* ---------- 5. Le fauteuil : photo à gauche, fiche à droite ---------- */
-.k-fauteuil { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 110px); align-items: start; padding-top: clamp(60px, 7vw, 100px); }
-.k-fauteuil figure { margin: 0; }
-.k-fauteuil .img { aspect-ratio: 4 / 3; overflow: hidden; }
-.k-fauteuil figcaption { margin-top: 12px; }
-.k-fauteuil .titre { font-size: clamp(2.6rem, 4.4vw, 4.4rem); }
-.k-fauteuil .deck { font-size: clamp(1.5rem, 2.2vw, 2.1rem); margin: .25em 0 clamp(34px, 4vw, 54px); }
-.k-fiche { margin: 0; border-top: 2px solid var(--ink); }
-.k-fiche > div { display: grid; grid-template-columns: 8.5em 1fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--ink); align-items: baseline; }
-.k-fiche dt { font-size: 14px; }
-.k-fiche dd { margin: 0; font-family: var(--serif); font-size: 1.2rem; }
-
-/* ---------- 6. Règlement ---------- */
-.k-regl { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(30px, 6vw, 110px); padding-top: clamp(40px, 5vw, 70px); }
-.k-regl .intro { font-family: var(--serif); font-size: 1.25rem; line-height: 1.45; margin: 0 0 26px; max-width: 18em; }
-.cc-volet { border-bottom: 1px solid var(--ink); }
-.cc-volet summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 0 0 22px; font-family: var(--serif); font-size: clamp(1.3rem, 1.9vw, 1.7rem); }
+/* Informations : dates + règlement */
+.infos { padding: clamp(140px, 15vw, 230px) 0 0; }
+.infos-head { text-align: center; max-width: 760px; margin: 0 auto; }
+.infos-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 3vw, 2.8rem); margin: 0 0 12px; }
+.infos-head p { margin: 0; }
+.k-table { list-style: none; max-width: 820px; margin: clamp(56px, 6vw, 80px) auto 0; padding: 0; border-top: 1px solid var(--encre); }
+.k-table li { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--encre); }
+.k-table .quoi { font-family: var(--serif); font-size: clamp(1.15rem, 1.5vw, 1.35rem); }
+.k-table .quand { font-size: 14px; text-align: right; }
+.k-table .note { grid-column: 1 / -1; margin-top: -8px; font-size: 13px; }
+.k-regl { max-width: 820px; margin: clamp(80px, 8vw, 120px) auto 0; }
+.k-regl .intro { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+.k-regl .intro p { margin: 0; font-family: var(--serif); font-size: 1.15rem; }
+.cc-volet { border-top: 1px solid var(--encre); border-bottom: 1px solid var(--encre); }
+.cc-volet summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-family: var(--serif); font-size: clamp(1.2rem, 1.6vw, 1.45rem); }
 .cc-volet summary::-webkit-details-marker { display: none; }
-.cc-volet summary .plus { position: relative; flex: none; width: 20px; height: 20px; }
+.cc-volet summary .plus { position: relative; flex: none; width: 18px; height: 18px; }
 .cc-volet summary .plus::before, .cc-volet summary .plus::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: currentColor; transition: transform .5s ease; }
 .cc-volet summary .plus::after { transform: rotate(90deg); }
 .cc-volet[open] summary .plus::after { transform: rotate(0); }
 .k-print-title, .k-print-sub { display: none; }
-.provisoire { display: inline-block; margin: 4px 0 26px; padding: 6px 12px; border: 1px solid var(--ink); font-size: 12px; letter-spacing: .04em; }
-.regl { padding: 4px 0 40px; columns: 2 20em; column-gap: clamp(30px, 4vw, 56px); }
-.regl h3 { font-family: var(--serif); font-weight: 400; font-size: 1.15rem; text-transform: uppercase; margin: 24px 0 6px; break-after: avoid; }
+.regl { padding: 8px 0 40px; }
+.regl h3 { font-family: var(--serif); font-weight: 400; font-size: 1.1rem; text-transform: uppercase; margin: 26px 0 6px; }
 .regl h3:first-child { margin-top: 0; }
-.regl p, .regl li { font-size: 14px; line-height: 1.65; }
+.regl p, .regl li { font-size: 14px; line-height: 1.7; }
 .regl ul { padding-left: 1.1em; margin: 0 0 1em; }
-.regl p { break-inside: avoid-column; }
 
-/* ---------- 7. Fin ---------- */
-.k-fin { padding: clamp(130px, 15vw, 230px) 0 clamp(110px, 12vw, 180px); text-align: center; }
-.k-fin .trio { display: flex; justify-content: center; gap: 20px; font-size: 14px; margin-bottom: 40px; }
+/* Fin */
+.k-fin { padding: clamp(140px, 15vw, 220px) 0 clamp(110px, 12vw, 170px); text-align: center; }
+.k-fin .trio { display: flex; justify-content: center; gap: 20px; font-size: 14px; margin-bottom: 36px; }
+.k-fin .trio .cig { width: 16px; height: 16px; }
 .k-fin .trio .cig:nth-child(1) { transform: rotate(-16deg); }
-.k-fin .trio .cig:nth-child(2) { color: var(--moutarde); }
+.k-fin .trio .cig:nth-child(2) { color: #E9B93B; }
 .k-fin .trio .cig:nth-child(3) { transform: rotate(16deg); }
-.k-fin .titre { font-size: clamp(2.8rem, 6.4vw, 6.4rem); }
-.k-fin .deck { font-size: clamp(1.4rem, 2.2vw, 2rem); margin: .4em 0 30px; }
-.k-fin .k-meta { margin-bottom: 34px; }
+.k-fin .titre { font-family: var(--serif); font-size: clamp(2rem, 3vw, 2.8rem); margin: 0 0 10px; }
+.k-fin p { margin: 0 0 14px; }
+.k-fin .link { display: inline-block; margin-top: 16px; }
 
-
-/* ---------- Révision : blanc pur, plus d'air, rubriques centrées façon magazine ---------- */
-body.cc, .cc .header, .cc .footer, .cc .header .nav { background: #fff; }
-body.cc::before { display: none; }
-.k-sec { padding-top: clamp(150px, 16vw, 250px); }
-.k-center { text-align: center; max-width: 820px; margin: 0 auto; }
-.k-center .cig { font-size: 13px; color: var(--ink); display: block; margin: 0 auto 34px; }
-.k-center .cig.m { color: var(--moutarde); }
-.k-center h2 { font-size: clamp(2.4rem, 4.2vw, 4rem); }
-.k-center .k-deck { font-size: clamp(1.35rem, 2vw, 1.9rem); margin-top: .35em; }
-/* Grille Participer : resserrée au centre, photos hautes, beaucoup de blanc autour */
-.k-grid { max-width: 1180px; margin: clamp(80px, 8vw, 120px) auto 0; gap: clamp(28px, 3.4vw, 56px); }
-.k-grid .img { aspect-ratio: 3 / 4; }
-.k-grid .k-meta { margin: 20px 0 10px; font-size: 14px; }
-.k-grid h3 { font-size: clamp(1.45rem, 1.9vw, 1.8rem); line-height: 1.05; margin-bottom: 12px; }
-.k-grid p { font-size: 14.5px; line-height: 1.6; }
-.k-note { max-width: 1180px; margin: clamp(80px, 8vw, 120px) auto 0; border-top: 1px solid var(--ink); text-align: center; justify-content: center; flex-direction: column; align-items: center; }
-/* Dates : tableau étroit et centré */
-.k-table { max-width: 820px; margin: clamp(70px, 7vw, 100px) auto 0; border-top: 1px solid var(--ink); }
-.k-table li { padding: 26px 0; }
-.k-table .quoi { font-size: clamp(1.2rem, 1.6vw, 1.45rem); }
-.k-table .quand { font-size: 14px; }
-.k-table .note { font-size: 13px; }
-/* Champs à compléter : discrets, entre crochets, sans surlignage */
-.cc .todo { background: none; padding: 0; font-style: italic; color: #8A8780; }
-.cc .todo::before { content: "["; } .cc .todo::after { content: "]"; }
 @media (max-width: 900px) {
-  .k-grid { gap: 70px; } .k-grid .img { aspect-ratio: 3 / 4; }
-}
-
-/* ---------- Mobile ---------- */
-@media (max-width: 900px) {
-  .k-cover { height: auto; aspect-ratio: 4 / 5.4; min-height: 0; }
-  .k-cover h1 { white-space: normal; font-size: 11.4vw; }
-  .k-cover .bas { top: calc(clamp(26px, 3.4vw, 48px) + 2.6em); bottom: auto; }
-  .k-cover .cig { display: none; }
-  .k-split, .k-fauteuil, .k-regl { grid-template-columns: 1fr; }
-  .k-split figure { width: 72%; margin-left: auto; }
-  .k-grid { grid-template-columns: 1fr; gap: 56px; }
-  .k-grid .img { aspect-ratio: 4 / 4.4; }
-  .k-fiche > div { grid-template-columns: 7em 1fr; }
+  .w-grid { grid-template-columns: 1fr; max-width: 460px; }
+  .mot-in { grid-template-columns: 1fr; }
+  .mot figure { max-width: 420px; }
+  .cc .passe { aspect-ratio: 4 / 5; }
 }
 @media print {
-  .header, .footer, .k-cover, .k-noprint, .k-regl > div:first-child { display: none !important; }
+  .header, .footer, .k-noprint { display: none !important; }
+  .infos, .k-regl { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .cc-volet { border: 0; }
   .cc-volet > *:not(summary) { display: block !important; }
   .cc-volet summary { display: none !important; }
   .k-print-title { display: block !important; font-family: var(--serif); font-size: 20px; margin: 0 0 4px; }
   .k-print-sub { display: block !important; font-size: 12px; margin: 0 0 18px; }
-  .regl { columns: 1 !important; }
   body::before { display: none; }
 }
 </style>
@@ -179,112 +136,92 @@ body.cc::before { display: none; }
 </header>
 <main id="contenu">
 
-<!-- 1. Couverture -->
-<section class="k-cover k-noprint" aria-label="Le fauteuil">
-  <picture>
-    <source media="(max-width: 900px)" srcset="assets/img/concours/plage-portrait.jpg">
-    <img src="assets/img/concours/plage-large.jpg" alt="Le fauteuil Chehoma, velours moutarde et cadre noir, posé seul sur le sable sous un grand ciel bleu." width="2000" height="1250" fetchpriority="high">
-  </picture>
-  <div class="haut"><p>Le jeu-concours de Noël de Déco Sud.</p></div>
-  <svg class="cig" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg>
-  <div class="bas"><h1 class="k-caps">Un fauteuil pour Noël</h1></div>
+<!-- 1. Ouverture : comme l'accueil, titre centré puis photo en passe-partout -->
+<section class="cover k-noprint">
+  <h1 class="cover-title">Un fauteuil pour Noël</h1>
+  <p class="cover-sub">Le jeu-concours de Déco Sud, du 1<sup>er</sup> au 18 décembre.</p>
+  <figure class="passe">
+    <picture>
+      <source media="(max-width: 900px)" srcset="assets/img/concours/plage-portrait.jpg">
+      <img src="assets/img/concours/plage-large.jpg" width="2000" height="1250" alt="Le fauteuil Chehoma en velours curcuma brodé, posé seul sur le sable sous un grand ciel bleu." fetchpriority="high">
+    </picture>
+  </figure>
 </section>
 
-<!-- 2. Le mot de Lucie -->
-<section class="k-noprint">
+<!-- 2. Les trois widgets -->
+<section class="w-zone k-noprint" aria-label="L'essentiel">
   <div class="wrap">
-    <div class="k-split">
-      <div class="reveal">
-        <p class="k-caps titre">Le mot de Lucie</p>
-        <p class="k-deck deck">Depuis qu'il est arrivé à la boutique, je l'imagine chez vous, près d'une fenêtre, avec un livre et un plaid. Cette année, c'est lui que je glisse sous le sapin.</p>
-        <p class="k-meta">Lucie, Déco Sud, La Cadière-d'Azur</p>
-      </div>
-      <figure class="reveal">
-        <div class="img"><img src="assets/img/concours/jarre-verticale.jpg" alt="Le fauteuil près d'une jarre en terre cuite, devant une porte en bois, dans la lumière du soir." width="1200" height="1500" loading="lazy"></div>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- 3. Participer -->
-<section class="k-sec k-noprint" id="participer">
-  <div class="wrap">
-    <div class="k-center reveal"><svg class="cig" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg><h2 class="k-caps">Participer</h2><p class="k-deck">Deux gestes, et rien à acheter.</p></div>
-    <ol class="k-grid">
-      <li class="reveal">
-        <div class="img"><img src="assets/img/concours/dentelle.jpg" alt="Le fauteuil devant un rideau de dentelle, ombres de feuillage au mur." width="1200" height="1600" loading="lazy"></div>
-        <p class="k-meta">01 &nbsp;Sur Instagram</p>
-        <h3 class="k-caps">Abonnez-vous</h3>
-        <p>Abonnez-vous à <a href="https://www.instagram.com/decosud_83740/" target="_blank" rel="noopener" data-umami-event="concours-instagram">@decosud_83740</a>, si ce n'est pas déjà fait. Il faut être abonné au moment du tirage.</p>
+    <ul class="w-grid">
+      <li class="w-card reveal">
+        <svg class="cig" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg>
+        <p class="w-eyebrow">Le lot</p>
+        <p class="w-big"><span class="todo">Nom du fauteuil</span></p>
+        <p class="w-txt">Maison <a href="https://www.chehoma.com/fr/" target="_blank" rel="noopener">Chehoma</a><br>Velours curcuma brodé<br>Structure en bois</p>
+        <p class="w-prix">849&nbsp;€</p>
       </li>
-      <li class="reveal">
-        <div class="img"><img src="assets/img/concours/porte-verticale.jpg" alt="Le fauteuil devant une porte en bois, en plein soleil." width="1200" height="1600" loading="lazy"></div>
-        <p class="k-meta">02 &nbsp;En commentaire</p>
-        <h3 class="k-caps">Identifiez deux proches</h3>
-        <p>Sous la publication du jeu, identifiez deux personnes de votre entourage qui aimeraient le voir chez elles. Un seul commentaire suffit.</p>
+      <li class="w-card reveal">
+        <svg class="cig m" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg>
+        <p class="w-eyebrow">Tirage au sort</p>
+        <p class="w-big">Vendredi<br>18 décembre</p>
+        <p class="w-txt">À 18&nbsp;h, à la boutique,<br>en direct sur Instagram.</p>
+        <p class="w-prix">Livraison offerte</p>
       </li>
-      <li class="reveal">
-        <div class="img"><img src="assets/img/concours/toit.jpg" alt="Le fauteuil sur un toit de tuiles provençales, ciel bleu." width="1072" height="1429" loading="lazy"></div>
-        <p class="k-meta">03 &nbsp;Le tirage</p>
-        <h3 class="k-caps">Le fauteuil est à vous</h3>
-        <p>Tirage au sort à la boutique le mardi 15 décembre à 18&nbsp;h, en direct sur Instagram. La personne gagnante est prévenue par message, puis vient chercher son fauteuil ou le reçoit chez elle, livraison offerte.</p>
+      <li class="w-card reveal">
+        <svg class="cig" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg>
+        <p class="w-eyebrow">Pour participer</p>
+        <ul class="w-list">
+          <li>Aimez le post du concours</li>
+          <li>Abonnez-vous à @decosud_83740</li>
+          <li>Identifiez au moins deux amis en commentaire</li>
+          <li class="bonus">Et dites-nous où irait ce fauteuil, si ce n'est pas trop demander&#8239;!</li>
+        </ul>
+        <p class="w-cta"><a class="w-btn" href="https://www.instagram.com/decosud_83740/" target="_blank" rel="noopener" data-umami-event="clic-instagram-concours">Je participe sur Instagram</a></p>
       </li>
-    </ol>
-    <div class="k-note reveal">
-      <p><strong style="font-weight:500">Gratuit et sans obligation d'achat.</strong> Ouvert aux personnes majeures résidant en France métropolitaine. Livraison offerte partout en France métropolitaine, ou retrait à la boutique.</p>
-      <p>Un seul compte vous écrira&#8239;: @decosud_83740, et jamais pour vous demander un paiement ou un clic sur un lien. Jeu ni organisé ni parrainé par Instagram.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 4. Les dates -->
-<section class="k-sec k-noprint" id="dates">
-  <div class="wrap">
-    <div class="k-center reveal"><svg class="cig m" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg><h2 class="k-caps">Les dates</h2><p class="k-deck">Du lancement à la remise du fauteuil.</p></div>
-    <ul class="k-table reveal">
-      <li><span class="quoi">Ouverture du jeu</span><span class="quand">Mardi 1<sup>er</sup> décembre, 18&nbsp;h</span></li>
-      <li><span class="quoi">Clôture sur Instagram</span><span class="quand">Dimanche 13 décembre, 23&nbsp;h&nbsp;59</span></li>
-      <li><span class="quoi">Tirage au sort, à la boutique</span><span class="quand">Mardi 15 décembre, 18&nbsp;h</span><span class="note">En direct sur Instagram, devant un témoin.</span></li>
-      <li><span class="quoi">Remise du fauteuil</span><span class="quand">Livré ou retiré à la boutique</span><span class="note">Livraison offerte en France métropolitaine, avant Noël autant que possible.</span></li>
     </ul>
+    <p class="w-under">Gratuit, sans obligation d'achat. Ouvert aux majeurs résidant en France métropolitaine.</p>
   </div>
 </section>
 
-<!-- 5. Le fauteuil -->
-<section class="k-sec k-noprint" id="fauteuil">
+<!-- 3. Le mot de Lucie -->
+<section class="mot k-noprint" id="mot">
   <div class="wrap">
-    <div class="k-head reveal"><h2>Le lot</h2><svg class="cig" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg></div>
-    <div class="k-fauteuil">
-      <figure class="reveal">
-        <div class="img"><img src="assets/img/concours/velours-guepards.jpg" alt="Gros plan du dossier : guépards en rangs sur le velours moutarde, cadre noir." width="1080" height="810" loading="lazy"></div>
-        <figcaption class="k-meta">Le dossier, en détail</figcaption>
-      </figure>
+    <div class="mot-in">
+      <figure class="reveal"><img src="assets/img/concours/jarre-verticale.jpg" width="1200" height="1500" alt="Le fauteuil près d'une jarre en terre cuite, devant une porte en bois, dans la lumière du soir." loading="lazy"></figure>
       <div class="reveal">
-        <p class="k-caps titre">Le fauteuil</p>
-        <p class="k-deck deck">Un velours moutarde, des guépards qui défilent sur le dossier, un cadre noir aux lignes nettes.</p>
-        <dl class="k-fiche">
-          <div><dt>Maison</dt><dd><a href="https://www.chehoma.com/fr/" target="_blank" rel="noopener">Chehoma</a></dd></div>
-          <div><dt>Assise et dossier</dt><dd>Velours moutarde à motif de guépards</dd></div>
-          <div><dt>Structure</dt><dd>Cadre noir</dd></div>
-          <div><dt>Valeur</dt><dd>853&nbsp;€ TTC, prix public en boutique</dd></div>
-        </dl>
+        <p class="eyebrow">Le mot de Lucie</p>
+        <h2>Deux ans, ça se fête.</h2>
+        <h3>Pourquoi un concours&#8239;?</h3>
+        <p>Le 24 décembre, cela fera deux ans que j'ai repris les rênes de la boutique. J'avais envie de marquer le coup, et de le faire avec vous.</p>
+        <p>C'est aussi une façon de faire connaître Déco Sud, et avec elle le dynamisme de notre village. La Cadière a beaucoup à offrir, et j'aime l'idée qu'un jeu de Noël donne envie de venir s'y promener.</p>
+        <h3>Pourquoi ce fauteuil&#8239;?</h3>
+        <p>Parce qu'un fauteuil est un bel objet, une pièce forte dans un intérieur. Il a du caractère, et pourtant il se marie avec tout&#8239;: il n'a pas besoin d'être assorti au reste de la maison, il peut très bien vivre dépareillé, et c'est souvent là qu'il est le plus beau.</p>
+        <p>On l'installe dans un salon, dans une entrée, dans une chambre, dans un bureau…</p>
+        <p class="sign">Lucie, Déco Sud</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 6. Le règlement -->
-<section class="k-sec" id="reglement">
+<!-- 4. Informations et règlement -->
+<section class="infos" id="reglement">
   <div class="wrap">
-    <div class="k-head reveal k-noprint"><h2>Le règlement</h2><svg class="cig" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg></div>
+    <div class="infos-head reveal k-noprint">
+      <h2>Les informations</h2>
+      <p>Les dates, la remise du fauteuil et le règlement complet.</p>
+    </div>
+    <ul class="k-table reveal k-noprint">
+      <li><span class="quoi">Ouverture du jeu</span><span class="quand">Mardi 1<sup>er</sup> décembre, 18&nbsp;h</span></li>
+      <li><span class="quoi">Clôture des participations</span><span class="quand">Vendredi 18 décembre, 12&nbsp;h</span></li>
+      <li><span class="quoi">Tirage au sort, à la boutique</span><span class="quand">Vendredi 18 décembre, 18&nbsp;h</span><span class="note">En direct sur Instagram, devant un témoin. Un gagnant et deux suppléants.</span></li>
+      <li><span class="quoi">Remise du fauteuil</span><span class="quand">Livré ou retiré à la boutique</span><span class="note">Livraison offerte partout en France métropolitaine, Corse comprise.</span></li>
+    </ul>
     <div class="k-regl">
-      <div class="reveal">
-        <p class="intro">Tout ce qu'il faut savoir, en détail. Aussi disponible à la boutique, sur simple demande.</p>
+      <div class="intro k-noprint reveal">
+        <p>Le règlement, en détail.</p>
         <a class="link" href="assets/concours/reglement-concours-noel.pdf" download>Télécharger en PDF</a>
       </div>
-      <div class="reveal">
-        <details class="cc-volet">
-          <summary><span class="txt">Lire le règlement complet</span><span class="plus" aria-hidden="true"></span></summary>
+      <details class="cc-volet">
+        <summary><span class="txt">Lire le règlement complet</span><span class="plus" aria-hidden="true"></span></summary>
         <!-- DEBUT-REGLEMENT (ce bloc sert aussi à fabriquer le PDF) -->
                 <p class="k-print-title">Un fauteuil pour Noël · Règlement du jeu</p>
         <p class="k-print-sub">Déco Sud, 8 rue Gabriel Péri, 83740 La Cadière-d'Azur · chezdecosud.fr/concours.html</p>
@@ -293,34 +230,35 @@ body.cc::before { display: none; }
           <p>La société Déco Sud, SAS immatriculée sous le numéro SIRET 938 418 001 00013, dont le siège est situé 8 rue Gabriel Péri, 83740 La Cadière-d'Azur (ci-après « l'Organisateur »), organise un jeu gratuit et sans obligation d'achat intitulé « Un fauteuil pour Noël » (ci-après « le Jeu »).</p>
 
           <h3>Article 2 · Durée</h3>
-          <p>Le Jeu est ouvert sur Instagram du mardi 1<sup>er</sup> décembre 2026 à 18&nbsp;h au dimanche 13 décembre 2026 à 23&nbsp;h&nbsp;59, heure de Paris.</p>
+          <p>Le Jeu est ouvert sur Instagram du mardi 1<sup>er</sup> décembre 2026 à 18&nbsp;h au vendredi 18 décembre 2026 à 12&nbsp;h, heure de Paris.</p>
 
           <h3>Article 3 · Qui peut participer</h3>
           <p>Le Jeu est ouvert à toute personne physique majeure résidant en France métropolitaine, Corse comprise, à l'exception des membres du personnel de l'Organisateur, des personnes ayant participé à l'organisation du Jeu et des membres de leur foyer.</p>
 
           <h3>Article 4 · Comment participer</h3>
-          <p>Pour participer, il faut&#8239;:</p>
+          <p>Pour participer, il faut, avant la clôture du Jeu&#8239;:</p>
           <ul>
+            <li>aimer la publication du Jeu&#8239;;</li>
             <li>être abonné au compte Instagram @decosud_83740 au moment du tirage&#8239;;</li>
-            <li>publier, sous la publication du Jeu, un commentaire qui identifie deux personnes réelles de son entourage.</li>
+            <li>publier, sous la publication du Jeu, un commentaire qui identifie au moins deux personnes réelles de son entourage.</li>
           </ul>
-          <p>Une seule participation est retenue par personne et par compte, quel que soit le nombre de commentaires. Aimer ou partager la publication est bienvenu, mais n'est pas une condition de participation. Si la publication du Jeu est partagée en collaboration avec un autre compte, il s'agit d'une seule et même publication. Seuls les commentaires publiés sur la publication Instagram du Jeu sont pris en compte.</p>
+          <p>Une seule participation est retenue par personne et par compte, quel que soit le nombre de commentaires ou de personnes identifiées. Dire dans le commentaire où le fauteuil serait installé est bienvenu, mais facultatif&#8239;; partager la publication ne l'est pas davantage. Si la publication du Jeu est partagée en collaboration avec un autre compte, il s'agit d'une seule et même publication. Seuls les commentaires publiés sur la publication Instagram du Jeu sont pris en compte.</p>
           <p>Est nulle toute participation incomplète, faite depuis plusieurs comptes ou un faux compte, automatisée, identifiant des comptes de marques ou des personnes sans lien avec le participant, ou contraire au présent règlement.</p>
 
           <h3>Article 5 · Le lot</h3>
-          <p>Le Jeu est doté d'un lot unique&#8239;: un fauteuil de la maison Chehoma, en velours moutarde à motif de guépards et cadre noir, tel que présenté sur la publication du Jeu et sur chezdecosud.fr, d'une valeur commerciale de 853&nbsp;€ TTC (prix public pratiqué à la boutique). Le lot ne peut être ni échangé, ni repris, ni converti en argent. En cas de force majeure, l'Organisateur peut le remplacer par un lot de valeur égale ou supérieure.</p>
+          <p>Le Jeu est doté d'un lot unique&#8239;: un fauteuil de la maison Chehoma, en velours curcuma brodé, à structure en bois, tel que présenté sur la publication du Jeu et sur chezdecosud.fr, d'une valeur commerciale de 849&nbsp;€ TTC (prix public pratiqué à la boutique). Le lot ne peut être ni échangé, ni repris, ni converti en argent. En cas de force majeure, l'Organisateur peut le remplacer par un lot de valeur égale ou supérieure.</p>
 
           <h3>Article 6 · Le tirage au sort</h3>
-          <p>La liste des participations valides est arrêtée et dédoublonnée le lundi 14 décembre 2026. Le tirage au sort a lieu le mardi 15 décembre 2026 à 18&nbsp;h, à la boutique, en direct sur Instagram et en présence d'un témoin extérieur à l'Organisateur, au moyen d'un outil de tirage au sort en ligne. Trois participants sont tirés au hasard&#8239;: le premier est la personne gagnante, les deux suivants le premier et le second suppléant. L'abonnement et la conformité du commentaire sont vérifiés pendant le tirage. Un procès-verbal est signé par l'Organisateur et le témoin.</p>
+          <p>La liste des participations est arrêtée et dédoublonnée à la clôture du Jeu, le vendredi 18 décembre 2026 à 12&nbsp;h. Le tirage au sort a lieu le même jour à 18&nbsp;h, à la boutique, en direct sur Instagram et en présence d'un témoin extérieur à l'Organisateur, au moyen d'un outil de tirage au sort en ligne. Trois participants sont tirés au hasard&#8239;: le premier est la personne gagnante, les deux suivants le premier et le second suppléant. Le j'aime, l'abonnement et la conformité du commentaire des personnes tirées au sort sont vérifiés pendant le tirage&#8239;; si l'un d'eux manque, un nouveau tirage est effectué. Un procès-verbal est signé par l'Organisateur et le témoin.</p>
 
           <h3>Article 7 · Annonce et remise du lot</h3>
-          <p>La personne gagnante est prévenue le jour du tirage par message privé envoyé depuis le seul compte @decosud_83740. Elle dispose de 48 heures pour répondre, soit jusqu'au jeudi 17 décembre 2026 à 18&nbsp;h. Sans réponse, le lot revient au premier suppléant, puis au second, qui disposent chacun de 24 heures. Le pseudonyme de la personne gagnante est annoncé sur Instagram&#8239;; sa photo n'est publiée qu'avec son accord.</p>
+          <p>La personne gagnante est prévenue le jour du tirage par message privé envoyé depuis le seul compte @decosud_83740. Elle dispose de 48 heures pour répondre, soit jusqu'au dimanche 20 décembre 2026 à 18&nbsp;h. Sans réponse, le lot revient au premier suppléant, puis au second, qui disposent chacun de 24 heures. Le pseudonyme de la personne gagnante est annoncé sur Instagram&#8239;; sa photo n'est publiée qu'avec son accord.</p>
           <p>Au choix de la personne gagnante, le fauteuil est&#8239;:</p>
           <ul>
             <li>soit retiré à la boutique, aux heures d'ouverture, sur présentation d'une pièce d'identité&#8239;;</li>
-            <li>soit livré à l'adresse qu'elle indique en France métropolitaine, Corse comprise, frais de livraison à la charge de l'Organisateur, par le transporteur de son choix. L'Organisateur s'efforce d'organiser la livraison avant le 25 décembre 2026 sans pouvoir la garantir, les délais dépendant du transporteur.</li>
+            <li>soit livré à l'adresse qu'elle indique en France métropolitaine, Corse comprise, frais de livraison à la charge de l'Organisateur, par le transporteur de son choix. Le délai de livraison dépend du transporteur et n'est pas garanti&#8239;; une livraison avant le 25 décembre 2026 ne peut pas être promise.</li>
           </ul>
-          <p>Le lot doit être retiré, ou l'adresse de livraison communiquée, au plus tard le samedi 9 janvier 2027. Passé cette date, il est perdu. L'Organisateur ne demande jamais de paiement, de coordonnées bancaires ni de clic sur un lien.</p>
+          <p>Le lot doit être retiré, ou l'adresse de livraison communiquée, au plus tard le samedi 16 janvier 2027. Passé cette date, il est perdu. L'Organisateur ne demande jamais de paiement, de coordonnées bancaires ni de clic sur un lien.</p>
 
           <h3>Article 8 · Instagram</h3>
           <p>Le Jeu n'est ni organisé, ni parrainé, ni géré par Instagram ou Meta Platforms, Inc., qui ne pourront être tenus pour responsables de son déroulement. Chaque participant dégage Instagram de toute responsabilité. Les informations communiquées le sont à l'Organisateur et non à Instagram. Les comptes partenaires qui relaient le Jeu ne l'organisent pas.</p>
@@ -339,19 +277,18 @@ body.cc::before { display: none; }
           <p>Le présent règlement est soumis au droit français. Toute réclamation doit être adressée par écrit à l'Organisateur au plus tard le 31 janvier 2027. À défaut d'accord amiable, le litige sera porté devant les tribunaux compétents.</p>
         </div>
         <!-- FIN-REGLEMENT -->
-        </details>
-      </div>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- 7. Fin -->
+<!-- 5. Fin -->
 <section class="k-fin k-noprint">
   <div class="wrap reveal">
     <div class="trio" aria-hidden="true"><svg class="cig" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg><svg class="cig" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg><svg class="cig" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg></div>
-    <p class="k-caps titre">Venez nous voir</p>
-    <p class="k-deck deck">8 rue Gabriel Péri, La Cadière-d'Azur</p>
-    <p class="k-meta">Du mardi au samedi, 10&nbsp;h - 12&nbsp;h&nbsp;30 et 14&nbsp;h&nbsp;30 - 18&nbsp;h&nbsp;30. Le dimanche, 10&nbsp;h - 13&nbsp;h.</p>
+    <p class="titre">Venez nous voir</p>
+    <p>8 rue Gabriel Péri, La Cadière-d'Azur</p>
+    <p>Du mardi au samedi, 10&nbsp;h - 12&nbsp;h&nbsp;30 et 14&nbsp;h&nbsp;30 - 18&nbsp;h&nbsp;30. Le dimanche, 10&nbsp;h - 13&nbsp;h.</p>
     <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=D%C3%A9co%20Sud%2C%208%20rue%20Gabriel%20P%C3%A9ri%2C%2083740%20La%20Cadi%C3%A8re-d%27Azur" data-umami-event="clic-itineraire" target="_blank" rel="noopener">Itinéraire</a>
   </div>
 </section>
