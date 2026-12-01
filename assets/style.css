@@ -913,14 +913,14 @@ body.disques-page::before { display: none; }
 .disques-intro .signature::before { content: "- "; }
 
 /* Couleurs des pochettes (tokens de la charte) */
-.pc-nuit   { --fond: #1F1C1A; --trait: #F3EEE6; }
-.pc-mer    { --fond: var(--mediterranee); --trait: #F3EEE6; }
-.pc-terre  { --fond: var(--terre-cuite); --trait: #F7EFE6; }
-.pc-olive  { --fond: var(--olive-charte); --trait: #F3EEE6; }
+.pc-nuit   { --fond: #1F1C1A; --trait: #F3EEE6; --rond: var(--ocre); }      /* noir, centre mimosa */
+.pc-mer    { --fond: var(--mediterranee); --trait: #F3EEE6; --rond: #E07A2F; }  /* bleu, centre orange */
+.pc-terre  { --fond: var(--terre-cuite); --trait: #F7EFE6; --rond: var(--ciel); } /* terre cuite, centre bleu ciel */
+.pc-olive  { --fond: var(--olive-charte); --trait: #F3EEE6; --rond: #EFE4CF; }  /* olive, centre lin */
 
 /* Pochette : commune à la grande, aux miniatures et au bandeau d'accueil */
 .pochette, .mini { background: var(--fond); color: var(--trait); }
-.p-art { display: block; align-self: center; justify-self: center; width: auto; color: var(--ocre); }
+.p-art { display: block; align-self: center; justify-self: center; width: auto; color: var(--rond); }
 .p-haut { display: flex; justify-content: space-between; font-family: var(--sans); font-weight: 500; text-transform: uppercase; letter-spacing: .24em; }
 .p-titre, .mini-titre { font-family: var(--disque); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; line-height: 1; }
 
@@ -942,7 +942,7 @@ body.disques-page::before { display: none; }
   #1f1c19;
   box-shadow: inset 0 0 0 2px #151311; }
 .sillons::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 30deg, transparent 0 12%, rgba(255,255,255,.09) 16%, transparent 22% 62%, rgba(255,255,255,.06) 66%, transparent 72%); }
-.rond { position: absolute; inset: 33%; border-radius: 50%; background: var(--ocre); color: var(--encre); display: grid; place-items: center; align-content: center; gap: 2px; text-align: center; }
+.rond { position: absolute; inset: 33%; border-radius: 50%; background: var(--rond); transition: background .6s; color: var(--encre); display: grid; place-items: center; align-content: center; gap: 2px; text-align: center; }
 .rond::after { content: ""; position: absolute; width: 5%; aspect-ratio: 1; border-radius: 50%; background: #fff; top: 47.5%; left: 47.5%; }
 .rond .cig { font-size: 14px; color: currentColor; transform: translateY(-6px); }
 .rond-txt { font-family: var(--serif); font-style: italic; font-size: 11px; line-height: 1; transform: translateY(-4px); }
