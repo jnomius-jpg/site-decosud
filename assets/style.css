@@ -136,6 +136,63 @@ a:hover .zoom img, .zoom:hover img { transform: scale(1.05); }
 .nav a:hover::after, .nav a[aria-current="page"]::after { right: 0; }
 .menu-btn { display: none; background: none; border: 0; padding: 8px; cursor: pointer; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
 
+/* ---------- Musique en boutique (assets/musique.js) ---------- */
+.ecoute {
+  position: relative; flex: 1 1 auto; min-width: 0; max-width: 560px; margin: 0 clamp(16px, 3vw, 48px);
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: none; border: 0; padding: 6px 0; cursor: pointer; color: inherit; font: inherit; text-align: left;
+  transition: opacity .6s;
+}
+.header .nav { flex: none; }
+.header .nav a { white-space: nowrap; }
+.ecoute.attente { opacity: 0; pointer-events: none; }
+.ecoute-barres { flex: none; display: inline-flex; align-items: flex-end; gap: 2px; height: 9px; }
+.ecoute-barres i { display: block; width: 1.5px; height: 9px; background: #9e9b95; transform-origin: bottom; transition: background .4s; }
+.ecoute-barres i:nth-child(1) { transform: scaleY(.55); }
+.ecoute-barres i:nth-child(2) { transform: scaleY(1); }
+.ecoute-barres i:nth-child(3) { transform: scaleY(.7); }
+.ecoute.vit .ecoute-barres i { background: var(--ocre); animation: ecoute-onde 1.6s ease-in-out infinite alternate; }
+.ecoute.vit .ecoute-barres i:nth-child(2) { animation-duration: 1.25s; animation-delay: -.4s; }
+.ecoute.vit .ecoute-barres i:nth-child(3) { animation-duration: 1.9s; animation-delay: -.9s; }
+.ecoute.charge .ecoute-barres i { background: var(--ocre); }
+@keyframes ecoute-onde { 0% { transform: scaleY(.3); } 50% { transform: scaleY(1); } 100% { transform: scaleY(.5); } }
+.ecoute-texte { min-width: 0; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.ecoute-statut { flex: none; font-family: var(--sans); font-size: 9px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--encre); }
+.ecoute-statut .court { display: none; }
+.ecoute-point { flex: none; color: var(--ocre); font-size: 12px; line-height: 1; }
+.ecoute-titre { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: var(--sans); font-size: 12.5px; font-weight: 400; letter-spacing: .02em; color: var(--encre); }
+.ecoute-astuce {
+  position: absolute; left: 50%; top: 100%; transform: translate(-50%, -2px); white-space: nowrap;
+  font-family: var(--sans); font-size: 8.5px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--taupe);
+  opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s;
+}
+.ecoute-astuce::before { content: "\25B6\FE0E"; font-size: 7px; margin-right: 6px; color: var(--ocre); }
+.ecoute.joue .ecoute-astuce::before { content: "\275A\275A"; letter-spacing: -.1em; }
+.ecoute:hover .ecoute-astuce, .ecoute:focus-visible .ecoute-astuce, .ecoute.joue .ecoute-astuce, .ecoute.sans-extrait .ecoute-astuce { opacity: 1; transform: translate(-50%, 0); }
+.ecoute:hover .ecoute-titre, .ecoute.joue .ecoute-titre { color: var(--terre-cuite); }
+.ecoute:focus-visible { outline: 1px solid var(--chanvre); outline-offset: 4px; }
+/* Peu de place (petits écrans ou menu complet) : statut au-dessus du titre */
+@media (max-width: 1320px) {
+  .ecoute-texte { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .ecoute-point { display: none; }
+  .ecoute-statut { font-size: 8px; letter-spacing: .14em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .ecoute-titre { max-width: 100%; }
+  .ecoute-astuce { left: 0; transform: translate(17px, -2px); }
+  .ecoute:hover .ecoute-astuce, .ecoute:focus-visible .ecoute-astuce, .ecoute.joue .ecoute-astuce, .ecoute.sans-extrait .ecoute-astuce { transform: translate(17px, 0); }
+}
+@media (max-width: 900px) {
+  .ecoute { margin: 0 12px; justify-content: flex-start; max-width: none; }
+  .ecoute-astuce { display: none; }
+  .ecoute-titre { font-size: 12px; letter-spacing: 0; }
+  .ecoute-statut .long { display: none; }
+  .ecoute-statut .court { display: inline; }
+  /* Pas de survol au doigt : un petit ▶ discret après le titre */
+  .ecoute-titre::after { content: "\00a0\00a0\25B6\FE0E"; font-size: 7px; color: var(--ocre); vertical-align: 1px; }
+  .ecoute.joue .ecoute-titre::after { content: "\00a0\00a0\275A\275A"; }
+}
+@media (max-width: 360px) { .ecoute-statut { font-size: 7.5px; letter-spacing: .14em; } }
+@media (prefers-reduced-motion: reduce) { .ecoute.vit .ecoute-barres i { animation: none; } }
+
 @media (max-width: 900px) {
   .menu-btn { display: block; }
   .nav {
