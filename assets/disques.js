@@ -1,6 +1,7 @@
 /* ==========================================================
    LES DISQUES DE LA MAISON (disques.html)
-   Quatre disques, chacun une pochette en aplat de couleur.
+   Quatre disques, chacun une pochette en aplat de couleur avec un
+   croquis au trait (assets/pochettes.svg, symbole #p-<id>).
    Un clic sur un morceau joue l'extrait Deezer de 30 s ; le disque
    tourne, puis enchaîne le morceau suivant comme une face qui défile.
    ========================================================== */
@@ -9,8 +10,8 @@
 
   var DISQUES = [
     {
-      id: "clair-obscur", num: "Disque I", titre: "Clair-obscur", couleur: "encre",
-      texte: "Quand le jour baisse et que les lampes prennent le relais. Les objets changent de visage, le verre devient ambre, les ombres s'allongent sur les étagères. Des voix qui prennent leur temps, une basse qui enveloppe la pièce.",
+      id: "clair-obscur", num: "Disque I", titre: "Clair-obscur", couleur: "nuit",
+      texte: "La fin du jour, quand les ombres s'allongent et qu'on n'a pas encore allumé. Une musique qu'on n'écoute pas vraiment : on s'y perd. Les basses lentes de Bristol, la voix de Sade, la trompette de Chet Baker. Entre mélancolie et contemplation, un peu de saudade.",
       deezer: "",
       pistes: [
         ["Angel", "Massive Attack"], ["So Real", "Jeff Buckley"], ["Heaven", "I Monster"],
@@ -19,8 +20,8 @@
       ]
     },
     {
-      id: "un-autre-sud", num: "Disque II", titre: "Un autre Sud", couleur: "cobalt",
-      texte: "Le Sud ne s'arrête pas à la Méditerranée. Il passe par Beyrouth, par Rio, par une guitare qui joue Satie. Des voix qui ont le grain de la terre cuite, et des rythmes qui ondulent l'après-midi, quand la rue se tait.",
+      id: "un-autre-sud", num: "Disque II", titre: "Un autre Sud", couleur: "mer",
+      texte: "Fairuz, que le Liban écoute le matin avec le café. Le samba-jazz de Rio, une Gnossienne de Satie à la guitare. Un Sud plus large que le nôtre, de Beyrouth au Brésil, chaud et un peu nostalgique.",
       deezer: "",
       pistes: [
         ["Wahdon", "Fairuz"], ["Naranjita", "Manduka"], ["Nebulosa", "Tenório Jr."],
@@ -29,8 +30,8 @@
       ]
     },
     {
-      id: "a-table-tard", num: "Disque III", titre: "À table, tard", couleur: "terra",
-      texte: "Le dîner qui s'étire, les bougies qui baissent, les verres qu'on remplit une dernière fois. Ce qui délie les conversations et finit, parfois, par faire taper du pied sous la nappe.",
+      id: "a-table-tard", num: "Disque III", titre: "À table, tard", couleur: "terre",
+      texte: "La soul des années 70, et celle d'aujourd'hui qui lui ressemble. Des voix chaudes, un groove qui ne force jamais. Le dîner s'étire, on ressert un verre, et vers la fin quelqu'un monte le son.",
       deezer: "",
       pistes: [
         ["Inner City Blues (Make Me Wanna Holler)", "Marvin Gaye"], ["Ain't No Sunshine", "Bill Withers"],
@@ -39,8 +40,8 @@
       ]
     },
     {
-      id: "de-mere-en-fils", num: "Disque IV", titre: "De mère en fils", couleur: "ocre",
-      texte: "Ses disques à elle, les miens, et ceux qu'on a fini par aimer tous les deux. Reggiani à côté de Led Zeppelin : à la boutique, personne ne s'en est jamais plaint.",
+      id: "de-mere-en-fils", num: "Disque IV", titre: "De mère en fils", couleur: "olive",
+      texte: "Mes disques, ceux de mon fils, et ceux qu'on a fini par aimer tous les deux. Reggiani à côté de Led Zeppelin, Sinatra à côté de Bronski Beat. Rien ne va ensemble, et pourtant tout se tient.",
       deezer: "",
       pistes: [
         ["Le vieux couple", "Serge Reggiani"], ["The World We Knew (Over and Over)", "Frank Sinatra"],
@@ -58,9 +59,11 @@
   var scene = $(".scene"), pistesEl = $(".pistes");
 
   /* ---------- Étagère ---------- */
+  function art(d) { return '<svg class="p-art" viewBox="0 0 100 100" aria-hidden="true"><use href="assets/pochettes.svg#p-' + d.id + '"/></svg>'; }
   rang.innerHTML = DISQUES.map(function (d, i) {
-    return '<button type="button" class="mini c-' + d.couleur + '" data-i="' + i + '" aria-label="' + d.num + ', ' + d.titre + '">' +
-      '<span class="mini-num">' + d.num + '</span><span class="mini-titre">' + d.titre + '</span></button>';
+    return '<button type="button" class="mini pc-' + d.couleur + '" data-i="' + i + '" aria-label="' + d.num + ', ' + d.titre + '">' +
+      '<span class="p-haut"><span>' + d.num.replace("Disque ", "") + '</span><span>Déco Sud</span></span>' + art(d) +
+      '<span class="mini-titre">' + d.titre + '</span></button>';
   }).join("");
 
   /* ---------- Audio ---------- */
@@ -135,10 +138,11 @@
     audio.pause(); piste = -1;
     var d = DISQUES[i];
     courant = i;
-    scene.className = "scene c-" + d.couleur + " change";
+    scene.className = "scene pc-" + d.couleur + " change";
     setTimeout(function () { scene.classList.remove("change"); }, 20);
     $(".p-num").textContent = d.num;
     $(".p-titre").textContent = d.titre;
+    $(".p-art use").setAttribute("href", "assets/pochettes.svg#p-" + d.id);
     $(".rond-num").textContent = d.num.replace("Disque ", "");
     $(".d-num").textContent = d.num + " · " + d.pistes.length + " morceaux";
     $(".d-titre").textContent = d.titre;
