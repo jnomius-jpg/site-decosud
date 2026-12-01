@@ -53,18 +53,96 @@
   ];
 
   var platine = document.querySelector(".platine");
-  var rang = document.querySelector(".etagere-rang");
-  if (!platine || !rang) return;
+  var pile = document.querySelector(".bac-pile");
+  if (!platine || !pile) return;
   var $ = function (s) { return platine.querySelector(s); };
   var scene = $(".scene"), pistesEl = $(".pistes");
+  var body = document.body;
+  var avant = document.querySelectorAll(".disques-cover, .disques-intro, .bac");
 
-  /* ---------- Étagère ---------- */
-  function art() { return '<svg class="p-art" viewBox="0 0 414 1020" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg>'; }
-  rang.innerHTML = DISQUES.map(function (d, i) {
-    return '<button type="button" class="mini pc-' + d.couleur + '" data-i="' + i + '" aria-label="' + d.num + ', ' + d.titre + '">' +
-      '<span class="p-haut"><span>' + d.num.replace("Disque ", "") + '</span><span>Déco Sud</span></span>' + art(d) +
-      '<span class="mini-titre">' + d.titre + '</span></button>';
+  /* ---------- Bac à vinyles : les 4 pochettes empilées, vues de face ---------- */
+  var N = DISQUES.length, actif = 0;
+  var CIG = '<svg class="p-art" viewBox="0 0 414 1020" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg>';
+  pile.innerHTML = DISQUES.map(function (d, i) {
+    return '<button type="button" class="bac-pochette pc-' + d.couleur + '" data-i="' + i + '" aria-label="' + d.num + ', ' + d.titre + '">' +
+      '<span class="p-haut"><span>Déco Sud</span><span>' + d.num + '</span></span>' + CIG +
+      '<span class="p-titre">' + d.titre + '</span><span class="p-filet"></span><span class="p-sign">La Cadière-d\'Azur</span></button>';
   }).join("");
+  var pochettes = pile.querySelectorAll(".bac-pochette");
+  var legende = document.querySelector(".bac-legende");
+  function mod(n) { return ((n % N) + N) % N; }
+  function feuilleter(n) {
+    actif = mod(n);
+    pochettes.forEach(function (b, i) {
+      var k = mod(i - actif);   /* 0 = premier plan, 1..3 = derrière */
+      b.style.setProperty("--k", k);
+      b.style.zIndex = N - k;
+      b.classList.toggle("devant", k === 0);
+      b.tabIndex = k === 0 ? 0 : -1;
+      b.setAttribute("aria-hidden", k === 0 ? "false" : "true");
+    });
+    var d = DISQUES[actif];
+    legende.innerHTML = '<span>' + d.num + ' · ' + d.pistes.length + ' morceaux</span>' + d.titre;
+  }
+  pile.addEventListener("click", function (e) {
+    var b = e.target.closest(".bac-pochette"); if (!b || glisse) return;
+    var i = +b.getAttribute("data-i");
+    if (i === actif) ouvrir(i); else feuilleter(i);
+  });
+  document.querySelector(".bac-ecouter").addEventListener("click", function () { ouvrir(actif); });
+  document.querySelectorAll(".bac-fleche").forEach(function (b) {
+    b.addEventListener("click", function () { feuilleter(actif + +b.getAttribute("data-sens")); });
+  });
+  /* Molette : on feuillette le bac ; arrivé au bout, la page défile normalement */
+  var dernier = 0;
+  pile.addEventListener("wheel", function (e) {
+    var dlt = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    var sens = dlt > 0 ? 1 : -1;
+    if ((sens > 0 && actif === N - 1) || (sens < 0 && actif === 0)) return;
+    e.preventDefault();
+    var t = Date.now(); if (t - dernier < 450 || Math.abs(dlt) < 4) return;
+    dernier = t; feuilleter(actif + sens);
+  }, { passive: false });
+  /* Glisser du doigt */
+  var x0 = null, glisse = false;
+  pile.addEventListener("pointerdown", function (e) { x0 = e.clientX; glisse = false; });
+  window.addEventListener("pointerup", function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { glisse = true; feuilleter(actif + (dx < 0 ? 1 : -1)); setTimeout(function () { glisse = false; }, 60); }
+  });
+
+  /* ---------- Ouvrir / fermer un disque : le bac s'efface, l'ambiance s'installe ---------- */
+  function ouvrir(i) {
+    var dejaOuvert = body.classList.contains("vue-disque");
+    choisir(i);
+    body.setAttribute("data-album", DISQUES[i].id);
+    if (dejaOuvert) return;
+    body.classList.add("bac-sort");
+    setTimeout(function () {
+      avant.forEach(function (el) { el.hidden = true; });
+      platine.hidden = false;
+      body.classList.remove("bac-sort");
+      body.classList.add("vue-disque");
+      window.scrollTo(0, 0);
+      requestAnimationFrame(function () { platine.classList.add("visible"); });
+    }, 450);
+  }
+  function fermer() {
+    audio.pause();
+    platine.classList.remove("visible");
+    body.classList.remove("vue-disque");
+    body.removeAttribute("data-album");
+    setTimeout(function () {
+      platine.hidden = true;
+      avant.forEach(function (el) { el.hidden = false; });
+      feuilleter(courant < 0 ? 0 : courant);
+      document.querySelector(".bac").scrollIntoView({ block: "center" });
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    }, 350);
+  }
+  $(".d-retour").addEventListener("click", fermer);
+  $(".d-suivant").addEventListener("click", function () { ouvrir(mod(courant + 1)); });
 
   /* ---------- Audio ---------- */
   var audio = new Audio();
@@ -133,7 +211,7 @@
   document.addEventListener("decosud:musique", function (e) { if (e.detail !== audio) audio.pause(); });
 
   /* ---------- Choisir un disque ---------- */
-  function choisir(i, defiler) {
+  function choisir(i) {
     if (i === courant) return;
     audio.pause(); piste = -1;
     var d = DISQUES[i];
@@ -154,15 +232,10 @@
         '<span class="t">' + p[0] + '</span><span class="a">' + p[1] + '</span>' +
         '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button></li>';
     }).join("");
-    rang.querySelectorAll(".mini").forEach(function (b, n) { b.setAttribute("aria-current", n === i ? "true" : "false"); });
     try { history.replaceState(null, "", "#" + d.id); } catch (e) {}
-    if (defiler) platine.scrollIntoView({ behavior: "smooth", block: "start" });
     etat();
   }
 
-  rang.addEventListener("click", function (e) {
-    var b = e.target.closest(".mini"); if (b) choisir(+b.getAttribute("data-i"), true);
-  });
   pistesEl.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-n]"); if (b) jouer(+b.getAttribute("data-n"));
   });
@@ -170,7 +243,8 @@
     if (!audio.paused) audio.pause(); else jouer(piste < 0 ? 0 : piste);
   });
 
-  var depart = 0;
+  var depart = -1;
   DISQUES.forEach(function (d, i) { if (location.hash === "#" + d.id) depart = i; });
-  choisir(depart, false);
+  feuilleter(depart < 0 ? 0 : depart);
+  if (depart >= 0) ouvrir(depart);
 })();

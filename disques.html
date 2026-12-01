@@ -7,12 +7,12 @@
 <meta name="description" content="Les disques de Déco Sud : la musique qu'on écoute à la boutique, rue Gabriel Péri à La Cadière-d'Azur, réunie en quatre disques à écouter.">
 <meta property="og:title" content="Les Disques de la maison | Déco Sud">
 <meta property="og:image" content="https://chezdecosud.fr/assets/img/Couverture%20TC%20la%20sardine.jpeg">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FAF9F6">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preload" href="assets/fonts/ebgaramond-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=0112i">
+<link rel="stylesheet" href="assets/style.css?v=0112l">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="2d82ac18-5d5f-419b-af55-7a590ce804e8"></script>
 </head>
 <body class="page disques-page">
@@ -24,6 +24,7 @@
     <button class="menu-btn" aria-expanded="false" aria-label="Ouvrir le menu">Menu</button>
   </div>
 </header>
+<div class="ambiance" aria-hidden="true"><i data-album="clair-obscur"></i><i data-album="un-autre-sud"></i><i data-album="a-table-tard"></i><i data-album="de-mere-en-fils"></i></div>
 <main id="contenu">
 
 <header class="cover disques-cover">
@@ -41,18 +42,25 @@
   <p class="signature">Lucie</p>
 </div>
 
-<section class="etagere wrap" aria-label="Les quatre disques">
-  <div class="etagere-rang"></div>
+<section class="bac" aria-label="Le bac à vinyles">
+  <div class="bac-zone">
+    <button type="button" class="bac-fleche" data-sens="-1" aria-label="Disque précédent"><span aria-hidden="true">←</span></button>
+    <div class="bac-pile"></div>
+    <button type="button" class="bac-fleche" data-sens="1" aria-label="Disque suivant"><span aria-hidden="true">→</span></button>
+  </div>
+  <p class="bac-legende" aria-live="polite"></p>
+  <button type="button" class="link bac-ecouter">Écouter <span aria-hidden="true">→</span></button>
 </section>
 
-<section class="platine wrap" aria-label="Le disque en écoute">
-  <div class="scene">
+<section class="platine wrap" aria-label="Le disque en écoute" hidden>
+  <div class="d-nav"><button type="button" class="link d-retour"><span aria-hidden="true">←</span> Tous les disques</button><button type="button" class="link d-suivant">Disque suivant <span aria-hidden="true">→</span></button></div>
+  <div class="scene-cadre"><div class="scene">
     <div class="vinyle" aria-hidden="true">
       <div class="sillons"></div>
       <div class="rond"><svg class="cig" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg><span class="rond-txt">Déco Sud</span><span class="rond-num"></span></div>
     </div>
     <div class="pochette"><div class="pochette-in"><span class="p-haut"><span>Déco Sud</span><span class="p-num"></span></span><svg class="p-art" viewBox="0 0 414 1020" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg><span class="p-titre"></span><span class="p-sign">La Cadière-d'Azur</span></div></div>
-  </div>
+  </div></div>
   <div class="disque-texte">
     <p class="eyebrow d-num"></p>
     <h2 class="d-titre"></h2>
@@ -82,9 +90,9 @@
     </div>
   </div>
 </footer>
-<script src="assets/donnees.js?v=0112i"></script>
-<script src="assets/main.js?v=0112i"></script>
-<script src="assets/musique.js?v=0112i"></script>
-<script src="assets/disques.js?v=0112i"></script>
+<script src="assets/donnees.js?v=0112l"></script>
+<script src="assets/main.js?v=0112l"></script>
+<script src="assets/musique.js?v=0112l"></script>
+<script src="assets/disques.js?v=0112l"></script>
 </body>
 </html>

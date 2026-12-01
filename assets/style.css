@@ -902,7 +902,6 @@ a.guide:hover .soon.lire { border-color: var(--encre); }
 @font-face { font-family: "Antonio"; src: url(fonts/antonio.woff2) format("woff2"); font-weight: 100 700; font-style: normal; font-display: swap; }
 :root { --disque: "Antonio", "Arial Narrow", sans-serif; }
 
-body.disques-page, body.disques-page .header, body.disques-page .footer { background: #fff; }
 body.disques-page::before { display: none; }
 .disques-cover { padding-bottom: 0; }
 .disques-cover .cover-quote { margin-bottom: 18px; }
@@ -943,7 +942,7 @@ body.disques-page::before { display: none; }
   box-shadow: inset 0 0 0 2px #151311; }
 .sillons::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 30deg, transparent 0 12%, rgba(255,255,255,.09) 16%, transparent 22% 62%, rgba(255,255,255,.06) 66%, transparent 72%); }
 .rond { position: absolute; inset: 33%; border-radius: 50%; background: var(--rond); transition: background .6s; color: var(--encre); display: grid; place-items: center; align-content: center; gap: 2px; text-align: center; }
-.rond::after { content: ""; position: absolute; width: 5%; aspect-ratio: 1; border-radius: 50%; background: #fff; top: 47.5%; left: 47.5%; }
+.rond::after { content: ""; position: absolute; width: 5%; aspect-ratio: 1; border-radius: 50%; background: #FAF9F6; top: 47.5%; left: 47.5%; }
 .rond .cig { font-size: 14px; color: currentColor; transform: translateY(-6px); }
 .rond-txt { font-family: var(--serif); font-style: italic; font-size: 11px; line-height: 1; transform: translateY(-4px); }
 .rond-num { position: absolute; bottom: 16%; font-family: var(--disque); font-size: 8px; letter-spacing: .2em; }
@@ -982,16 +981,95 @@ body.disques-page::before { display: none; }
 .mini:hover { transform: translateY(-3px); }
 .etagere-rang .mini[aria-current="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--encre); }
 
+/* Bac à vinyles (disques.html) : les 4 pochettes empilées vues de face, comme
+   dans un bac de disquaire ; celle de devant se soulève, comme saisie à la main. */
+.bac { padding: 8px 0 clamp(56px, 7vw, 96px); text-align: center; }
+.bac-zone { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 5vw, 64px); }
+.bac-pile { --t: clamp(200px, 23vw, 300px); position: relative; width: var(--t); height: calc(var(--t) * 1.25); perspective: 900px; touch-action: pan-y; }
+.bac-pochette { position: absolute; left: 0; bottom: 0; width: var(--t); aspect-ratio: 1; border: 0; padding: 8%; background: var(--fond); color: var(--trait); display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; text-align: left; font: inherit; cursor: pointer; container-type: inline-size; transform-origin: 50% 100%;
+  transform: translateY(calc(var(--k, 0) * -6.5%)) translateZ(calc(var(--k, 0) * -46px));
+  filter: brightness(calc(1 - var(--k, 0) * .07));
+  box-shadow: 0 16px 30px -22px rgba(20, 18, 16, .55), 0 1px 3px rgba(20, 18, 16, .12);
+  transition: transform .75s cubic-bezier(.22, 1, .36, 1), filter .75s, box-shadow .75s; -webkit-tap-highlight-color: transparent; }
+.bac-pochette::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: .14; mix-blend-mode: multiply; pointer-events: none; }
+.bac-pochette.devant { transform: translateY(-14px); box-shadow: 0 34px 48px -26px rgba(20, 18, 16, .6), 0 2px 6px rgba(20, 18, 16, .14); }
+.bac-pochette .p-haut { font-size: max(8px, 3.2cqi); }
+.bac-pochette .p-art { height: 20cqi; }
+.bac-pochette .p-titre { font-size: max(20px, 11cqi); }
+.p-filet { display: block; width: 18%; height: 1px; margin: 3.2cqi 0 2.4cqi; background: currentColor; opacity: .45; }
+.bac-pochette .p-sign { margin: 0; font-size: max(10px, 4.4cqi); }
+.bac-fleche { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--encre); font-size: 15px; cursor: pointer; transition: border-color .3s; -webkit-tap-highlight-color: transparent; }
+.bac-fleche:hover { border-color: var(--encre); }
+.bac-legende { margin: 26px 0 0; font-family: var(--disque); font-size: 18px; letter-spacing: .06em; text-transform: uppercase; color: var(--encre); }
+.bac-legende span { display: block; margin-bottom: 3px; font-family: var(--sans); font-size: 9.5px; font-weight: 500; letter-spacing: .24em; color: var(--taupe); }
+.bac-ecouter { margin-top: 14px; padding: 0; background: none; border: 0; cursor: pointer; font: inherit; }
+
+/* Ouverture d'un disque : le bac s'efface, puis le lecteur apparaît, centré à l'écran */
+.disques-cover, .disques-intro, .bac { transition: opacity .45s ease, transform .45s ease; }
+body.bac-sort .disques-cover, body.bac-sort .disques-intro, body.bac-sort .bac { opacity: 0; transform: translateY(-10px) scale(.985); }
+.platine[hidden] { display: none; }
+.platine { opacity: 0; transition: opacity .9s ease; }
+.platine.visible { opacity: 1; }
+body.vue-disque .platine { min-height: calc(100vh - 76px); min-height: calc(100svh - 76px); align-content: center; padding-top: 100px; padding-bottom: 56px; box-sizing: border-box; }
+.d-nav { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; }
+.d-retour, .d-suivant { padding: 0; background: none; border: 0; cursor: pointer; font: inherit; color: inherit; }
+
+/* Ambiances : halo radial propre à chaque disque, sur toute la page */
+body.disques-page { background: #FAF9F6; transition: color .8s ease; }
+body.disques-page .header, body.disques-page .footer { background: #FAF9F6; transition: background 1.4s ease, color .8s ease, border-color .8s ease; }
+.ambiance { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.ambiance i { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; background: radial-gradient(circle at 38% 48%, var(--c) 0%, var(--m) 45%, var(--b) 100%); }
+.ambiance::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 240px; opacity: .02; }
+.ambiance [data-album="clair-obscur"]    { --c: #4A3728; --m: #261C15; --b: #0D0B0A; }
+.ambiance [data-album="un-autre-sud"]    { --c: #8C5338; --m: #3A3634; --b: #112233; }
+.ambiance [data-album="a-table-tard"]    { --c: #7A3E2E; --m: #45231C; --b: #1C0F0D; }
+.ambiance [data-album="de-mere-en-fils"] { --c: #4E5438; --m: #2E3223; --b: #14170F; }
+body[data-album="clair-obscur"]    { --amb-txt: #F4F1EA; --amb-bord: rgba(13, 11, 10, .55); --amb-accent: #F2B705; }
+body[data-album="un-autre-sud"]    { --amb-txt: #F7F3EB; --amb-bord: rgba(17, 34, 51, .55); --amb-accent: #E07A2F; }
+body[data-album="a-table-tard"]    { --amb-txt: #F5EFE6; --amb-bord: rgba(28, 15, 13, .55); --amb-accent: #8FB1C4; }
+body[data-album="de-mere-en-fils"] { --amb-txt: #F3F1EA; --amb-bord: rgba(20, 23, 15, .55); --amb-accent: #EFE4CF; }
+body[data-album="clair-obscur"] .ambiance [data-album="clair-obscur"],
+body[data-album="un-autre-sud"] .ambiance [data-album="un-autre-sud"],
+body[data-album="a-table-tard"] .ambiance [data-album="a-table-tard"],
+body[data-album="de-mere-en-fils"] .ambiance [data-album="de-mere-en-fils"] { opacity: 1; }
+body.vue-disque { color: var(--amb-txt); --line: rgba(244, 241, 234, .15); }
+body.vue-disque .header { background: var(--amb-bord); color: var(--amb-txt); border-bottom-color: rgba(244, 241, 234, .15); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+body.vue-disque .footer { background: transparent; color: var(--amb-txt); border-top-color: rgba(244, 241, 234, .15); }
+body.vue-disque .footer a, body.vue-disque .footer p, body.vue-disque .footer span, body.vue-disque .footer abbr, body.vue-disque .footer .foot-info, body.vue-disque .footer .foot-legal { color: inherit; }
+body.vue-disque .ecoute-statut, body.vue-disque .ecoute-titre, body.vue-disque .ecoute-astuce { color: var(--amb-txt); }
+body.vue-disque .platine .eyebrow, body.vue-disque .pistes .n, body.vue-disque .pistes .a { color: var(--amb-txt); opacity: .62; }
+body.vue-disque .pistes .a { opacity: .7; }
+body.vue-disque .d-titre, body.vue-disque .pistes button { color: var(--amb-txt); }
+body.vue-disque .pistes button:hover .t, body.vue-disque .pistes .en-cours .t { color: var(--amb-accent); }
+body.vue-disque .pistes .eq i { background: var(--amb-accent); }
+body.vue-disque .pochette { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8); }
+body.vue-disque .link { color: var(--amb-txt); }
+
+/* Le disque reste visible pendant qu'on parcourt les titres */
+.platine { align-items: start; }
+.scene-cadre { position: sticky; top: 112px; z-index: 5; }
+
 /* Bandeau d'accueil « La maison en musique » (sous le manifeste) */
-.disques-accueil { padding: clamp(64px, 8vw, 110px) var(--gutter); text-align: center; }
+.disques-accueil { padding: clamp(64px, 8vw, 110px) var(--gutter) clamp(24px, 3vw, 40px); text-align: center; }
+.disques-accueil + #ambiances.section { padding-top: clamp(80px, 9vw, 140px); }
 .disques-accueil .display { margin: 0 0 14px; }
 .disques-accueil .lede { max-width: 520px; margin: 0 auto clamp(28px, 4vw, 44px); }
 .disques-accueil .etagere-rang { max-width: 720px; }
 .disques-accueil .link { display: inline-block; margin-top: clamp(24px, 3.5vw, 36px); }
 
 @media (max-width: 860px) {
-  .platine { grid-template-columns: 1fr; gap: 28px; }
+  .platine { grid-template-columns: 1fr; gap: 22px; }
   .scene { margin: 0 auto; width: min(100%, 480px); }
+  .scene-cadre { top: 76px; margin: 0 calc(var(--gutter) * -1); padding: 12px var(--gutter) 14px; background: #FAF9F6; box-shadow: 0 1px 0 var(--line); }
+  body.vue-disque .scene-cadre { background: var(--amb-bord); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  body.vue-disque .platine { padding-top: 92px; }
+}
+@media (max-width: 560px) {
+  .scene { width: min(100%, 300px); }
+  .bac-pile { --t: min(58vw, 220px); }
+  .bac-fleche { width: 38px; height: 38px; }
+  .rond-num { display: none; }
+  .disques-intro { padding-bottom: 20px; }
 }
 @media (max-width: 560px) {
   .etagere-rang { gap: 8px; }
