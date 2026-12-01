@@ -143,6 +143,15 @@ a:hover .zoom img, .zoom:hover img { transform: scale(1.05); }
   background: none; border: 0; padding: 6px 0; cursor: pointer; color: inherit; font: inherit; text-align: left;
   transition: opacity .6s;
 }
+.ecoute-bloc { position: relative; flex: 1 1 auto; min-width: 0; max-width: 560px; margin: 0 clamp(16px, 3vw, 48px); display: flex; justify-content: center; }
+.ecoute-bloc .ecoute { margin: 0; max-width: 100%; flex: 0 1 auto; }
+/* « Tous nos disques → », à côté de « Écouter un extrait », au survol */
+.ecoute-disques { position: absolute; left: 50%; top: 100%; margin-top: -6px; padding: 6px 0 6px 12px; white-space: nowrap; font-family: var(--sans); font-size: 8.5px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--encre); text-decoration: none; opacity: 0; pointer-events: none; transform: translateY(-2px); transition: opacity .3s, transform .3s, color .3s; }
+.ecoute-disques::before { content: "·"; position: absolute; left: 0; color: var(--chanvre); }
+.ecoute-bloc:hover .ecoute-disques, .ecoute-disques:focus-visible { opacity: 1; pointer-events: auto; transform: none; }
+.ecoute-disques:hover { color: var(--terre-cuite); }
+.ecoute-bloc .ecoute-astuce { left: auto; right: 50%; margin-right: 12px; transform: translate(0, -2px); }
+.ecoute-bloc .ecoute:hover .ecoute-astuce, .ecoute-bloc:hover .ecoute-astuce, .ecoute-bloc .ecoute.joue .ecoute-astuce, .ecoute-bloc .ecoute.sans-extrait .ecoute-astuce, .ecoute-bloc .ecoute.reprendre .ecoute-astuce { opacity: 1; transform: none; }
 .header .nav { flex: none; }
 .header .nav a { white-space: nowrap; }
 .ecoute.attente { opacity: 0; pointer-events: none; }
@@ -181,10 +190,16 @@ a:hover .zoom img, .zoom:hover img { transform: scale(1.05); }
   .ecoute-titre { max-width: 100%; }
   .ecoute-astuce { left: 0; transform: translate(17px, -2px); }
   .ecoute:hover .ecoute-astuce, .ecoute:focus-visible .ecoute-astuce, .ecoute.joue .ecoute-astuce, .ecoute.sans-extrait .ecoute-astuce, .ecoute.reprendre .ecoute-astuce { transform: translate(17px, 0); }
+  .ecoute-bloc { justify-content: flex-start; }
+  .ecoute-bloc .ecoute-astuce { left: 0; right: auto; margin: 0; transform: translate(17px, -2px); }
+  .ecoute-bloc:hover .ecoute-astuce, .ecoute-bloc .ecoute.joue .ecoute-astuce, .ecoute-bloc .ecoute.sans-extrait .ecoute-astuce, .ecoute-bloc .ecoute.reprendre .ecoute-astuce { transform: translate(17px, 0); }
+  .ecoute-disques { left: 168px; }
 }
 @media (max-width: 900px) {
   .ecoute { margin: 0 12px; justify-content: flex-start; max-width: none; }
-  .ecoute-astuce { display: none; }
+  .ecoute-bloc { margin: 0 12px; max-width: none; }
+  .ecoute-bloc .ecoute { margin: 0; }
+  .ecoute-astuce, .ecoute-disques { display: none; }
   .ecoute-titre { font-size: 12px; letter-spacing: 0; }
   .ecoute-statut .long { display: none; }
   .ecoute-statut .court { display: inline; }
@@ -1019,6 +1034,16 @@ body.disques-page { background: #FAF9F6; transition: color .8s ease; }
 body.disques-page .header, body.disques-page .footer { background: #FAF9F6; transition: background 1.4s ease, color .8s ease, border-color .8s ease; }
 .ambiance { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .ambiance i { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; background: radial-gradient(circle at 38% 48%, var(--c) 0%, var(--m) 45%, var(--b) 100%); }
+.ambiance b { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; background: radial-gradient(ellipse 70% 65% at 50% 58%, var(--p) 0%, color-mix(in srgb, var(--p) 35%, #FAF9F6) 45%, #FAF9F6 100%); }
+.ambiance b[data-album="clair-obscur"]    { --p: #E4D3BC; }
+.ambiance b[data-album="un-autre-sud"]    { --p: #E9CDB9; }
+.ambiance b[data-album="a-table-tard"]    { --p: #E8C8BC; }
+.ambiance b[data-album="de-mere-en-fils"] { --p: #D9DCC5; }
+body.disques-page:not(.vue-disque)[data-feuillet="clair-obscur"] .ambiance b[data-album="clair-obscur"],
+body.disques-page:not(.vue-disque)[data-feuillet="un-autre-sud"] .ambiance b[data-album="un-autre-sud"],
+body.disques-page:not(.vue-disque)[data-feuillet="a-table-tard"] .ambiance b[data-album="a-table-tard"],
+body.disques-page:not(.vue-disque)[data-feuillet="de-mere-en-fils"] .ambiance b[data-album="de-mere-en-fils"] { opacity: 1; }
+body.disques-page:not(.vue-disque) .header, body.disques-page:not(.vue-disque) .footer { background: rgba(250, 249, 246, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .ambiance::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 240px; opacity: .02; }
 .ambiance [data-album="clair-obscur"]    { --c: #4A3728; --m: #261C15; --b: #0D0B0A; }
 .ambiance [data-album="un-autre-sud"]    { --c: #8C5338; --m: #3A3634; --b: #112233; }
@@ -1081,3 +1106,6 @@ body.vue-disque .link { color: var(--amb-txt); }
   .d-texte { font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) { .scene.tourne .sillons, .scene.tourne .rond, .scene.charge .rond { animation: none; } .vinyle { transition: none; } }
+/* Menu à 7 onglets : on resserre entre 901 et 1180 px pour laisser de la place à l'indicateur */
+@media (min-width: 901px) and (max-width: 1180px) { .header .nav { gap: 16px; } }
+@media (min-width: 901px) and (max-width: 1020px) { .header .nav { gap: 12px; } .header .nav a { font-size: 11.5px; letter-spacing: .02em; } }
