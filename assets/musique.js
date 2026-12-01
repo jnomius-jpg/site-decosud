@@ -137,7 +137,7 @@
 
   /* ---------- Rotation ---------- */
   function actualiser() {
-    if (!audio.paused) return;   /* on ne change pas de morceau pendant l'écoute d'un extrait */
+    if (!audio.paused || verrou) return;   /* on ne change pas de morceau pendant l'écoute d'un extrait */
     var i = Math.floor(Date.now() / ROTATION_MS) % PLAYLIST.length;
     var m = PLAYLIST[i];
     var change = !courant || courant.titre !== m.titre || courant.artiste !== m.artiste;
@@ -151,6 +151,7 @@
   var audio = new Audio();
   audio.preload = "none";
   var extrait = null;      /* promesse de l'URL de l'extrait pour le morceau courant */
+  var verrou = false;      /* vrai pendant la reprise d'un extrait après un changement de page */
   var SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
 
   function jsonp(url) {
@@ -197,6 +198,7 @@
   el.addEventListener("touchstart", preparer, { passive: true });
   el.addEventListener("click", function () {
     if (!audio.paused) { audio.pause(); return; }
+    el.classList.remove("reprendre");
     var m = courant, p = preparer();
     if (!p) return;
     /* Débloque la lecture sur iPhone pendant le geste, avant la réponse de Deezer */
@@ -216,7 +218,39 @@
   });
   audio.addEventListener("ended", function () { try { audio.currentTime = 0; } catch (e) {} });
 
+  /* ---------- Continuité entre les pages ----------
+     Le site a plusieurs pages : changer de page coupe le son. On garde le morceau,
+     l'adresse de l'extrait et la position, puis on reprend sur la page suivante.
+     Si le navigateur bloque la reprise automatique (iPhone notamment), le morceau
+     reste affiché et un toucher le relance là où il s'était arrêté. */
+  var CLE = "decosud-extrait";
+  window.addEventListener("pagehide", function () {
+    try {
+      if (!audio.paused && audio.src && audio.src !== SILENCE && courant) {
+        sessionStorage.setItem(CLE, JSON.stringify({ titre: courant.titre, artiste: courant.artiste, url: audio.currentSrc || audio.src, t: audio.currentTime, at: Date.now() }));
+      } else sessionStorage.removeItem(CLE);
+    } catch (e) {}
+  });
+  ["pause", "ended"].forEach(function (ev) { audio.addEventListener(ev, function () { if (!el.classList.contains("reprendre")) verrou = false; }); });
+  function reprendre() {
+    var r = null;
+    try { r = JSON.parse(sessionStorage.getItem(CLE) || "null"); sessionStorage.removeItem(CLE); } catch (e) { return; }
+    if (!r || !r.url || Date.now() - r.at > 20000 || r.t > 29) return;
+    verrou = true;
+    setTimeout(function () { if (audio.paused) { verrou = false; el.classList.remove("reprendre"); } }, 60000);
+    afficher({ titre: r.titre, artiste: r.artiste }, ouvert(Date.now()));
+    extrait = Promise.resolve(r.url);
+    audio.preload = "auto";
+    audio.src = r.url;
+    audio.addEventListener("loadedmetadata", function () { try { audio.currentTime = r.t; } catch (e) {} }, { once: true });
+    audio.play().then(function () { el.classList.remove("reprendre"); }).catch(function () {
+      el.classList.add("reprendre");
+      astuceEl.textContent = "Reprendre l'extrait";
+    });
+  }
+
   /* ---------- Démarrage ---------- */
+  reprendre();
   actualiser();
   var minuterie = setInterval(actualiser, ACTUALISATION_MS);
   document.addEventListener("visibilitychange", function () {
