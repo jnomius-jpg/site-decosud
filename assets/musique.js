@@ -1,6 +1,6 @@
 /* ==========================================================
    MUSIQUE EN BOUTIQUE - indicateur au centre de l'en-tête
-   Source : flux RSS public du profil Last.fm « Decosud » (via allorigins). Seuls les morceaux joués
+   Source : API Last.fm, profil « Decosud ». Seuls les morceaux joués
    pendant les horaires d'ouverture (heure de Paris) sont montrés.
    Extrait de 30 s : API publique Deezer (JSONP), au clic.
    ========================================================== */
@@ -9,13 +9,12 @@
 
   /* ---------- Réglages ---------- */
   var LASTFM_USER = "Decosud";
-  /* Flux RSS public du profil Last.fm, lu via le proxy CORS allorigins (sans cache) */
-  function urlFlux() {
-    return "https://api.allorigins.win/raw?url=" +
-      encodeURIComponent("https://ws.audioscrobbler.com/2.0/user/" + LASTFM_USER + "/recenttracks.rss?t=" + Date.now());
-  }
+  /* Clé API Last.fm, gratuite : https://www.last.fm/api/account/create
+     (le flux RSS de Last.fm n'existe plus : erreur 404 constatée le 01/12/2026).
+     L'API donne aussi le morceau en cours de lecture (« now playing »). */
+  var LASTFM_API_KEY = "";
   var REPLI = { titre: "Nebulosa", artiste: "Tenório Jr." };
-  var EN_DIRECT_MS = 6 * 60 * 1000;   /* « en écoute » si joué il y a moins de 6 min */
+  var EN_DIRECT_MS = 15 * 60 * 1000;  /* « en écoute » si en cours ou scrobblé il y a moins de 15 min (un morceau peut durer 10 min) */
   var ACTUALISATION_MS = 45 * 1000;
   /* Horaires d'ouverture, en minutes depuis minuit (0 = dimanche … 6 = samedi) */
   var HORAIRES = {
@@ -95,14 +94,20 @@
 
   /* ---------- Morceaux récents ---------- */
   function lireFlux() {
-    return fetch(urlFlux(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (xml) {
-      var doc = new DOMParser().parseFromString(xml, "text/xml");
-      if (doc.getElementsByTagName("parsererror").length) throw "xml";
-      return Array.prototype.map.call(doc.getElementsByTagName("item"), function (it) {
-        var champ = function (n) { var e = it.getElementsByTagName(n)[0]; return e ? e.textContent.trim() : ""; };
-        /* <title> : « Artiste – Titre » ; <pubDate> : date et heure de lecture */
-        var parts = champ("title").split(/\s+[–—-]\s+/);
-        return { artiste: parts.length > 1 ? parts.shift() : "", titre: parts.join(" - "), t: Date.parse(champ("pubDate")) };
+    if (!LASTFM_API_KEY) return Promise.reject("clé");
+    var u = "https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&format=json&limit=30&user=" +
+      encodeURIComponent(LASTFM_USER) + "&api_key=" + encodeURIComponent(LASTFM_API_KEY) + "&_=" + Date.now();
+    return fetch(u, { cache: "no-store" }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
+      var t = (d.recenttracks && d.recenttracks.track) || [];
+      if (!Array.isArray(t)) t = [t];
+      return t.map(function (x) {
+        var enCours = !!(x["@attr"] && x["@attr"].nowplaying === "true");
+        return {
+          titre: x.name,
+          artiste: x.artist && (x.artist["#text"] || x.artist.name),
+          t: enCours ? Date.now() : (x.date && +x.date.uts * 1000),
+          enCours: enCours
+        };
       });
     });
   }
@@ -113,7 +118,7 @@
       valides.sort(function (a, b) { return b.t - a.t; });
       var m = valides[0];
       if (!m) return afficher(REPLI, false);
-      var direct = ouvert(Date.now()) && Date.now() - m.t < EN_DIRECT_MS;
+      var direct = ouvert(Date.now()) && (m.enCours || Date.now() - m.t < EN_DIRECT_MS);
       afficher({ titre: m.titre, artiste: m.artiste }, direct);
     }).catch(function () {
       if (!courant) afficher(REPLI, false);
