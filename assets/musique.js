@@ -1,6 +1,6 @@
 /* ==========================================================
    MUSIQUE EN BOUTIQUE - indicateur au centre de l'en-tête
-   Source : profil Last.fm « Decosud ». Seuls les morceaux joués
+   Source : flux RSS public du profil Last.fm « Decosud » (via allorigins). Seuls les morceaux joués
    pendant les horaires d'ouverture (heure de Paris) sont montrés.
    Extrait de 30 s : API publique Deezer (JSONP), au clic.
    ========================================================== */
@@ -9,12 +9,11 @@
 
   /* ---------- Réglages ---------- */
   var LASTFM_USER = "Decosud";
-  /* Clé API Last.fm (gratuite : https://www.last.fm/api/account/create).
-     Si elle est renseignée, on interroge directement l'API Last.fm (en direct,
-     autorisée depuis un navigateur). Sinon, on passe par le flux RSS via rss2json. */
-  var LASTFM_API_KEY = "";
-  var RSS2JSON = "https://api.rss2json.com/v1/api.json?rss_url=" +
-    encodeURIComponent("https://ws.audioscrobbler.com/2.0/user/" + LASTFM_USER + "/recenttracks.rss");
+  /* Flux RSS public du profil Last.fm, lu via le proxy CORS allorigins (sans cache) */
+  function urlFlux() {
+    return "https://api.allorigins.win/raw?url=" +
+      encodeURIComponent("https://ws.audioscrobbler.com/2.0/user/" + LASTFM_USER + "/recenttracks.rss?t=" + Date.now());
+  }
   var REPLI = { titre: "Nebulosa", artiste: "Tenório Jr." };
   var EN_DIRECT_MS = 6 * 60 * 1000;   /* « en écoute » si joué il y a moins de 6 min */
   var ACTUALISATION_MS = 45 * 1000;
@@ -95,37 +94,21 @@
   }
 
   /* ---------- Morceaux récents ---------- */
-  function viaApi() {
-    var u = "https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&format=json&limit=50&user=" +
-      encodeURIComponent(LASTFM_USER) + "&api_key=" + encodeURIComponent(LASTFM_API_KEY);
-    return fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
-      var t = (d.recenttracks && d.recenttracks.track) || [];
-      if (!Array.isArray(t)) t = [t];
-      return t.map(function (x) {
-        var live = x["@attr"] && x["@attr"].nowplaying === "true";
-        return {
-          titre: x.name,
-          artiste: x.artist && (x.artist["#text"] || x.artist.name),
-          t: live ? Date.now() : (x.date && +x.date.uts * 1000)
-        };
-      });
-    });
-  }
-  function viaRss() {
-    return fetch(RSS2JSON).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
-      if (d.status !== "ok") throw d.message;
-      return (d.items || []).map(function (x) {
-        /* Titre du flux Last.fm : « Artiste – Morceau » ; pubDate en UTC */
-        var parts = String(x.title || "").split(/\s+[–—-]\s+/);
-        var s = String(x.pubDate || "");
-        var t = Date.parse(/[zZ]|[+-]\d\d:?\d\d$|GMT/.test(s) ? s : s.replace(" ", "T") + "Z");
-        return { artiste: parts.length > 1 ? parts.shift() : "", titre: parts.join(" - "), t: t };
+  function lireFlux() {
+    return fetch(urlFlux(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (xml) {
+      var doc = new DOMParser().parseFromString(xml, "text/xml");
+      if (doc.getElementsByTagName("parsererror").length) throw "xml";
+      return Array.prototype.map.call(doc.getElementsByTagName("item"), function (it) {
+        var champ = function (n) { var e = it.getElementsByTagName(n)[0]; return e ? e.textContent.trim() : ""; };
+        /* <title> : « Artiste – Titre » ; <pubDate> : date et heure de lecture */
+        var parts = champ("title").split(/\s+[–—-]\s+/);
+        return { artiste: parts.length > 1 ? parts.shift() : "", titre: parts.join(" - "), t: Date.parse(champ("pubDate")) };
       });
     });
   }
 
   function actualiser(apres) {
-    (LASTFM_API_KEY ? viaApi() : viaRss()).then(function (liste) {
+    lireFlux().then(function (liste) {
       var valides = liste.filter(function (m) { return m.titre && m.artiste && m.t && ouvert(m.t); });
       valides.sort(function (a, b) { return b.t - a.t; });
       var m = valides[0];
