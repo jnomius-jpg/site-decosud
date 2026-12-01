@@ -32,23 +32,33 @@ function dateLastfm(s) {
 
 function analyser(html) {
   const morceaux = [];
-  const lignes = html.split(/<tr\s/).slice(1);
-  for (const l of lignes) {
-    if (!/class="[^"]*chartlist-row/.test(l)) continue;
-    const titre = /class="chartlist-name"[\s\S]*?<a[^>]*title="([^"]*)"/.exec(l);
-    const artiste = /class="chartlist-artist"[\s\S]*?<a[^>]*title="([^"]*)"/.exec(l);
+  const re = /<tr\b[^>]*class="([^"]*chartlist-row[^"]*)"[^>]*>([\s\S]*?)<\/tr>/g;
+  let m;
+  while ((m = re.exec(html)) && morceaux.length < 30) {
+    const l = m[2];
+    const titre = /class="[^"]*chartlist-name[^"]*"[\s\S]*?<a\b[^>]*?title="([^"]*)"/.exec(l);
+    const artiste = /class="[^"]*chartlist-artist[^"]*"[\s\S]*?<a\b[^>]*?title="([^"]*)"/.exec(l);
     if (!titre || !artiste) continue;
-    const enCours = /chartlist-row--now-scrobbling/.test(l);
-    const horo = /class="chartlist-timestamp[\s\S]*?<span[^>]*title="([^"]*)"/.exec(l);
+    const enCours = /now-scrobbling/.test(m[1]) || /Scrobbling now|now playing/i.test(l);
+    const horo = /class="[^"]*chartlist-timestamp[^"]*"[\s\S]*?<span\b[^>]*?title="([^"]*)"/.exec(l);
     morceaux.push({
       titre: decoder(titre[1]),
       artiste: decoder(artiste[1]),
       enCours,
       t: enCours ? Date.now() : dateLastfm(horo && decoder(horo[1]))
     });
-    if (morceaux.length >= 30) break;
   }
   return morceaux;
+}
+
+async function page(chemin) {
+  const r = await fetch("https://www.last.fm/user/" + UTILISATEUR + chemin, {
+    headers: {
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+      "Accept": "text/html", "Accept-Language": "en-GB,en;q=0.9"
+    }
+  });
+  return { statut: r.status, html: await r.text() };
 }
 
 export default {
@@ -61,12 +71,24 @@ export default {
       "Vary": "Origin"
     };
     try {
-      const r = await fetch("https://www.last.fm/user/" + UTILISATEUR, {
-        headers: { "User-Agent": "Mozilla/5.0 (relais musique Deco Sud)", "Accept-Language": "en" },
-        cf: { cacheTtl: 30, cacheEverything: true }
-      });
-      if (!r.ok) throw new Error("Last.fm " + r.status);
-      return new Response(JSON.stringify({ morceaux: analyser(await r.text()) }), { headers: entetes });
+      const url = new URL(req.url);
+      /* Profil, puis page « library » (liste complète des écoutes) si besoin */
+      let p = await page("");
+      let morceaux = analyser(p.html);
+      let p2 = null;
+      if (!morceaux.length) { p2 = await page("/library"); morceaux = analyser(p2.html); }
+      if (url.searchParams.has("debug")) {
+        const extrait = (h) => { const i = h.indexOf("chartlist"); return h.slice(Math.max(0, i - 300), i + 2500); };
+        const info = (x) => x && {
+          statut: x.statut, longueur: x.html.length,
+          titre: (/<title>([^<]*)/.exec(x.html) || [])[1],
+          chartlist: (x.html.match(/chartlist-row/g) || []).length,
+          extrait: extrait(x.html)
+        };
+        return new Response(JSON.stringify({ morceaux, profil: info(p), library: info(p2) }, null, 1), { headers: entetes });
+      }
+      if (p.statut >= 400 && !morceaux.length) throw new Error("Last.fm " + p.statut);
+      return new Response(JSON.stringify({ morceaux }), { headers: entetes });
     } catch (e) {
       return new Response(JSON.stringify({ erreur: String(e.message || e), morceaux: [] }), { status: 502, headers: entetes });
     }
