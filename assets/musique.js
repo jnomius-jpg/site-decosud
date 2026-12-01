@@ -26,7 +26,7 @@
     5: [[600, 750], [870, 1110]],
     6: [[600, 750], [870, 1110]]
   };
-  var STATUT_DIRECT = "En écoute rue Gabriel Péri";
+  var STATUT_DIRECT = "En écoute à la boutique";
   var STATUT_DERNIER = "Dernière musique écoutée à la boutique";
   /* Versions courtes pour les petits écrans (menu burger) */
   var COURT_DIRECT = "En écoute";
