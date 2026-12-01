@@ -146,6 +146,8 @@ a:hover .zoom img, .zoom:hover img { transform: scale(1.05); }
 .header .nav { flex: none; }
 .header .nav a { white-space: nowrap; }
 .ecoute.attente { opacity: 0; pointer-events: none; }
+.ecoute-texte { transition: opacity .4s; }
+.ecoute.fondu .ecoute-texte { opacity: 0; }
 .ecoute-barres { flex: none; display: inline-flex; align-items: flex-end; gap: 2px; height: 9px; }
 .ecoute-barres i { display: block; width: 1.5px; height: 9px; background: #9e9b95; transform-origin: bottom; transition: background .4s; }
 .ecoute-barres i:nth-child(1) { transform: scaleY(.55); }

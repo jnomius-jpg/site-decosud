@@ -1,22 +1,66 @@
 /* ==========================================================
    MUSIQUE EN BOUTIQUE - indicateur au centre de l'en-tête
-   Source : flux RSS public du profil Last.fm « Decosud » (via allorigins). Seuls les morceaux joués
-   pendant les horaires d'ouverture (heure de Paris) sont montrés.
+   Morceaux choisis par la boutique, en rotation. Barres dorées animées
+   pendant les horaires d'ouverture (heure de Paris), grises sinon.
    Extrait de 30 s : API publique Deezer (JSONP), au clic.
    ========================================================== */
 (function () {
   "use strict";
 
   /* ---------- Réglages ---------- */
-  var LASTFM_USER = "Decosud";
-  /* Flux RSS public du profil Last.fm, lu via le proxy CORS allorigins (sans cache) */
-  function urlFlux() {
-    return "https://api.allorigins.win/raw?url=" +
-      encodeURIComponent("https://ws.audioscrobbler.com/2.0/user/" + LASTFM_USER + "/recenttracks.rss?t=" + Date.now());
-  }
-  var REPLI = { titre: "Nebulosa", artiste: "Tenório Jr." };
-  var EN_DIRECT_MS = 6 * 60 * 1000;   /* « en écoute » si joué il y a moins de 6 min */
-  var ACTUALISATION_MS = 45 * 1000;
+  /* Morceaux choisis par la boutique, qui défilent dans l'en-tête.
+     Pour en ajouter ou en retirer : une ligne par morceau, { titre: "…", artiste: "…" }.
+     (Le direct via Last.fm a été abandonné le 01/12/2026 : flux RSS supprimé,
+     API payante, et l'iPhone ne permet pas d'envoyer les écoutes Deezer ailleurs.) */
+  var PLAYLIST = [
+    { titre: "Oriental Melody (Live)", artiste: "Faraj Suleiman" },
+    { titre: "Aloula", artiste: "Fairuz" },
+    { titre: "I Love You More Than You'll Ever Know", artiste: "Blood, Sweat & Tears" },
+    { titre: "2 Wicky", artiste: "Hooverphonic" },
+    { titre: "Ain't No Sunshine", artiste: "Bill Withers" },
+    { titre: "Cannock Chase", artiste: "Labi Siffre" },
+    { titre: "No Surprises", artiste: "Radiohead" },
+    { titre: "Patria amada idolatrada", artiste: "Manduka" },
+    { titre: "I Love You", artiste: "Fontaines D.C." },
+    { titre: "Angel", artiste: "Massive Attack" },
+    { titre: "Gnossienne n°1", artiste: "Thibault Cauvin & -M-" },
+    { titre: "Maggot Brain", artiste: "Funkadelic" },
+    { titre: "Surf Rider", artiste: "Il Est Vilaine" },
+    { titre: "Round About Midnight", artiste: "Gotan Project & Chet Baker" },
+    { titre: "Générique", artiste: "Miles Davis" },
+    { titre: "Liberian Girl", artiste: "Michael Jackson" },
+    { titre: "I Can't Quit You Baby", artiste: "Led Zeppelin" },
+    { titre: "The World We Knew (Over and Over)", artiste: "Frank Sinatra" },
+    { titre: "Pearls", artiste: "Sade" },
+    { titre: "Hold Somebody", artiste: "Téo Amo" },
+    { titre: "So Real", artiste: "Jeff Buckley" },
+    { titre: "Nebulosa", artiste: "Tenório Jr." },
+    { titre: "Wahdon", artiste: "Fairuz" },
+    { titre: "L'Amour pour bouclier", artiste: "Elaine Kibaro" },
+    { titre: "Babe I'm Gonna Leave You", artiste: "Led Zeppelin" },
+    { titre: "Hardly Ever Smile", artiste: "Poison Girl Friend" },
+    { titre: "Le vieux couple", artiste: "Serge Reggiani" },
+    { titre: "Flying Away with You", artiste: "WhoMadeWho" },
+    { titre: "Mystery", artiste: "Miles Davis" },
+    { titre: "One Nation Under a Groove", artiste: "Funkadelic" },
+    { titre: "Taxi Driver", artiste: "Gym Class Heroes" },
+    { titre: "Oiticumana", artiste: "Manduka" },
+    { titre: "Dusty Blue", artiste: "Charles Bradley" },
+    { titre: "Summertime", artiste: "Big Brother & The Holding Company" },
+    { titre: "Is It Any Wonder?", artiste: "Durand Jones & The Indications" },
+    { titre: "Inner City Blues (Make Me Wanna Holler)", artiste: "Marvin Gaye" },
+    { titre: "Asas", artiste: "Domenico Lancellotti" },
+    { titre: "Rubberz", artiste: "Fenix Flexin" },
+    { titre: "Naranjita", artiste: "Manduka" },
+    { titre: "Time", artiste: "Curtis Harding" },
+    { titre: "Smalltown Boy", artiste: "Bronski Beat" },
+    { titre: "What's Going On", artiste: "Marvin Gaye" },
+    { titre: "Cause We've Ended as Lovers", artiste: "Jeff Beck" },
+    { titre: "Rubberband of Life", artiste: "Miles Davis" },
+    { titre: "Heaven", artiste: "I Monster" }
+  ];
+  var ROTATION_MS = 4 * 60 * 1000;   /* un morceau toutes les 4 minutes, le même pour tous les visiteurs */
+  var ACTUALISATION_MS = 20 * 1000;
   /* Horaires d'ouverture, en minutes depuis minuit (0 = dimanche … 6 = samedi) */
   var HORAIRES = {
     0: [[600, 780]],                 /* dimanche 10h00-13h00 */
@@ -27,11 +71,8 @@
     5: [[600, 750], [870, 1110]],
     6: [[600, 750], [870, 1110]]
   };
-  var STATUT_DIRECT = "En écoute rue Gabriel Péri";
-  var STATUT_DERNIER = "Dernière musique écoutée à la boutique";
-  /* Versions courtes pour les petits écrans (menu burger) */
-  var COURT_DIRECT = "En écoute";
-  var COURT_DERNIER = "Dernière écoute";
+  var STATUT = "Entendu à la boutique";
+  var STATUT_COURT = "À la boutique";   /* petits écrans (menu burger) */
 
   var bar = document.querySelector(".header .bar");
   var logo = bar && bar.querySelector(".logo");
@@ -70,12 +111,13 @@
   var courant = null;   /* { titre, artiste } affiché */
   var enDirect = false;
 
+  statutEl.innerHTML = '<span class="long"></span><span class="court" aria-hidden="true"></span>';
+  statutEl.firstChild.textContent = STATUT;
+  statutEl.lastChild.textContent = STATUT_COURT;
+
   function afficher(m, direct) {
     var change = !courant || courant.titre !== m.titre || courant.artiste !== m.artiste;
     enDirect = direct;
-    statutEl.innerHTML = '<span class="long"></span><span class="court" aria-hidden="true"></span>';
-    statutEl.firstChild.textContent = direct ? STATUT_DIRECT : STATUT_DERNIER;
-    statutEl.lastChild.textContent = direct ? COURT_DIRECT : COURT_DERNIER;
     if (change) {
       if (courant && !audio.paused) arreter();
       courant = m;
@@ -93,32 +135,16 @@
     el.setAttribute("aria-pressed", lecture ? "true" : "false");
   }
 
-  /* ---------- Morceaux récents ---------- */
-  function lireFlux() {
-    return fetch(urlFlux(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (xml) {
-      var doc = new DOMParser().parseFromString(xml, "text/xml");
-      if (doc.getElementsByTagName("parsererror").length) throw "xml";
-      return Array.prototype.map.call(doc.getElementsByTagName("item"), function (it) {
-        var champ = function (n) { var e = it.getElementsByTagName(n)[0]; return e ? e.textContent.trim() : ""; };
-        /* <title> : « Artiste – Titre » ; <pubDate> : date et heure de lecture */
-        var parts = champ("title").split(/\s+[–—-]\s+/);
-        return { artiste: parts.length > 1 ? parts.shift() : "", titre: parts.join(" - "), t: Date.parse(champ("pubDate")) };
-      });
-    });
-  }
-
-  function actualiser(apres) {
-    lireFlux().then(function (liste) {
-      var valides = liste.filter(function (m) { return m.titre && m.artiste && m.t && ouvert(m.t); });
-      valides.sort(function (a, b) { return b.t - a.t; });
-      var m = valides[0];
-      if (!m) return afficher(REPLI, false);
-      var direct = ouvert(Date.now()) && Date.now() - m.t < EN_DIRECT_MS;
-      afficher({ titre: m.titre, artiste: m.artiste }, direct);
-    }).catch(function () {
-      if (!courant) afficher(REPLI, false);
-      else afficher(courant, false);
-    }).then(function () { if (typeof apres === "function") apres(); });
+  /* ---------- Rotation ---------- */
+  function actualiser() {
+    if (!audio.paused) return;   /* on ne change pas de morceau pendant l'écoute d'un extrait */
+    var i = Math.floor(Date.now() / ROTATION_MS) % PLAYLIST.length;
+    var m = PLAYLIST[i];
+    var change = !courant || courant.titre !== m.titre || courant.artiste !== m.artiste;
+    if (change && courant) {
+      el.classList.add("fondu");
+      setTimeout(function () { afficher(m, ouvert(Date.now())); el.classList.remove("fondu"); }, 400);
+    } else afficher(m, ouvert(Date.now()));
   }
 
   /* ---------- Extrait Deezer (JSONP) ---------- */
@@ -191,14 +217,10 @@
   audio.addEventListener("ended", function () { try { audio.currentTime = 0; } catch (e) {} });
 
   /* ---------- Démarrage ---------- */
-  /* Invisible jusqu'à la première réponse (ou 4 s), pour ne pas afficher le repli puis le changer */
-  el.classList.add("attente");
-  var montrer = function () { el.classList.remove("attente"); };
-  setTimeout(function () { if (!courant) afficher(REPLI, false); montrer(); }, 4000);
-  actualiser(montrer);
-  var minuterie = setInterval(function () { actualiser(); }, ACTUALISATION_MS);
+  actualiser();
+  var minuterie = setInterval(actualiser, ACTUALISATION_MS);
   document.addEventListener("visibilitychange", function () {
     clearInterval(minuterie);
-    if (!document.hidden) { actualiser(); minuterie = setInterval(function () { actualiser(); }, ACTUALISATION_MS); }
+    if (!document.hidden) { actualiser(); minuterie = setInterval(actualiser, ACTUALISATION_MS); }
   });
 })();
