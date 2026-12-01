@@ -1,7 +1,7 @@
 /* ==========================================================
    LES DISQUES DE LA MAISON (disques.html)
-   Quatre disques, chacun une pochette en aplat de couleur avec un
-   croquis au trait (assets/pochettes.svg, symbole #p-<id>).
+   Quatre disques, chacun une pochette en aplat de couleur avec une
+   cigale jaune au centre, de la couleur du rond du disque.
    Un clic sur un morceau joue l'extrait Deezer de 30 s ; le disque
    tourne, puis enchaîne le morceau suivant comme une face qui défile.
    ========================================================== */
@@ -11,7 +11,7 @@
   var DISQUES = [
     {
       id: "clair-obscur", num: "Disque I", titre: "Clair-obscur", couleur: "nuit",
-      texte: "La fin du jour, quand les ombres s'allongent et qu'on n'a pas encore allumé. Une musique qu'on n'écoute pas vraiment : on s'y perd. Les basses lentes de Bristol, la voix de Sade, la trompette de Chet Baker. Entre mélancolie et contemplation, un peu de saudade.",
+      texte: "La fin du jour, quand les ombres s'allongent et qu'on n'a pas encore allumé. Une musique qu'on écoute vraiment, et dans laquelle on se laisse absorber. Les basses lentes de Bristol, la voix de Sade, la trompette de Chet Baker. Entre mélancolie et contemplation, un peu de saudade.",
       deezer: "",
       pistes: [
         ["Angel", "Massive Attack"], ["So Real", "Jeff Buckley"], ["Heaven", "I Monster"],
@@ -59,7 +59,7 @@
   var scene = $(".scene"), pistesEl = $(".pistes");
 
   /* ---------- Étagère ---------- */
-  function art(d) { return '<svg class="p-art" viewBox="0 0 100 100" aria-hidden="true"><use href="assets/pochettes.svg#p-' + d.id + '"/></svg>'; }
+  function art() { return '<svg class="p-art" viewBox="0 0 414 1020" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg>'; }
   rang.innerHTML = DISQUES.map(function (d, i) {
     return '<button type="button" class="mini pc-' + d.couleur + '" data-i="' + i + '" aria-label="' + d.num + ', ' + d.titre + '">' +
       '<span class="p-haut"><span>' + d.num.replace("Disque ", "") + '</span><span>Déco Sud</span></span>' + art(d) +
@@ -142,7 +142,6 @@
     setTimeout(function () { scene.classList.remove("change"); }, 20);
     $(".p-num").textContent = d.num;
     $(".p-titre").textContent = d.titre;
-    $(".p-art use").setAttribute("href", "assets/pochettes.svg#p-" + d.id);
     $(".rond-num").textContent = d.num.replace("Disque ", "");
     $(".d-num").textContent = d.num + " · " + d.pistes.length + " morceaux";
     $(".d-titre").textContent = d.titre;

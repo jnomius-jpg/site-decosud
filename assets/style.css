@@ -896,8 +896,8 @@ a.guide:hover .soon.lire { border-color: var(--encre); }
 
 /* ==========================================================
    LES DISQUES DE LA MAISON (disques.html, assets/disques.js,
-   assets/pochettes.svg). Page sur fond blanc, pochettes en aplats
-   sourds de la charte avec un croquis au trait, rond de disque mimosa.
+   assets/cigales.svg). Page sur fond blanc, pochettes en aplats
+   sourds de la charte avec une cigale mimosa au centre, rond de disque mimosa.
    ========================================================== */
 @font-face { font-family: "Antonio"; src: url(fonts/antonio.woff2) format("woff2"); font-weight: 100 700; font-style: normal; font-display: swap; }
 :root { --disque: "Antonio", "Arial Narrow", sans-serif; }
@@ -920,7 +920,7 @@ body.disques-page::before { display: none; }
 
 /* Pochette : commune à la grande, aux miniatures et au bandeau d'accueil */
 .pochette, .mini { background: var(--fond); color: var(--trait); }
-.p-art { display: block; width: 100%; height: 100%; }
+.p-art { display: block; align-self: center; justify-self: center; width: auto; color: var(--ocre); }
 .p-haut { display: flex; justify-content: space-between; font-family: var(--sans); font-weight: 500; text-transform: uppercase; letter-spacing: .24em; }
 .p-titre, .mini-titre { font-family: var(--disque); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; line-height: 1; }
 
@@ -931,7 +931,7 @@ body.disques-page::before { display: none; }
 .pochette::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: .14; mix-blend-mode: multiply; pointer-events: none; }
 .pochette-in { position: absolute; inset: 8%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; }
 .pochette .p-haut { font-size: max(8px, 3.2cqi); }
-.pochette .p-art { margin: 2% -4% 0; width: 108%; }
+.pochette .p-art { height: 21cqi; }
 .pochette .p-titre { font-size: max(22px, 11.5cqi); }
 .p-sign { margin-top: 6px; font-family: var(--serif); font-style: italic; font-size: max(11px, 4.6cqi); }
 .vinyle { left: 0; z-index: 1; border-radius: 50%; transform: translateX(62%); transition: transform 1.1s cubic-bezier(.22, .61, .36, 1); }
@@ -977,7 +977,7 @@ body.disques-page::before { display: none; }
 .mini { position: relative; aspect-ratio: 1; border: 0; padding: 9%; cursor: pointer; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; text-align: left; font: inherit; text-decoration: none; transition: transform .5s var(--slow), box-shadow .5s, opacity .5s; container-type: inline-size; -webkit-tap-highlight-color: transparent; }
 .mini::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: .14; mix-blend-mode: multiply; pointer-events: none; }
 .mini .p-haut { font-size: max(6.5px, 5.5cqi); }
-.mini .p-art { margin: 0 -6%; width: 112%; }
+.mini .p-art { height: 24cqi; }
 .mini-titre { font-size: max(10px, 10.5cqi); }
 .mini:hover { transform: translateY(-3px); }
 .etagere-rang .mini[aria-current="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--encre); }
