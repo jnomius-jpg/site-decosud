@@ -14,7 +14,7 @@
   var LB_USER = "Decosud";
   /* Relais Last.fm (Cloudflare Worker gratuit, code dans outils/relais-lastfm.js).
      S'il est renseigné, il remplace ListenBrainz. */
-  var RELAIS_URL = "";
+  var RELAIS_URL = "https://musique-decosud.jnomius.workers.dev/";
   var LB_API = "https://api.listenbrainz.org/1/user/" + encodeURIComponent(LB_USER);
   var REPLI = { titre: "Nebulosa", artiste: "Tenório Jr." };
   var EN_DIRECT_MS = 15 * 60 * 1000;  /* « en écoute » si en cours ou scrobblé il y a moins de 15 min (un morceau peut durer 10 min) */
