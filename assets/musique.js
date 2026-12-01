@@ -12,6 +12,9 @@
      Le flux RSS de Last.fm n'existe plus (404) et son API exige un abonnement Pro
      (constaté le 01/12/2026). ListenBrainz donne aussi le morceau en cours. */
   var LB_USER = "Decosud";
+  /* Relais Last.fm (Cloudflare Worker gratuit, code dans outils/relais-lastfm.js).
+     S'il est renseigné, il remplace ListenBrainz. */
+  var RELAIS_URL = "";
   var LB_API = "https://api.listenbrainz.org/1/user/" + encodeURIComponent(LB_USER);
   var REPLI = { titre: "Nebulosa", artiste: "Tenório Jr." };
   var EN_DIRECT_MS = 15 * 60 * 1000;  /* « en écoute » si en cours ou scrobblé il y a moins de 15 min (un morceau peut durer 10 min) */
@@ -106,6 +109,13 @@
     };
   }
   function lireFlux() {
+    if (RELAIS_URL) {
+      return json(RELAIS_URL).then(function (d) {
+        return (d.morceaux || []).map(function (m) {
+          return { titre: m.titre, artiste: m.artiste, t: m.enCours ? Date.now() : m.t, enCours: !!m.enCours };
+        });
+      });
+    }
     var enCours = json(LB_API + "/playing-now").then(function (d) {
       return ((d.payload && d.payload.listens) || []).map(function (l) { return versMorceau(l, true); });
     }).catch(function () { return []; });
