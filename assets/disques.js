@@ -117,6 +117,7 @@
   function ouvrir(i) {
     var dejaOuvert = body.classList.contains("vue-disque");
     choisir(i);
+    body.removeAttribute("data-feuillet"); /* le halo pâle s'efface : seul le halo sombre reste */
     body.setAttribute("data-album", DISQUES[i].id);
     if (dejaOuvert) return;
     body.classList.add("bac-sort");

@@ -1039,6 +1039,7 @@ body.disques-page .header, body.disques-page .footer { background: #FAF9F6; tran
 .ambiance b[data-album="un-autre-sud"]    { --p: #E9CDB9; }
 .ambiance b[data-album="a-table-tard"]    { --p: #E8C8BC; }
 .ambiance b[data-album="de-mere-en-fils"] { --p: #D9DCC5; }
+body.vue-disque .ambiance b { opacity: 0 !important; }
 body.disques-page:not(.vue-disque)[data-feuillet="clair-obscur"] .ambiance b[data-album="clair-obscur"],
 body.disques-page:not(.vue-disque)[data-feuillet="un-autre-sud"] .ambiance b[data-album="un-autre-sud"],
 body.disques-page:not(.vue-disque)[data-feuillet="a-table-tard"] .ambiance b[data-album="a-table-tard"],
