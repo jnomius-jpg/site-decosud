@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preload" href="assets/fonts/ebgaramond-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=0112i">
+<link rel="stylesheet" href="assets/style.css?v=0112j">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="2d82ac18-5d5f-419b-af55-7a590ce804e8"></script>
 </head>
 <body class="page disques-page">
@@ -41,24 +41,32 @@
   <p class="signature">Lucie</p>
 </div>
 
-<section class="etagere wrap" aria-label="Les quatre disques">
-  <div class="etagere-rang"></div>
+<section class="range" aria-label="Le range-disques">
+  <div class="range-scene">
+    <div class="range-carrousel"></div>
+  </div>
+  <div class="range-ctrl">
+    <button type="button" class="range-fleche" data-sens="-1" aria-label="Tourner vers la gauche"><span aria-hidden="true">←</span></button>
+    <p class="range-legende" aria-live="polite"></p>
+    <button type="button" class="range-fleche" data-sens="1" aria-label="Tourner vers la droite"><span aria-hidden="true">→</span></button>
+  </div>
 </section>
 
 <section class="platine wrap" aria-label="Le disque en écoute">
-  <div class="scene">
+  <div class="scene-cadre"><div class="scene">
     <div class="vinyle" aria-hidden="true">
       <div class="sillons"></div>
       <div class="rond"><svg class="cig" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg><span class="rond-txt">Déco Sud</span><span class="rond-num"></span></div>
     </div>
     <div class="pochette"><div class="pochette-in"><span class="p-haut"><span>Déco Sud</span><span class="p-num"></span></span><svg class="p-art" viewBox="0 0 414 1020" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg><span class="p-titre"></span><span class="p-sign">La Cadière-d'Azur</span></div></div>
-  </div>
+  </div></div>
   <div class="disque-texte">
     <p class="eyebrow d-num"></p>
     <h2 class="d-titre"></h2>
     <p class="d-texte"></p>
     <ol class="pistes"></ol>
     <p class="d-note"></p>
+    <button type="button" class="link d-changer">Choisir un autre disque <span aria-hidden="true">↑</span></button>
     <a class="link d-deezer" href="#" target="_blank" rel="noopener">Écouter le disque en entier sur Deezer <span aria-hidden="true">→</span></a>
   </div>
 </section>
@@ -82,9 +90,9 @@
     </div>
   </div>
 </footer>
-<script src="assets/donnees.js?v=0112i"></script>
-<script src="assets/main.js?v=0112i"></script>
-<script src="assets/musique.js?v=0112i"></script>
-<script src="assets/disques.js?v=0112i"></script>
+<script src="assets/donnees.js?v=0112j"></script>
+<script src="assets/main.js?v=0112j"></script>
+<script src="assets/musique.js?v=0112j"></script>
+<script src="assets/disques.js?v=0112j"></script>
 </body>
 </html>

@@ -53,18 +53,82 @@
   ];
 
   var platine = document.querySelector(".platine");
-  var rang = document.querySelector(".etagere-rang");
-  if (!platine || !rang) return;
+  var carrousel = document.querySelector(".range-carrousel");
+  if (!platine || !carrousel) return;
   var $ = function (s) { return platine.querySelector(s); };
   var scene = $(".scene"), pistesEl = $(".pistes");
 
-  /* ---------- Étagère ---------- */
+  /* ---------- Range-disques tournant : 8 cases, un disque une case sur deux,
+     les autres cases attendent les prochaines ambiances ---------- */
+  var NB = 8, PAS = 360 / NB;
+  var CASES = [];
+  for (var c = 0; c < NB; c++) CASES.push(c % 2 === 0 ? DISQUES[c / 2] || null : null);
   function art() { return '<svg class="p-art" viewBox="0 0 414 1020" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg>'; }
-  rang.innerHTML = DISQUES.map(function (d, i) {
-    return '<button type="button" class="mini pc-' + d.couleur + '" data-i="' + i + '" aria-label="' + d.num + ', ' + d.titre + '">' +
-      '<span class="p-haut"><span>' + d.num.replace("Disque ", "") + '</span><span>Déco Sud</span></span>' + art(d) +
-      '<span class="mini-titre">' + d.titre + '</span></button>';
+  carrousel.innerHTML = '<div class="range-plateau" aria-hidden="true"></div>' + CASES.map(function (d, c) {
+    var pos = 'style="--a:' + (c * PAS) + 'deg"';
+    if (!d) return '<button type="button" class="case vide" data-c="' + c + '" ' + pos + ' aria-label="Case vide, prochainement une nouvelle ambiance"><span class="case-in"><span class="p-haut"><span>Déco Sud</span></span><span class="case-bientot">À venir</span></span></button>';
+    var i = DISQUES.indexOf(d);
+    return '<button type="button" class="case pc-' + d.couleur + '" data-c="' + c + '" data-i="' + i + '" ' + pos + ' aria-label="' + d.num + ', ' + d.titre + '">' +
+      '<span class="case-in mini"><span class="p-haut"><span>' + d.num.replace("Disque ", "") + '</span><span>Déco Sud</span></span>' + art() +
+      '<span class="mini-titre">' + d.titre + '</span></span></button>';
   }).join("");
+  var cases = carrousel.querySelectorAll(".case");
+  var legende = document.querySelector(".range-legende");
+  var face = 0;   /* case tournée vers le visiteur (peut dépasser 0..7, on tourne sans fin) */
+  function mod(n) { return ((n % NB) + NB) % NB; }
+  function tourner(n) {
+    face = n;
+    carrousel.style.setProperty("--rot", (-face * PAS) + "deg");
+    var f = mod(face);
+    cases.forEach(function (b, c) {
+      var ecart = Math.min(mod(c - f), mod(f - c));
+      b.setAttribute("data-ecart", ecart);
+      b.tabIndex = ecart <= 1 ? 0 : -1;
+    });
+    var d = CASES[f];
+    legende.innerHTML = d ? '<span>' + d.num + '</span> ' + d.titre : '<span>Bientôt</span> une nouvelle ambiance';
+  }
+  function versCase(c) {   /* chemin le plus court */
+    var f = mod(face), diff = mod(c - f);
+    if (diff > NB / 2) diff -= NB;
+    tourner(face + diff);
+  }
+  function sortir(c) {
+    var b = cases[c], i = +b.getAttribute("data-i");
+    b.classList.add("sort");
+    setTimeout(function () {
+      choisir(i, true);
+      setTimeout(function () { b.classList.remove("sort"); }, 900);
+    }, 520);
+  }
+  carrousel.addEventListener("click", function (e) {
+    var b = e.target.closest(".case"); if (!b || glisse) return;
+    var c = +b.getAttribute("data-c");
+    var dejaFace = mod(face) === c;
+    versCase(c);
+    if (b.hasAttribute("data-i")) setTimeout(function () { sortir(c); }, dejaFace ? 0 : 650);
+  });
+  document.querySelectorAll(".range-fleche").forEach(function (b) {
+    b.addEventListener("click", function () { tourner(face + +b.getAttribute("data-sens")); });
+  });
+  /* Glisser du doigt ou de la souris pour faire tourner */
+  var x0 = null, glisse = false, rot0 = 0;
+  var zone = document.querySelector(".range-scene");
+  zone.addEventListener("pointerdown", function (e) { x0 = e.clientX; glisse = false; rot0 = face; });
+  window.addEventListener("pointermove", function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0;
+    if (Math.abs(dx) > 8) { glisse = true; carrousel.classList.add("glisse"); carrousel.style.setProperty("--rot", (-rot0 * PAS + dx * .35) + "deg"); }
+  });
+  window.addEventListener("pointerup", function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0; x0 = null;
+    carrousel.classList.remove("glisse");
+    if (glisse) { tourner(rot0 - Math.round(dx * .35 / PAS)); setTimeout(function () { glisse = false; }, 50); }
+  });
+  $(".d-changer").addEventListener("click", function () {
+    document.querySelector(".range").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
 
   /* ---------- Audio ---------- */
   var audio = new Audio();
@@ -154,15 +218,12 @@
         '<span class="t">' + p[0] + '</span><span class="a">' + p[1] + '</span>' +
         '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button></li>';
     }).join("");
-    rang.querySelectorAll(".mini").forEach(function (b, n) { b.setAttribute("aria-current", n === i ? "true" : "false"); });
+    cases.forEach(function (b) { b.setAttribute("aria-current", b.getAttribute("data-i") === String(i) ? "true" : "false"); });
     try { history.replaceState(null, "", "#" + d.id); } catch (e) {}
     if (defiler) platine.scrollIntoView({ behavior: "smooth", block: "start" });
     etat();
   }
 
-  rang.addEventListener("click", function (e) {
-    var b = e.target.closest(".mini"); if (b) choisir(+b.getAttribute("data-i"), true);
-  });
   pistesEl.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-n]"); if (b) jouer(+b.getAttribute("data-n"));
   });
@@ -173,4 +234,5 @@
   var depart = 0;
   DISQUES.forEach(function (d, i) { if (location.hash === "#" + d.id) depart = i; });
   choisir(depart, false);
+  tourner(depart * 2);
 })();
