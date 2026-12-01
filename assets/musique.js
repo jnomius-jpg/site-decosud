@@ -213,6 +213,9 @@
       });
     }).catch(function () { el.classList.remove("charge"); extrait = null; indisponible(); });
   });
+  /* Une seule musique à la fois sur la page (les disques ont leur propre lecteur) */
+  document.addEventListener("decosud:musique", function (e) { if (e.detail !== audio) audio.pause(); });
+  audio.addEventListener("play", function () { if (audio.src !== SILENCE) document.dispatchEvent(new CustomEvent("decosud:musique", { detail: audio })); });
   ["play", "pause", "ended"].forEach(function (ev) {
     audio.addEventListener(ev, function () { if (audio.src !== SILENCE) majEtat(); });
   });
