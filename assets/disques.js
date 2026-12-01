@@ -82,6 +82,7 @@
       b.setAttribute("aria-hidden", k === 0 ? "false" : "true");
     });
     var d = DISQUES[actif];
+    body.setAttribute("data-feuillet", d.id);
     legende.innerHTML = '<span>' + d.num + ' · ' + d.pistes.length + ' morceaux</span>' + d.titre;
   }
   pile.addEventListener("click", function (e) {

@@ -103,7 +103,19 @@
       '<span class="ecoute-titre"></span>' +
     "</span>" +
     '<span class="ecoute-astuce" aria-hidden="true">Écouter un extrait</span>';
-  logo.insertAdjacentElement("afterend", el);
+  /* Le bloc porte aussi le lien vers la page des disques, montré au survol */
+  var bloc = document.createElement("span");
+  bloc.className = "ecoute-bloc";
+  bloc.appendChild(el);
+  if (!document.body.classList.contains("disques-page")) {
+    var versDisques = document.createElement("a");
+    versDisques.className = "ecoute-disques";
+    versDisques.href = "disques.html";
+    versDisques.setAttribute("data-umami-event", "clic-indicateur-disques");
+    versDisques.innerHTML = 'Tous nos disques <span aria-hidden="true">→</span>';
+    bloc.appendChild(versDisques);
+  }
+  logo.insertAdjacentElement("afterend", bloc);
   var statutEl = el.querySelector(".ecoute-statut");
   var titreEl = el.querySelector(".ecoute-titre");
   var astuceEl = el.querySelector(".ecoute-astuce");
