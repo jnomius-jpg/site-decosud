@@ -1,6 +1,6 @@
 /* ==========================================================
    MUSIQUE EN BOUTIQUE - indicateur au centre de l'en-tête
-   Source : API Last.fm, profil « Decosud ». Seuls les morceaux joués
+   Source : API publique ListenBrainz, profil « Decosud ». Seuls les morceaux joués
    pendant les horaires d'ouverture (heure de Paris) sont montrés.
    Extrait de 30 s : API publique Deezer (JSONP), au clic.
    ========================================================== */
@@ -8,11 +8,11 @@
   "use strict";
 
   /* ---------- Réglages ---------- */
-  var LASTFM_USER = "Decosud";
-  /* Clé API Last.fm, gratuite : https://www.last.fm/api/account/create
-     (le flux RSS de Last.fm n'existe plus : erreur 404 constatée le 01/12/2026).
-     L'API donne aussi le morceau en cours de lecture (« now playing »). */
-  var LASTFM_API_KEY = "";
+  /* Profil ListenBrainz (gratuit, ouvert, sans clé) : https://listenbrainz.org
+     Le flux RSS de Last.fm n'existe plus (404) et son API exige un abonnement Pro
+     (constaté le 01/12/2026). ListenBrainz donne aussi le morceau en cours. */
+  var LB_USER = "Decosud";
+  var LB_API = "https://api.listenbrainz.org/1/user/" + encodeURIComponent(LB_USER);
   var REPLI = { titre: "Nebulosa", artiste: "Tenório Jr." };
   var EN_DIRECT_MS = 15 * 60 * 1000;  /* « en écoute » si en cours ou scrobblé il y a moins de 15 min (un morceau peut durer 10 min) */
   var ACTUALISATION_MS = 45 * 1000;
@@ -93,23 +93,26 @@
   }
 
   /* ---------- Morceaux récents ---------- */
+  function json(u) {
+    return fetch(u, { cache: "no-store" }).then(function (r) { if (!r.ok) throw r.status; return r.json(); });
+  }
+  function versMorceau(l, enCours) {
+    var md = l.track_metadata || {};
+    return {
+      titre: md.track_name,
+      artiste: md.artist_name,
+      t: enCours ? Date.now() : (l.listened_at && l.listened_at * 1000),
+      enCours: enCours
+    };
+  }
   function lireFlux() {
-    if (!LASTFM_API_KEY) return Promise.reject("clé");
-    var u = "https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&format=json&limit=30&user=" +
-      encodeURIComponent(LASTFM_USER) + "&api_key=" + encodeURIComponent(LASTFM_API_KEY) + "&_=" + Date.now();
-    return fetch(u, { cache: "no-store" }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
-      var t = (d.recenttracks && d.recenttracks.track) || [];
-      if (!Array.isArray(t)) t = [t];
-      return t.map(function (x) {
-        var enCours = !!(x["@attr"] && x["@attr"].nowplaying === "true");
-        return {
-          titre: x.name,
-          artiste: x.artist && (x.artist["#text"] || x.artist.name),
-          t: enCours ? Date.now() : (x.date && +x.date.uts * 1000),
-          enCours: enCours
-        };
-      });
+    var enCours = json(LB_API + "/playing-now").then(function (d) {
+      return ((d.payload && d.payload.listens) || []).map(function (l) { return versMorceau(l, true); });
+    }).catch(function () { return []; });
+    var ecoutes = json(LB_API + "/listens?count=30").then(function (d) {
+      return ((d.payload && d.payload.listens) || []).map(function (l) { return versMorceau(l, false); });
     });
+    return Promise.all([enCours, ecoutes]).then(function (r) { return r[0].concat(r[1]); });
   }
 
   function actualiser(apres) {
