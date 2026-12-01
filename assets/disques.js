@@ -63,17 +63,22 @@
   var NB = 8, PAS = 360 / NB;
   var CASES = [];
   for (var c = 0; c < NB; c++) CASES.push(c % 2 === 0 ? DISQUES[c / 2] || null : null);
-  function art() { return '<svg class="p-art" viewBox="0 0 414 1020" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg>'; }
-  carrousel.innerHTML = '<div class="range-plateau" aria-hidden="true"></div>' + CASES.map(function (d, c) {
-    var pos = 'style="--a:' + (c * PAS) + 'deg"';
-    if (!d) return '<button type="button" class="case vide" data-c="' + c + '" ' + pos + ' aria-label="Case vide, prochainement une nouvelle ambiance"><span class="case-in"><span class="p-haut"><span>Déco Sud</span></span><span class="case-bientot">À venir</span></span></button>';
+  var CIG = '<svg class="cig" viewBox="0 0 414 1020" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg>';
+  carrousel.innerHTML = '<div class="range-plateau" aria-hidden="true"></div><div class="range-axe" aria-hidden="true"></div>' + CASES.map(function (d, c) {
+    var pos = ' style="--a:' + (c * PAS) + 'deg"';
+    var cloison = '<span class="cloison" aria-hidden="true"></span>';
+    /* chaque case est pleine : quelques pochettes serrées, légèrement en éventail */
+    var pile = [-13, -6.5, 0, 6.5, 13].map(function (f) {
+      return '<span class="profil" style="--f:' + f + 'deg">' + (f === 0 && d ? CIG : "") + '</span><span class="dos" style="--f:' + f + 'deg"></span>';
+    }).join("");
+    if (!d) return '<div class="case vide" data-c="' + c + '"' + pos + '>' + cloison + '<div class="case-in">' + pile + '</div></div>';
     var i = DISQUES.indexOf(d);
-    return '<button type="button" class="case pc-' + d.couleur + '" data-c="' + c + '" data-i="' + i + '" ' + pos + ' aria-label="' + d.num + ', ' + d.titre + '">' +
-      '<span class="case-in mini"><span class="p-haut"><span>' + d.num.replace("Disque ", "") + '</span><span>Déco Sud</span></span>' + art() +
-      '<span class="mini-titre">' + d.titre + '</span></span></button>';
+    return '<div class="case pc-' + d.couleur + '" data-c="' + c + '" data-i="' + i + '"' + pos + ' aria-label="' + d.num + ', ' + d.titre + '">' + cloison +
+      '<div class="case-in">' + pile + '</div></div>';
   }).join("");
   var cases = carrousel.querySelectorAll(".case");
   var legende = document.querySelector(".range-legende");
+  var ecouter = document.querySelector(".range-ecouter");
   var face = 0;   /* case tournée vers le visiteur (peut dépasser 0..7, on tourne sans fin) */
   function mod(n) { return ((n % NB) + NB) % NB; }
   function tourner(n) {
@@ -83,10 +88,10 @@
     cases.forEach(function (b, c) {
       var ecart = Math.min(mod(c - f), mod(f - c));
       b.setAttribute("data-ecart", ecart);
-      b.tabIndex = ecart <= 1 ? 0 : -1;
     });
     var d = CASES[f];
     legende.innerHTML = d ? '<span>' + d.num + '</span> ' + d.titre : '<span>Bientôt</span> une nouvelle ambiance';
+    ecouter.hidden = !d;
   }
   function versCase(c) {   /* chemin le plus court */
     var f = mod(face), diff = mod(c - f);
@@ -108,6 +113,7 @@
     versCase(c);
     if (b.hasAttribute("data-i")) setTimeout(function () { sortir(c); }, dejaFace ? 0 : 650);
   });
+  ecouter.addEventListener("click", function () { sortir(mod(face)); });
   document.querySelectorAll(".range-fleche").forEach(function (b) {
     b.addEventListener("click", function () { tourner(face + +b.getAttribute("data-sens")); });
   });

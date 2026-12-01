@@ -982,29 +982,43 @@ body.disques-page::before { display: none; }
 .mini:hover { transform: translateY(-3px); }
 .etagere-rang .mini[aria-current="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--encre); }
 
-/* Range-disques tournant (disques.html) : 8 cases en couronne, la case de face
-   est au premier plan ; un disque sur deux, les autres cases « À venir ». */
-.range { padding: 0 0 clamp(48px, 6vw, 80px); text-align: center; }
-.range-scene { --w: clamp(116px, 14vw, 168px); --R: calc(var(--w) * 1.23); height: calc(var(--w) * 1.8); display: grid; place-items: end center; padding-bottom: calc(var(--w) * .32); box-sizing: border-box; perspective: 1000px; perspective-origin: 50% 0%; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+/* Range-disques tournant (disques.html) : un rack rond à 8 cases, les disques
+   rangés de profil comme dans un vrai range-disques ; un disque une case sur deux,
+   les autres cases attendent les prochaines ambiances. La case de face est au centre. */
+.range { --h: clamp(118px, 12vw, 150px); --l: var(--h); --ri: calc(var(--h) * .12); padding: 0 0 clamp(48px, 6vw, 80px); text-align: center; }
+.range-scene { height: calc(var(--h) * 2.1); padding-top: calc(var(--h) * .35); box-sizing: border-box; display: grid; place-items: center; perspective: 900px; perspective-origin: 50% -30%; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
 .range-scene:active { cursor: grabbing; }
-.range-carrousel { position: relative; width: var(--w); aspect-ratio: 1; transform-style: preserve-3d; transform: translateZ(calc(var(--R) * -1)) rotateY(var(--rot, 0deg)); transition: transform .9s cubic-bezier(.22, .61, .36, 1); }
+.range-carrousel { position: relative; width: 0; height: var(--h); transform-style: preserve-3d; transform: translateY(-6%) rotateY(var(--rot, 0deg)); transition: transform 1s cubic-bezier(.22, .61, .36, 1); }
 .range-carrousel.glisse { transition: none; }
-.range-plateau { position: absolute; left: 50%; top: 100%; width: calc(var(--R) * 2 + var(--w) * .45); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%) rotateX(90deg); background: radial-gradient(circle, #EEE8DF 0 58%, #E4DBCE 59% 100%); box-shadow: 0 0 0 1px rgba(43, 38, 34, .16); pointer-events: none; }
-.case { position: absolute; inset: 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; transform: rotateY(var(--a)) translateZ(var(--R)); -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: opacity .6s, filter .6s; -webkit-tap-highlight-color: transparent; }
-.case-in { position: absolute; inset: 0; box-shadow: 0 10px 22px -16px rgba(20, 18, 16, .55); transition: transform .5s cubic-bezier(.22, .61, .36, 1); }
-.case .mini:hover { transform: none; }
-.case.sort .case-in { transform: translateY(-42%); }
-.case[data-ecart="1"] { filter: brightness(.9); }
-.case[data-ecart="2"] { filter: brightness(.8); }
-.case[data-ecart="3"], .case[data-ecart="4"] { opacity: 0; pointer-events: none; }
-.case.vide .case-in { display: grid; grid-template-rows: auto 1fr; padding: 9%; background: #F2EDE5; box-shadow: inset 0 0 0 1px rgba(43, 38, 34, .12), 0 10px 22px -18px rgba(20, 18, 16, .4); color: var(--taupe); text-align: left; container-type: inline-size; }
-.case.vide .p-haut { font-size: max(6.5px, 5.5cqi); }
-.case-bientot { align-self: end; font-family: var(--serif); font-style: italic; font-size: max(12px, 11cqi); }
-.range-ctrl { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3vw, 28px); margin-top: 6px; }
+.range-plateau { position: absolute; left: 0; top: 100%; width: calc((var(--ri) + var(--l)) * 2 + 22px); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%) rotateX(90deg); background: radial-gradient(circle, #CDB79C 0 9%, #E6DACB 9.5% 100%); box-shadow: 0 0 0 1px rgba(94, 85, 76, .35), 0 0 0 5px #D8C8B3, 0 0 0 6px rgba(94, 85, 76, .3); pointer-events: none; }
+.range-axe { position: absolute; left: calc(var(--ri) * -1); top: 0; width: calc(var(--ri) * 2); height: var(--h); transform: rotateY(calc(var(--rot, 0deg) * -1)); transition: transform 1s cubic-bezier(.22, .61, .36, 1); background: linear-gradient(90deg, #B9A184, #D9C8B2 45%, #B9A184); border-radius: 2px; pointer-events: none; }
+.range-carrousel.glisse .range-axe { transition: none; }
+.case, .case-in { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.case { transform: rotateY(var(--a)); }
+.case-in { transition: transform .55s cubic-bezier(.22, .61, .36, 1); }
+.case[data-ecart="0"] .case-in { transform: translateY(-7%); }
+.case.sort .case-in { transform: translateY(-62%); }
+.profil, .dos, .cloison { position: absolute; top: 0; -webkit-backface-visibility: visible; backface-visibility: visible; transition: filter .8s; cursor: pointer; }
+/* La pochette, de profil (plan qui passe par l'axe du rack) */
+.profil { width: var(--l); height: var(--h); left: calc(var(--l) / -2); transform: rotateY(var(--f, 0deg)) translateZ(calc(var(--ri) + var(--l) / 2)) rotateY(90deg); background: var(--fond); display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+.profil .cig { width: 14%; height: auto; aspect-ratio: 414 / 1020; color: var(--rond); }
+/* Le dos, la tranche qu'on voit de face */
+.dos { width: 5px; height: var(--h); left: -2.5px; transform: rotateY(var(--f, 0deg)) translateZ(calc(var(--ri) + var(--l))); background: var(--fond); filter: brightness(.85); }
+/* Petites cloisons du rack, entre deux cases */
+.cloison { width: var(--l); height: 34%; top: 66%; left: calc(var(--l) / -2); transform: rotateY(22.5deg) translateZ(calc(var(--ri) + var(--l) / 2 + 4px)) rotateY(90deg); background: linear-gradient(#D9C8B2, #CBB597); box-shadow: inset 0 0 0 1px rgba(94, 85, 76, .25); pointer-events: none; }
+.case.vide .profil { --fond: #F1ECE4; box-shadow: inset 0 0 0 1px rgba(43, 38, 34, .14); }
+.case.vide .dos { --fond: #E4DCD0; filter: none; }
+.case[data-ecart="1"] .profil { filter: brightness(.94); }
+.case[data-ecart="2"] .profil { filter: brightness(.86); }
+.case[data-ecart="3"] .profil, .case[data-ecart="3"] .dos { filter: brightness(.76); }
+.case[data-ecart="4"] .profil, .case[data-ecart="4"] .dos { filter: brightness(.7); }
+.range-ctrl { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3vw, 28px); margin-top: calc(var(--h) * .3); }
 .range-fleche { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--encre); font-size: 15px; cursor: pointer; transition: border-color .3s; -webkit-tap-highlight-color: transparent; }
 .range-fleche:hover { border-color: var(--encre); }
 .range-legende { margin: 0; min-width: 200px; font-family: var(--disque); font-size: 17px; letter-spacing: .06em; text-transform: uppercase; color: var(--encre); }
 .range-legende span { display: block; margin-bottom: 2px; font-family: var(--sans); font-size: 9.5px; font-weight: 500; letter-spacing: .24em; color: var(--taupe); }
+.range-ecouter { margin-top: 16px; padding: 0; background: none; border: 0; cursor: pointer; font: inherit; }
+.range-ecouter[hidden] { display: none; }
 .d-changer { display: block; margin: 0 0 14px; padding: 0; background: none; border: 0; cursor: pointer; font: inherit; }
 
 /* Le disque reste visible pendant qu'on parcourt les titres */
