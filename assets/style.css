@@ -1058,17 +1058,17 @@ body[data-album="un-autre-sud"] .ambiance i.photo[data-album="un-autre-sud"] {
   background-image: var(--voile), url("img/disques/un-autre-sud-paysage.webp"), radial-gradient(circle at 38% 48%, var(--c) 0%, var(--m) 45%, var(--b) 100%);
   background-position: center, center 56%, center;
 }
-.ambiance i.photo[data-album="un-autre-sud"] { --voile: linear-gradient(90deg, rgba(10, 18, 28, .42) 0%, rgba(10, 18, 28, .30) 40%, rgba(10, 18, 28, .62) 62%, rgba(10, 18, 28, .70) 100%); }
+.ambiance i.photo[data-album="un-autre-sud"] { --voile: linear-gradient(180deg, rgba(12, 24, 34, .55) 0%, rgba(12, 24, 34, 0) 45%), linear-gradient(90deg, rgba(12, 24, 34, .42) 0%, rgba(12, 24, 34, .30) 40%, rgba(12, 24, 34, .62) 62%, rgba(12, 24, 34, .70) 100%); }
 @media (max-aspect-ratio: 1/1) {
   body[data-feuillet="un-autre-sud"] .ambiance i.photo[data-album="un-autre-sud"],
   body[data-album="un-autre-sud"] .ambiance i.photo[data-album="un-autre-sud"] {
     background-image: var(--voile), url("img/disques/un-autre-sud-portrait.webp"), radial-gradient(circle at 38% 48%, var(--c) 0%, var(--m) 45%, var(--b) 100%);
     background-position: center, center 50%, center;
   }
-  .ambiance i.photo[data-album="un-autre-sud"] { --voile: linear-gradient(180deg, rgba(10, 18, 28, .35) 0%, rgba(10, 18, 28, .25) 30%, rgba(10, 18, 28, .58) 52%, rgba(10, 18, 28, .72) 100%); }
+  .ambiance i.photo[data-album="un-autre-sud"] { --voile: linear-gradient(180deg, rgba(12, 24, 34, .92) 0%, rgba(12, 24, 34, .86) 42%, rgba(12, 24, 34, .38) 56%, rgba(12, 24, 34, .62) 66%, rgba(12, 24, 34, .76) 100%); }
 }
 body[data-album="clair-obscur"]    { --amb-txt: #F4F1EA; --amb-bord: rgba(13, 11, 10, .55); --amb-accent: #F2B705; }
-body[data-album="un-autre-sud"]    { --amb-txt: #F7F3EB; --amb-bord: rgba(17, 34, 51, .55); --amb-accent: #E07A2F; }
+body[data-album="un-autre-sud"]    { --amb-txt: #F7F3EB; --amb-bord: rgba(12, 24, 34, .86); --amb-accent: #E07A2F; }
 body[data-album="a-table-tard"]    { --amb-txt: #F5EFE6; --amb-bord: rgba(28, 15, 13, .55); --amb-accent: #8FB1C4; }
 body[data-album="de-mere-en-fils"] { --amb-txt: #F3F1EA; --amb-bord: rgba(20, 23, 15, .55); --amb-accent: #EFE4CF; }
 body[data-album="clair-obscur"] .ambiance [data-album="clair-obscur"],
