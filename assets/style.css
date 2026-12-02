@@ -1050,7 +1050,7 @@ body.disques-page:not(.vue-disque) .header, body.disques-page:not(.vue-disque) .
 .ambiance [data-album="un-autre-sud"]    { --c: #8C5338; --m: #3A3634; --b: #112233; }
 .ambiance [data-album="a-table-tard"]    { --c: #7A3E2E; --m: #45231C; --b: #1C0F0D; }
 .ambiance [data-album="de-mere-en-fils"] { --c: #4E5438; --m: #2E3223; --b: #14170F; }
-/* Photo de fond d'un disque (essai : Un autre Sud). Photo d'origine non retouchée ;
+/* Photo de fond d'un disque (Un autre Sud, À table tard). Photo d'origine non retouchée ;
    seul un voile sombre par-dessus garde le texte lisible. Chargée quand on feuillette ce disque. */
 .ambiance i.photo { background-size: cover; background-repeat: no-repeat; }
 body[data-feuillet="un-autre-sud"] .ambiance i.photo[data-album="un-autre-sud"],
@@ -1067,9 +1067,23 @@ body[data-album="un-autre-sud"] .ambiance i.photo[data-album="un-autre-sud"] {
   }
   .ambiance i.photo[data-album="un-autre-sud"] { --voile: linear-gradient(180deg, rgba(12, 24, 34, .92) 0%, rgba(12, 24, 34, .86) 42%, rgba(12, 24, 34, .38) 56%, rgba(12, 24, 34, .62) 66%, rgba(12, 24, 34, .76) 100%); }
 }
+body[data-feuillet="a-table-tard"] .ambiance i.photo[data-album="a-table-tard"],
+body[data-album="a-table-tard"] .ambiance i.photo[data-album="a-table-tard"] {
+  background-image: var(--voile), url("img/disques/a-table-tard-paysage.webp"), radial-gradient(circle at 38% 48%, var(--c) 0%, var(--m) 45%, var(--b) 100%);
+  background-position: center, center 50%, center;
+}
+.ambiance i.photo[data-album="a-table-tard"] { --voile: linear-gradient(180deg, rgba(28, 15, 13, .55) 0%, rgba(28, 15, 13, 0) 40%), linear-gradient(90deg, rgba(28, 15, 13, .30) 0%, rgba(28, 15, 13, .25) 40%, rgba(28, 15, 13, .74) 58%, rgba(28, 15, 13, .80) 100%); }
+@media (max-aspect-ratio: 1/1) {
+  body[data-feuillet="a-table-tard"] .ambiance i.photo[data-album="a-table-tard"],
+  body[data-album="a-table-tard"] .ambiance i.photo[data-album="a-table-tard"] {
+    background-image: var(--voile), url("img/disques/a-table-tard-portrait.webp"), radial-gradient(circle at 38% 48%, var(--c) 0%, var(--m) 45%, var(--b) 100%);
+    background-position: center, center 50%, center;
+  }
+  .ambiance i.photo[data-album="a-table-tard"] { --voile: linear-gradient(180deg, rgba(28, 15, 13, .92) 0%, rgba(28, 15, 13, .86) 40%, rgba(28, 15, 13, .35) 55%, rgba(28, 15, 13, .62) 68%, rgba(28, 15, 13, .76) 100%); }
+}
 body[data-album="clair-obscur"]    { --amb-txt: #F4F1EA; --amb-bord: rgba(13, 11, 10, .55); --amb-accent: #F2B705; }
 body[data-album="un-autre-sud"]    { --amb-txt: #F7F3EB; --amb-bord: rgba(12, 24, 34, .86); --amb-accent: #E07A2F; }
-body[data-album="a-table-tard"]    { --amb-txt: #F5EFE6; --amb-bord: rgba(28, 15, 13, .55); --amb-accent: #8FB1C4; }
+body[data-album="a-table-tard"]    { --amb-txt: #F5EFE6; --amb-bord: rgba(28, 15, 13, .86); --amb-accent: #8FB1C4; }
 body[data-album="de-mere-en-fils"] { --amb-txt: #F3F1EA; --amb-bord: rgba(20, 23, 15, .55); --amb-accent: #EFE4CF; }
 body[data-album="clair-obscur"] .ambiance [data-album="clair-obscur"],
 body[data-album="un-autre-sud"] .ambiance [data-album="un-autre-sud"],
