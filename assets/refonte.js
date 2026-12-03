@@ -18,6 +18,21 @@
   /* essai : place de l'image de l'accueil (?image=pleine | cadre | haut) */
   var imgMode = (location.search.match(/[?&]image=(pleine|cadre|haut)/) || [])[1];
   if (imgMode) root.classList.add("img-" + imgMode);
+  /* essai : une seule photo en plein écran (?ouverture=vitrine | table | soleil | allee) */
+  var OUV = {
+    vitrine: ["hero-large.jpg", "50% 12%", "dessous"],
+    table: ["accueil-table-bleue.jpg", "50% 38%", "dessus"],
+    soleil: ["accueil-boutique-soleil.jpg", "50% 62%", "dessus"],
+    allee: ["accueil-boutique-allee.jpg", "50% 60%", "dessous"]
+  };
+  var ouv = OUV[(location.search.match(/[?&]ouverture=(\w+)/) || [])[1]];
+  if (ouv) {
+    root.classList.add("ouv", "ouv-" + ouv[2]);
+    document.addEventListener("DOMContentLoaded", function () {
+      var im = document.querySelector("body.home .cover .passe img");
+      if (im) { im.removeAttribute("srcset"); im.src = "assets/img/" + ouv[0]; im.style.objectPosition = ouv[1]; }
+    });
+  }
 
   /* ---------- Bandeau de Noël ---------- */
   var noelOn = typeof SAISON_NOEL_ACTIVE !== "undefined" && SAISON_NOEL_ACTIVE;

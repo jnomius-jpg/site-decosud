@@ -193,3 +193,11 @@ html.refonte .logo .b { font-weight: 420; letter-spacing: -.012em; }
 html.refonte .header .logo .b { font-size: 36px; }
 html.refonte .logo .cig { margin-left: 4px; transform: rotate(18deg) translateY(-3px); }
 @media (max-width: 700px) { html.refonte .header .logo .b { font-size: 29px; } html.refonte .header .logo .a { font-size: 10.5px; } }
+
+/* Essai : une seule photo en plein écran à l'ouverture (?ouverture=…), façon Aman / Rolex */
+html.ouv body.home .cover { position: relative; display: flex; flex-direction: column; padding: 76px 0 0; }
+html.ouv body.home .cover .passe { order: -1; width: 100%; height: calc(100vh - 76px - var(--bandeau, 0px)); height: calc(100svh - 76px - var(--bandeau, 0px)); min-height: 440px; aspect-ratio: auto; }
+html.ouv-dessous body.home .cover-quote { margin: clamp(48px, 7vh, 80px) auto 0; }
+html.ouv-dessus body.home .cover-quote { position: absolute; left: 0; right: 0; bottom: clamp(36px, 7vh, 72px); margin: 0 auto; padding: 0 24px; color: #FAF7F2; z-index: 1; text-shadow: 0 1px 18px rgba(20, 16, 12, .45); }
+html.ouv-dessus body.home .cover .passe::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(20, 16, 12, .42), rgba(20, 16, 12, 0) 38%); }
+html.ouv body.home .cover .passe { position: relative; }
