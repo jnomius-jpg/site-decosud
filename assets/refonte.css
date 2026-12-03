@@ -1,7 +1,7 @@
 /* ==========================================================
    REFONTE « RESPIRATION » (aperçu du 03/12/2026)
    Bandeau de Noël en haut, en-tête épuré, menu plein écran,
-   boutons travaillés, plus d'air, palette resserrée sur les Univers.
+   boutons arrondis à contour encre.
    Pour annuler : retirer ce fichier et assets/refonte.js des pages.
    ========================================================== */
 :root { --bandeau: 0px; --barre: 84px; --doux: cubic-bezier(.65, 0, .35, 1); --sortie: cubic-bezier(.22, 1, .36, 1); }
@@ -142,62 +142,14 @@ html.refonte .link { border-bottom: 0; padding-bottom: 6px; background: linear-g
 html.refonte .link:hover { gap: 16px; animation: trait .9s var(--doux); }
 @keyframes trait { 0% { background-size: 100% 1px; background-position: 100% 100%; } 45% { background-size: 0 1px; background-position: 100% 100%; } 46% { background-size: 0 1px; background-position: 0 100%; } 100% { background-size: 100% 1px; background-position: 0 100%; } }
 
-/* ---------- Respiration ---------- */
-html.refonte .section { padding: clamp(130px, 16vw, 250px) 0; }
-html.refonte .amb + .amb { margin-top: clamp(110px, 12vw, 200px); }
-html.refonte .lede { color: var(--taupe); }
-
-/* ---------- Univers : palette resserrée, photo + texte sur le papier (esprit Aesop) ---------- */
-html.refonte .amb { column-gap: clamp(40px, 7vw, 130px); min-height: 0; align-items: center; }
-html.refonte .amb-img { aspect-ratio: 5 / 4; }
-html.refonte .amb.flip .amb-img { aspect-ratio: 4 / 5; }
-html.refonte .amb-txt, html.refonte .amb.c-ocre .amb-txt { background: transparent; color: var(--encre); padding: 0; background-image: none; }
-html.refonte .amb-txt::before, html.refonte .amb-txt::after { display: none; }
-html.refonte .amb-txt .eyebrow { color: var(--taupe) !important; opacity: 1 !important; }
-html.refonte .amb-txt p { color: var(--taupe); font-size: 1.02rem; }
-html.refonte .amb-txt .h2 { color: var(--encre); }
-html.refonte .amb-txt .pill { margin-top: 30px; }
-html.refonte .amb[class*="c-"] .amb-txt { background: transparent; color: var(--encre); }
-html.refonte .amb[class*="c-"] .pill.ink { border-color: var(--encre); color: var(--encre); }
-html.refonte .amb[class*="c-"] .pill.ink:hover { color: var(--lin); background: transparent; }
-/* la couleur de l'univers ne vit plus que dans sa cigale */
-html.refonte .amb.c-sapin .cig { color: #1E4D36; }
-html.refonte .amb.c-terra .cig { color: var(--terre-cuite); }
-html.refonte .amb.c-olive .cig { color: var(--olive-charte); }
-html.refonte .amb.c-ocre .cig { color: var(--ocre); }
-html.refonte .amb.c-creme .cig { color: var(--cobalt); }
-html.refonte .amb.c-vermillon .cig { color: var(--terra); }
-html.refonte .amb-txt .cig { font-size: 11px; }
-@media (max-width: 900px) { html.refonte .amb-txt { padding: 36px 4px 0; } html.refonte .amb-img, html.refonte .amb.flip .amb-img { aspect-ratio: 4 / 5; } }
-
 @media (prefers-reduced-motion: reduce) {
   .bandeau-msg, .rideau, .rideau-liens a, .rideau-photo img, .btn::before, html.refonte .pill::before { transition: none !important; }
   html.refonte .link:hover { animation: none; }
 }
 
-/* ==========================================================
-   LE BAC (disques.html) : les 4 disques en arc
-   ========================================================== */
-.caisse { --v: clamp(220px, 24vw, 330px); position: relative; width: 100%; height: calc(var(--v) * 1.22); perspective: 1700px; perspective-origin: 50% 35%; touch-action: pan-y; outline: none; cursor: grab; transform-style: preserve-3d; user-select: none; }
-.caisse:active { cursor: grabbing; }
-.caisse:focus-visible { outline: 1px solid var(--chanvre); outline-offset: 10px; }
-html.refonte .bac-zone { gap: clamp(10px, 2vw, 28px); padding: 0 var(--gutter); }
-html.refonte .bac { overflow-x: clip; }
-html.refonte .bac-zone .caisse { flex: 1 1 auto; min-width: 0; }
-html.refonte .bac-fleche { position: relative; z-index: 200; background: var(--lin); }
-.vin { position: absolute; left: calc(50% - var(--v) / 2); top: 6%; width: var(--v); aspect-ratio: 1; transform-style: preserve-3d; backface-visibility: hidden; will-change: transform; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.vin-face { position: absolute; inset: 0; overflow: hidden; background: var(--fond); color: var(--trait); box-shadow: 0 30px 50px -30px rgba(20, 18, 16, .55), 0 2px 6px rgba(20, 18, 16, .12); transition: transform .6s var(--sortie); }
-.vin-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: rgba(250, 249, 246, var(--voile, 0)); transition: background .3s; }
-.caisse .vin-face.bac-pochette { position: absolute; left: 0; top: 0; width: 100%; transform: none; filter: none; padding: 8%; cursor: pointer; container-type: inline-size; }
-.vin.sort .vin-face { transform: translateY(-14%) scale(1.03); transition-duration: .5s; }
-html.refonte .bac-legende { margin-top: 10px; }
-/* plus de halo coloré derrière le bac quand on feuillette */
-html.refonte body.disques-page:not(.vue-disque) .ambiance b { opacity: 0 !important; }
-@media (max-width: 560px) {
-  .caisse { --v: min(54vw, 220px); }
-  html.refonte .bac-zone { padding: 0; }
-  html.refonte .bac-fleche { display: none; }
-}
 body.vue-disque .bar-visite { border-color: currentColor; color: inherit; }
 body.vue-disque .bar-visite::before { background: var(--amb-txt, #F4F1EA); }
 body.vue-disque .bar-visite:hover { color: var(--encre); }
+
+/* boutons posés sur un aplat sombre (Univers sapin, vermillon) : contour et remplissage crème */
+html.refonte .amb.c-sapin .pill::before, html.refonte .amb.c-vermillon .pill::before { background: var(--creme); }
