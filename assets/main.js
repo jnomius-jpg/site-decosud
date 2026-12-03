@@ -601,6 +601,7 @@
     var seen = false;
     try { seen = sessionStorage.getItem("decosud-noel") === "1"; } catch (e) {}
     if (!seen) setTimeout(function () {
+      if (document.documentElement.classList.contains("refonte")) return; /* le bandeau du haut remplace la pop-up */
       var lastFocus = document.activeElement;
       var pop = document.createElement("div");
       pop.className = "saison";
