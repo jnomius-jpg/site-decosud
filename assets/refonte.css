@@ -153,3 +153,6 @@ body.vue-disque .bar-visite:hover { color: var(--encre); }
 
 /* boutons posés sur un aplat sombre (Univers sapin, vermillon) : contour et remplissage crème */
 html.refonte .amb.c-sapin .pill::before, html.refonte .amb.c-vermillon .pill::before { background: var(--creme); }
+
+/* Les Disques : plus de halo coloré quand on feuillette ; le fond sombre ne vient qu'à l'écoute */
+html.refonte body.disques-page:not(.vue-disque) .ambiance b { opacity: 0 !important; }
