@@ -158,3 +158,22 @@ html.refonte .amb.c-sapin .pill::before, html.refonte .amb.c-vermillon .pill::be
 
 /* Les Disques : plus de halo coloré quand on feuillette ; le fond sombre ne vient qu'à l'écoute */
 html.refonte body.disques-page:not(.vue-disque) .ambiance b { opacity: 0 !important; }
+
+/* ==========================================================
+   ACCUEIL : la citation en ouverture, sans le grand titre (essai 03/12)
+   ========================================================== */
+.cache-titre { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0 !important; }
+/* Ouverture : une seule photo en plein écran sous l'en-tête (façon Aman / Rolex), la citation juste en dessous */
+html.refonte body.home .cover { position: relative; display: flex; flex-direction: column; padding: 76px 0 0; }
+html.refonte body.home .cover .passe { order: -1; position: relative; width: 100%; max-width: none; aspect-ratio: auto; height: calc(100vh - 76px - var(--bandeau, 0px)); height: calc(100svh - 76px - var(--bandeau, 0px)); min-height: 440px; }
+html.refonte body.home .cover .passe img { object-position: 50% 60%; }
+html.refonte body.home .cover-quote { margin: clamp(48px, 7vh, 80px) auto 0; }
+
+/* Logo : « DÉCO » rapproché de « Sud », graisses plus fines */
+html.refonte .logo, html.refonte .header .logo { gap: 6px; align-items: baseline; }
+html.refonte .logo .a { font-weight: 500; margin-right: -.12em; }
+html.refonte .header .logo .a { font-size: 11.5px; letter-spacing: .3em; }
+html.refonte .logo .b { font-weight: 420; letter-spacing: -.012em; }
+html.refonte .header .logo .b { font-size: 36px; }
+html.refonte .logo .cig { margin-left: 4px; transform: rotate(18deg) translateY(-3px); }
+@media (max-width: 700px) { html.refonte .header .logo .b { font-size: 29px; } html.refonte .header .logo .a { font-size: 10.5px; } }
