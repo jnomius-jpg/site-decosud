@@ -58,7 +58,19 @@
   menuBtn.innerHTML = '<span class="burger" aria-hidden="true"><i></i><i></i></span><span class="menu-mot">Menu</span>';
   gauche.appendChild(menuBtn);
   var ecoute = bar.querySelector(".ecoute-bloc");
-  if (ecoute) gauche.appendChild(ecoute);
+  if (ecoute) {
+    gauche.appendChild(ecoute);
+    /* place « Tous nos disques » juste après l'astuce (Écouter / Mettre en pause) */
+    var caler = function () {
+      var ast = ecoute.querySelector(".ecoute-astuce"), lien = ecoute.querySelector(".ecoute-disques");
+      if (!ast || !lien) return;
+      var rb = ecoute.getBoundingClientRect(), ra = ast.getBoundingClientRect();
+      var fin = ra.width ? ra.right - rb.left : 150;
+      lien.style.setProperty("--decal", Math.round(fin + 14) + "px");
+    };
+    ecoute.addEventListener("mouseenter", caler);
+    ecoute.addEventListener("focusin", caler);
+  }
   var visite = document.createElement("a");
   visite.className = "btn bar-visite";
   visite.href = "visite.html";
@@ -68,12 +80,12 @@
   /* ---------- Menu plein écran ---------- */
   var PHOTOS = {
     "La Boutique": "boutique-vitrine.jpg",
-    "Sélection": "univers-objets.jpg",
-    "Ambiances": "ambiance-hiver.jpg",
-    "Les Disques": "univers-lumiere.jpg",
-    "Les Guides": "guide-noel/mise-en-place-vue-dessus.jpg",
+    "Sélection": "carafe-verre-recycle.jpg",
+    "Ambiances": "ambiance-printemps.jpg",
+    "Les Disques": "menu-disques.jpg",
+    "Les Guides": "guide-noel/sapins-chandelles-vertes.jpg",
     "Nous rendre visite": "hero-portrait.jpg",
-    "Concours": "concours/jarre-verticale.jpg"
+    "Concours": "concours/porte-verticale.jpg"
   };
   var panneau = document.createElement("div");
   panneau.className = "rideau";

@@ -62,7 +62,9 @@ html.refonte .bar-gauche .ecoute-titre { font-size: 12px; }
 html.refonte .bar-gauche .ecoute-texte { flex-direction: row; align-items: baseline; }
 html.refonte .bar-gauche .ecoute-point { display: inline; }
 html.refonte .bar-gauche .ecoute-astuce, html.refonte .bar-gauche .ecoute-disques { left: 0; right: auto; margin: 0; transform: translate(17px, -2px); }
-html.refonte .bar-gauche .ecoute-disques { left: auto; right: 0; transform: translateY(-2px); }
+/* « Tous nos disques » se range après « Écouter / Mettre en pause », jamais par-dessus (décalage mesuré dans refonte.js) */
+html.refonte .bar-gauche .ecoute-disques { left: 0; right: auto; transform: translate(var(--decal, 150px), -2px); }
+html.refonte .bar-gauche .ecoute-bloc:hover .ecoute-disques, html.refonte .bar-gauche .ecoute-disques:focus-visible { transform: translate(var(--decal, 150px), 0); }
 @media (max-width: 1180px) { html.refonte .bar-gauche .ecoute-statut, html.refonte .bar-gauche .ecoute-point { display: none; } html.refonte .bar-gauche .ecoute-bloc { max-width: 200px; } }
 @media (max-width: 900px) {
   :root { --barre: 68px; }
