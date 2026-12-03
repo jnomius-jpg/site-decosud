@@ -163,27 +163,11 @@ html.refonte body.disques-page:not(.vue-disque) .ambiance b { opacity: 0 !import
    ACCUEIL : la citation en ouverture, sans le grand titre (essai 03/12)
    ========================================================== */
 .cache-titre { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0 !important; }
-/* Citation : taille d'origine, simplement remontée à la place du titre */
-html.refonte body.home .cover { padding-top: calc(76px + clamp(48px, 7vh, 80px)); }
-html.refonte body.home .cover-quote { margin: 0 auto clamp(40px, 6vh, 64px); }
-
-/* Place de l'image : 3 propositions (?image=pleine | cadre | haut), « cadre » par défaut */
-html.refonte body.home .cover .passe { transition: none; }
-/* B. Cadre fin couleur du fond (par défaut) */
-html.refonte body.home .cover { padding-left: 0; padding-right: 0; }
-html.refonte body.home .cover .passe { width: calc(100% - 2 * clamp(14px, 1.6vw, 24px)); max-width: none; aspect-ratio: auto; height: min(72vh, calc((100vw - 48px) / 2.4)); }
-/* A. Pleine largeur, bord à bord */
-html.img-pleine body.home .cover .passe { width: 100%; height: min(78vh, calc(100vw / 2.4)); }
-/* C. L'image d'abord, en haut, puis la citation dessous */
-html.img-haut body.home .cover { display: flex; flex-direction: column; padding-top: 76px; }
-html.img-haut body.home .cover .passe { order: -1; width: 100%; height: calc(100vh - 76px - var(--bandeau, 0px)); min-height: 420px; }
-html.img-haut body.home .cover-quote { margin: clamp(48px, 7vh, 80px) auto 0; }
-@media (max-width: 700px) {
-  html.refonte body.home .cover { padding-top: calc(76px + 40px); }
-  html.refonte body.home .cover .passe { height: auto; aspect-ratio: 24 / 10; }
-  html.img-haut body.home .cover { padding-top: 76px; }
-  html.img-haut body.home .cover .passe { height: auto; min-height: 0; aspect-ratio: 24 / 10; }
-}
+/* Ouverture : une seule photo en plein écran sous l'en-tête (façon Aman / Rolex), la citation juste en dessous */
+html.refonte body.home .cover { position: relative; display: flex; flex-direction: column; padding: 76px 0 0; }
+html.refonte body.home .cover .passe { order: -1; position: relative; width: 100%; max-width: none; aspect-ratio: auto; height: calc(100vh - 76px - var(--bandeau, 0px)); height: calc(100svh - 76px - var(--bandeau, 0px)); min-height: 440px; }
+html.refonte body.home .cover .passe img { object-position: 50% 60%; }
+html.refonte body.home .cover-quote { margin: clamp(48px, 7vh, 80px) auto 0; }
 
 /* Logo : « DÉCO » rapproché de « Sud », graisses plus fines */
 html.refonte .logo, html.refonte .header .logo { gap: 6px; align-items: baseline; }
@@ -193,11 +177,3 @@ html.refonte .logo .b { font-weight: 420; letter-spacing: -.012em; }
 html.refonte .header .logo .b { font-size: 36px; }
 html.refonte .logo .cig { margin-left: 4px; transform: rotate(18deg) translateY(-3px); }
 @media (max-width: 700px) { html.refonte .header .logo .b { font-size: 29px; } html.refonte .header .logo .a { font-size: 10.5px; } }
-
-/* Essai : une seule photo en plein écran à l'ouverture (?ouverture=…), façon Aman / Rolex */
-html.ouv body.home .cover { position: relative; display: flex; flex-direction: column; padding: 76px 0 0; }
-html.ouv body.home .cover .passe { order: -1; width: 100%; height: calc(100vh - 76px - var(--bandeau, 0px)); height: calc(100svh - 76px - var(--bandeau, 0px)); min-height: 440px; aspect-ratio: auto; }
-html.ouv-dessous body.home .cover-quote { margin: clamp(48px, 7vh, 80px) auto 0; }
-html.ouv-dessus body.home .cover-quote { position: absolute; left: 0; right: 0; bottom: clamp(36px, 7vh, 72px); margin: 0 auto; padding: 0 24px; color: #FAF7F2; z-index: 1; text-shadow: 0 1px 18px rgba(20, 16, 12, .45); }
-html.ouv-dessus body.home .cover .passe::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(20, 16, 12, .42), rgba(20, 16, 12, 0) 38%); }
-html.ouv body.home .cover .passe { position: relative; }
