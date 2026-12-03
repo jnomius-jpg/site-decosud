@@ -60,104 +60,58 @@
   var body = document.body;
   var avant = document.querySelectorAll(".disques-cover, .disques-intro, .bac");
 
-  /* ---------- Le bac : les 4 pochettes debout, pliées en accordéon ----------
-     Rangées comme dans un bac, une face sur deux tournée vers la gauche, et la
-     rangée s'arrondit vers les bords. Au survol une pochette se soulève ; au
-     clic elle sort du bac, se met de face, puis on « entre » dedans : elle grandit
-     jusqu'à remplir l'écran et laisse place à la page du disque. */
+  /* ---------- Bac à vinyles : les 4 pochettes empilées, vues de face ---------- */
   var N = DISQUES.length, actif = 0;
   var CIG = '<svg class="p-art" viewBox="0 0 414 1020" aria-hidden="true"><use href="assets/cigales.svg#c"/></svg>';
-  pile.className = "caisse";
-  pile.setAttribute("role", "listbox");
-  pile.setAttribute("aria-label", "Les disques");
-  pile.tabIndex = 0;
-  pile.innerHTML = DISQUES.map(function (d, j) {
-    return '<div class="vin" role="option" data-j="' + j + '" aria-label="' + d.num + ', ' + d.titre + '"><div class="vin-face bac-pochette pc-' + d.couleur + '">' +
+  pile.innerHTML = DISQUES.map(function (d, i) {
+    return '<button type="button" class="bac-pochette pc-' + d.couleur + '" data-i="' + i + '" aria-label="' + d.num + ', ' + d.titre + '">' +
       '<span class="p-haut"><span>Déco Sud</span><span>' + d.num + '</span></span>' + CIG +
-      '<span class="p-titre">' + d.titre + '</span><span class="p-filet"></span><span class="p-sign">La Cadière-d\'Azur</span></div></div>';
+      '<span class="p-titre">' + d.titre + '</span><span class="p-filet"></span><span class="p-sign">La Cadière-d\'Azur</span></button>';
   }).join("");
-  var vins = pile.querySelectorAll(".vin");
+  var pochettes = pile.querySelectorAll(".bac-pochette");
   var legende = document.querySelector(".bac-legende");
   function mod(n) { return ((n % N) + N) % N; }
-  var focus = -1, enCours = false;
-  function ranger() {
-    var W = vins[0].offsetWidth || 260, A = 36, p = W * Math.cos(A * Math.PI / 180);
-    vins.forEach(function (v, j) {
-      var c = j - (N - 1) / 2;                         /* -1.5 .. 1.5 */
-      var th = (j % 2 ? -A : A) - c * 9;               /* accordéon + arrondi vers les bords */
-      var x = c * p * 0.98, z = -c * c * W * 0.09;
-      v.style.setProperty("--x", x.toFixed(1) + "px");
-      v.style.setProperty("--z", z.toFixed(1) + "px");
-      v.style.setProperty("--r", th.toFixed(2) + "deg");
-      v.style.zIndex = 10 + j;
+  function feuilleter(n) {
+    actif = mod(n);
+    pochettes.forEach(function (b, i) {
+      var k = mod(i - actif);   /* 0 = premier plan, 1..3 = derrière */
+      b.style.setProperty("--k", k);
+      b.style.zIndex = N - k;
+      b.classList.toggle("devant", k === 0);
+      b.tabIndex = k === 0 ? 0 : -1;
+      b.setAttribute("aria-hidden", k === 0 ? "false" : "true");
     });
-  }
-  function choisirFocus(j) {
-    j = mod(j);
-    if (focus >= 0) { vins[focus].classList.remove("devant"); vins[focus].setAttribute("aria-selected", "false"); }
-    focus = j; actif = j;
-    var d = DISQUES[j];
-    vins[j].classList.add("devant"); vins[j].setAttribute("aria-selected", "true");
+    var d = DISQUES[actif];
     body.setAttribute("data-feuillet", d.id);
     legende.innerHTML = '<span>' + d.num + ' · ' + d.pistes.length + ' morceaux</span>' + d.titre;
   }
-  function feuilleter(n) { choisirFocus(n); }
-
-  pile.addEventListener("mouseover", function (e) {
-    var v = e.target.closest(".vin"); if (v && !enCours) choisirFocus(+v.getAttribute("data-j"));
-  });
-  pile.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowRight") { e.preventDefault(); choisirFocus(focus + 1); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); choisirFocus(focus - 1); }
-    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sortir(focus); }
-  });
-  /* au doigt : un premier toucher soulève la pochette, le second la sort */
-  var tactile = !(window.matchMedia && matchMedia("(hover: hover)").matches);
   pile.addEventListener("click", function (e) {
-    var v = e.target.closest(".vin"); if (!v) return;
-    var j = +v.getAttribute("data-j");
-    if (tactile && j !== focus) { choisirFocus(j); return; }
-    sortir(j);
+    var b = e.target.closest(".bac-pochette"); if (!b || glisse) return;
+    var i = +b.getAttribute("data-i");
+    if (i === actif) ouvrir(i); else feuilleter(i);
   });
-
-  /* Sortir la pochette, la mettre de face, puis entrer dedans */
-  function sortir(j) {
-    if (enCours) return; enCours = true;
-    choisirFocus(j);
-    var v = vins[j];
-    pile.classList.add("tire");
-    v.classList.add("leve");
-    var reduit = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setTimeout(function () {
-      var face = v.querySelector(".vin-face"), r = face.getBoundingClientRect();
-      var voile = document.createElement("div");
-      voile.className = "entree";
-      voile.innerHTML = face.outerHTML;
-      var w = Math.max(window.innerWidth, window.innerHeight) * 1.6;
-      voile.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px";
-      document.body.appendChild(voile);
-      v.style.visibility = "hidden";
-      requestAnimationFrame(function () { requestAnimationFrame(function () {
-        var dx = window.innerWidth / 2 - (r.left + r.width / 2), dy = window.innerHeight / 2 - (r.top + r.height / 2);
-        voile.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + (w / r.width).toFixed(2) + ")";
-        voile.classList.add("dedans");
-      }); });
-      setTimeout(function () {
-        ouvrir(j);
-        setTimeout(function () {
-          voile.classList.add("fondu");
-          setTimeout(function () {
-            voile.remove();
-            v.style.visibility = ""; v.classList.remove("leve"); pile.classList.remove("tire");
-            enCours = false;
-          }, 900);
-        }, 520);
-      }, reduit ? 0 : 900);
-    }, reduit ? 0 : 650);
-  }
-  document.querySelector(".bac-ecouter").addEventListener("click", function () { sortir(focus < 0 ? 0 : focus); });
-  window.addEventListener("resize", ranger);
-  ranger();
+  document.querySelector(".bac-ecouter").addEventListener("click", function () { ouvrir(actif); });
+  document.querySelectorAll(".bac-fleche").forEach(function (b) {
+    b.addEventListener("click", function () { feuilleter(actif + +b.getAttribute("data-sens")); });
+  });
+  /* Molette : on feuillette le bac ; arrivé au bout, la page défile normalement */
+  var dernier = 0;
+  pile.addEventListener("wheel", function (e) {
+    var dlt = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    var sens = dlt > 0 ? 1 : -1;
+    if ((sens > 0 && actif === N - 1) || (sens < 0 && actif === 0)) return;
+    e.preventDefault();
+    var t = Date.now(); if (t - dernier < 450 || Math.abs(dlt) < 4) return;
+    dernier = t; feuilleter(actif + sens);
+  }, { passive: false });
+  /* Glisser du doigt */
+  var x0 = null, glisse = false;
+  pile.addEventListener("pointerdown", function (e) { x0 = e.clientX; glisse = false; });
+  window.addEventListener("pointerup", function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { glisse = true; feuilleter(actif + (dx < 0 ? 1 : -1)); setTimeout(function () { glisse = false; }, 60); }
+  });
 
   /* ---------- Ouvrir / fermer un disque : le bac s'efface, l'ambiance s'installe ---------- */
   function ouvrir(i) {
@@ -209,23 +163,15 @@
   }
   function nu(s) { return s.normalize ? s.normalize("NFD").replace(/[̀-ͯ]/g, "") : s; }
   var cache = {};
-  var cacheInfos = {};
-  function infos(titre, artiste) {
-    var k = titre + "|" + artiste;
-    if (cacheInfos[k]) return cacheInfos[k];
-    var base = "https://api.deezer.com/search?limit=10&q=";
-    var art = artiste.split(" & ")[0];
-    var un = function (d) { var r = (d && d.data || []).filter(function (x) { return x.preview; }); return r.length ? r[0] : null; };
-    cacheInfos[k] = jsonp(base + encodeURIComponent('artist:"' + nu(art) + '" track:"' + nu(titre) + '"')).then(un).then(function (r) {
-      return r || jsonp(base + encodeURIComponent(nu(art + " " + titre))).then(un);
-    });
-    cacheInfos[k].catch(function () { delete cacheInfos[k]; });
-    return cacheInfos[k];
-  }
   function extrait(titre, artiste) {
     var k = titre + "|" + artiste;
     if (cache[k]) return cache[k];
-    cache[k] = infos(titre, artiste).then(function (r) { if (!r || !r.preview) throw "introuvable"; return r.preview; });
+    var base = "https://api.deezer.com/search?limit=10&q=";
+    var premier = function (d) { var r = (d && d.data || []).filter(function (x) { return x.preview; }); return r.length ? r[0].preview : null; };
+    var art = artiste.split(" & ")[0];
+    cache[k] = jsonp(base + encodeURIComponent('artist:"' + nu(art) + '" track:"' + nu(titre) + '"')).then(premier).then(function (u) {
+      return u || jsonp(base + encodeURIComponent(nu(art + " " + titre))).then(premier);
+    }).then(function (u) { if (!u) throw "introuvable"; return u; });
     cache[k].catch(function () { delete cache[k]; });
     return cache[k];
   }

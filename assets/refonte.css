@@ -154,39 +154,5 @@ body.vue-disque .bar-visite:hover { color: var(--encre); }
 /* boutons posés sur un aplat sombre (Univers sapin, vermillon) : contour et remplissage crème */
 html.refonte .amb.c-sapin .pill::before, html.refonte .amb.c-vermillon .pill::before { background: var(--creme); }
 
-/* ==========================================================
-   LE BAC (disques.html) : les 4 pochettes debout, en accordéon
-   ========================================================== */
-.caisse { --v: clamp(200px, 21vw, 290px); position: relative; width: 100%; height: calc(var(--v) * 1.55); perspective: 1600px; perspective-origin: 50% 30%; outline: none; user-select: none; }
-.caisse:focus-visible { outline: 1px solid var(--chanvre); outline-offset: 10px; }
-html.refonte .bac-fleche { display: none; }
-html.refonte .bac-zone .caisse { flex: 1 1 auto; min-width: 0; }
-.vin { position: absolute; left: calc(50% - var(--v) / 2); bottom: 4%; width: var(--v); aspect-ratio: 1; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  transform: translate3d(var(--x), 0, var(--z)) rotateY(var(--r));
-  transition: transform .8s cubic-bezier(.22, 1, .36, 1), opacity .6s; }
-.vin-face { position: absolute; inset: 0; overflow: hidden; background: var(--fond); color: var(--trait);
-  box-shadow: 0 28px 40px -26px rgba(20, 18, 16, .55), 0 2px 5px rgba(20, 18, 16, .14); transition: box-shadow .8s; }
-/* le carton : un peu de lumière sur une arête, d'ombre sur l'autre */
-.vin-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(255,255,255,.12), rgba(255,255,255,0) 10%, rgba(0,0,0,0) 88%, rgba(0,0,0,.16)); }
-.caisse .vin-face.bac-pochette { position: absolute; left: 0; top: 0; width: 100%; transform: none; filter: none; padding: 8%; container-type: inline-size; }
-/* survol : la pochette se soulève dans le bac */
-.vin.devant { transform: translate3d(var(--x), -9%, var(--z)) rotateY(var(--r)); }
-.vin.devant .vin-face { box-shadow: 0 44px 60px -30px rgba(20, 18, 16, .6), 0 2px 6px rgba(20, 18, 16, .16); }
-/* clic : elle sort du bac et se met de face, les autres s'effacent un peu */
-.vin.leve { z-index: 50 !important; transform: translate3d(0, -34%, 180px) rotateY(0deg) scale(1.08); transition-duration: .65s; }
-.caisse.tire .vin:not(.leve) { opacity: .55; }
-/* puis on entre dedans */
-.entree { position: fixed; z-index: 90; pointer-events: none; transform-origin: 50% 50%; transition: transform .9s cubic-bezier(.7, 0, .3, 1), opacity .9s ease; }
-.entree > .vin-face { position: absolute; inset: 0; }
-.entree.fondu { opacity: 0; }
-@media (max-width: 560px) {
-  .caisse { --v: min(29vw, 130px); height: calc(var(--v) * 2.1); }
-  .caisse .bac-pochette .p-haut { font-size: 5px; letter-spacing: .14em; }
-  .caisse .bac-pochette .p-haut span + span { display: none; }
-  .caisse .bac-pochette .p-titre { font-size: 12px; }
-  .caisse .bac-pochette .p-sign { font-size: 6.5px; }
-  .vin.leve { transform: translate3d(0, -40%, 120px) rotateY(0deg) scale(1.6); }
-}
-@media (prefers-reduced-motion: reduce) { .vin, .entree { transition: none; } }
-/* plus de halo coloré derrière le bac quand on feuillette */
+/* Les Disques : plus de halo coloré quand on feuillette ; le fond sombre ne vient qu'à l'écoute */
 html.refonte body.disques-page:not(.vue-disque) .ambiance b { opacity: 0 !important; }
