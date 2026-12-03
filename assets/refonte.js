@@ -15,6 +15,9 @@
   if (!bar || !nav || !menuBtn) return;
   var root = document.documentElement;
   root.classList.add("refonte");
+  /* essai : place de l'image de l'accueil (?image=pleine | cadre | haut) */
+  var imgMode = (location.search.match(/[?&]image=(pleine|cadre|haut)/) || [])[1];
+  if (imgMode) root.classList.add("img-" + imgMode);
 
   /* ---------- Bandeau de Noël ---------- */
   var noelOn = typeof SAISON_NOEL_ACTIVE !== "undefined" && SAISON_NOEL_ACTIVE;
