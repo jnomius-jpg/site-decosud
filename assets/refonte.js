@@ -22,7 +22,6 @@
   try { ferme = sessionStorage.getItem("decosud-bandeau") === "1"; } catch (e) {}
   if (noelOn && !ferme) {
     var MESSAGES = [
-      '<span class="b-long">Jeu-concours de Noël · Le fauteuil <em>Le Fauve</em> à gagner jusqu’au 18 décembre</span><span class="b-court">Concours · <em>Le Fauve</em> à gagner</span> <a href="concours.html" data-umami-event="clic-bandeau-concours">Participer</a>',
       '<span class="b-long">Noël chez Déco Sud · Tables de fête, lumières d’hiver et cadeaux choisis</span><span class="b-court">Noël chez Déco Sud</span> <a href="selection.html#noel" data-umami-event="clic-bandeau-noel">Découvrir</a>'
     ];
     var bd = document.createElement("div");
@@ -37,7 +36,7 @@
     var msgs = bd.querySelectorAll(".bandeau-msg"), k = 0, pause = false;
     bd.addEventListener("mouseenter", function () { pause = true; });
     bd.addEventListener("mouseleave", function () { pause = false; });
-    var tic = setInterval(function () {
+    var tic = msgs.length > 1 && setInterval(function () {
       if (pause || document.hidden) return;
       msgs[k].classList.remove("on"); k = (k + 1) % msgs.length; msgs[k].classList.add("on");
     }, 6000);
