@@ -23,7 +23,9 @@
     vitrine: ["hero-large.jpg", "50% 12%", "dessous"],
     table: ["accueil-table-bleue.jpg", "50% 38%", "dessus"],
     soleil: ["accueil-boutique-soleil.jpg", "50% 62%", "dessus"],
-    allee: ["accueil-boutique-allee.jpg", "50% 60%", "dessous"]
+    allee: ["accueil-boutique-allee.jpg", "50% 60%", "dessous"],
+    allee2: ["accueil-boutique-allee-claire.jpg", "50% 60%", "dessous"],
+    table2: ["accueil-table-bleue-hd.jpg", "50% 38%", "dessus"]
   };
   var ouv = OUV[(location.search.match(/[?&]ouverture=(\w+)/) || [])[1]];
   if (ouv) {
