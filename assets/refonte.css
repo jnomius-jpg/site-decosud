@@ -111,29 +111,25 @@ html.rideau-ouvert .rideau-liens:hover a:not(:hover) { opacity: .22; filter: blu
   .rideau-pied a { margin: 10px 0 0; }
 }
 
-/* ---------- Boutons : arrondis continus (G2, comme Apple), voile translucide au survol ----------
+/* ---------- Boutons : arrondis continus (G2, comme Apple), contour encre qui se remplit au survol ----------
    corner-shape: squircle donne la courbure continue des icônes Apple là où le navigateur
    le permet (Chrome, Edge) ; ailleurs, arrondi classique plus discret. */
 .btn, html.refonte .pill {
   position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 14px;
-  padding: 17px 34px; border: 1px solid var(--encre); border-radius: 12px; background: transparent; color: var(--encre);
+  padding: 17px 34px; border: 1.5px solid var(--encre); border-radius: 12px; background: transparent; color: var(--encre);
   font-family: var(--sans); font-size: 10.5px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; line-height: 1.2;
-  cursor: pointer; transition: transform .6s var(--sortie), background-color .6s var(--doux), opacity .3s, box-shadow .6s var(--sortie);
+  cursor: pointer; transition: color .6s var(--doux), transform .6s var(--sortie);
 }
 @supports (corner-shape: squircle) { .btn, html.refonte .pill { border-radius: 22px; corner-shape: squircle; } }
 .btn::before, html.refonte .pill::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(43, 38, 34, .07);
+  content: ""; position: absolute; inset: -1px; z-index: -1; background: var(--encre);
   transform: scaleY(0); transform-origin: 50% 100%; transition: transform .6s var(--doux);
 }
 .btn:hover::before, .btn:focus-visible::before, html.refonte .pill:hover::before, html.refonte .pill:focus-visible::before { transform: scaleY(1); }
-.btn:hover, html.refonte .pill:hover { background: transparent; color: var(--encre); border-color: var(--encre); transform: translateY(-2px); }
-.btn:active, html.refonte .pill:active { opacity: .6; transform: translateY(0) scale(.98); transition-duration: .15s; }
+.btn:hover, .btn:focus-visible, html.refonte .pill:hover, html.refonte .pill:focus-visible { background: transparent; color: var(--lin); border-color: var(--encre); }
+.btn:active, html.refonte .pill:active { transform: scale(.98); transition-duration: .15s; }
 html.refonte .pill [aria-hidden="true"] { display: inline-block; transition: transform .6s var(--doux); }
 html.refonte .pill:hover [aria-hidden="true"] { transform: translateX(5px); }
-/* bouton plein : au survol il devient translucide, comme du verre teinté */
-.btn-plein { background: var(--encre); color: var(--lin); border-color: transparent; }
-.btn-plein::before { background: rgba(252, 250, 246, .16); }
-.btn-plein:hover { background: rgba(43, 38, 34, .72); color: var(--lin); border-color: transparent; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 24px -14px rgba(43, 38, 34, .5); }
 .bar-visite { padding: 13px 24px; font-size: 10px; }
 .bar-visite span { display: inline-flex; align-items: center; gap: 12px; }
 .bar-visite span::after { content: "→"; display: inline-block; width: 0; opacity: 0; transform: translateX(-6px); transition: width .5s var(--doux), opacity .5s, transform .5s var(--doux); }
@@ -202,4 +198,6 @@ html.refonte body.disques-page:not(.vue-disque) .ambiance b { opacity: 0 !import
   html.refonte .bac-zone { padding: 0; }
   html.refonte .bac-fleche { display: none; }
 }
-body.vue-disque .bar-visite { background: transparent; border-color: currentColor; color: inherit; }
+body.vue-disque .bar-visite { border-color: currentColor; color: inherit; }
+body.vue-disque .bar-visite::before { background: var(--amb-txt, #F4F1EA); }
+body.vue-disque .bar-visite:hover { color: var(--encre); }

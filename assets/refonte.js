@@ -60,7 +60,7 @@
   var ecoute = bar.querySelector(".ecoute-bloc");
   if (ecoute) gauche.appendChild(ecoute);
   var visite = document.createElement("a");
-  visite.className = "btn btn-plein bar-visite";
+  visite.className = "btn bar-visite";
   visite.href = "visite.html";
   visite.innerHTML = '<span>Nous rendre visite</span>';
   droite.appendChild(visite);
