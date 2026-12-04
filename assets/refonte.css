@@ -166,7 +166,9 @@ html.refonte body.disques-page:not(.vue-disque) .ambiance b { opacity: 0 !import
 /* Ouverture : une seule photo en plein écran sous l'en-tête (façon Aman / Rolex), la citation juste en dessous */
 html.refonte body.home .cover { position: relative; display: flex; flex-direction: column; padding: 76px 0 0; }
 html.refonte body.home .cover .passe { order: -1; position: relative; width: 100%; max-width: none; aspect-ratio: auto; height: calc(100vh - 76px - var(--bandeau, 0px)); height: calc(100svh - 76px - var(--bandeau, 0px)); min-height: 440px; }
-html.refonte body.home .cover .passe img { object-position: 50% 60%; }
+html.refonte body.home .cover .passe { overflow: hidden; }
+html.refonte body.home .cover .passe img { object-position: 50% 18%; transform-origin: 50% 30%; animation: respire 16s cubic-bezier(.25, .1, .25, 1) both; }
+@keyframes respire { from { transform: scale(1.07); } to { transform: scale(1); } }
 html.refonte body.home .cover-quote { margin: clamp(48px, 7vh, 80px) auto 0; }
 
 /* Logo : « DÉCO » rapproché de « Sud », graisses plus fines */
@@ -178,9 +180,14 @@ html.refonte .header .logo .b { font-size: 36px; }
 html.refonte .logo .cig { margin-left: 4px; transform: rotate(18deg) translateY(-3px); }
 @media (max-width: 700px) { html.refonte .header .logo .b { font-size: 29px; } html.refonte .header .logo .a { font-size: 10.5px; } }
 
-/* Essai 04/12 : variantes d'ouverture (?ouverture=…) */
-html.refonte body.home .cover .passe.passe-duo { display: flex; gap: 3px; background: var(--lin); }
-html.refonte body.home .cover .passe.passe-duo img { flex: 1 1 0; min-width: 0; height: 100%; }
-html.ouv-dessus body.home .cover-quote { position: absolute; left: 0; right: 0; bottom: clamp(36px, 7vh, 72px); margin: 0 auto; padding: 0 24px; color: #FAF7F2; z-index: 1; text-shadow: 0 1px 18px rgba(20, 16, 12, .5); }
-html.ouv-dessus body.home .cover .passe::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(20, 16, 12, .45), rgba(20, 16, 12, 0) 40%); }
-@media (max-width: 700px) { html.refonte body.home .cover .passe.passe-duo { flex-direction: column; } html.refonte body.home .cover .passe.passe-duo img { height: auto; flex: 1 1 0; min-height: 0; } }
+/* Citation en fondu, trait d'invitation à descendre */
+html.refonte body.home .cover-quote.a-venir { opacity: 0; transform: translateY(14px); transition: opacity 1.4s var(--sortie), transform 1.4s var(--sortie); }
+html.refonte body.home .cover-quote.a-venir.vue { opacity: 1; transform: none; }
+.descendre { position: absolute; left: 50%; bottom: 0; width: 1px; height: clamp(48px, 8vh, 80px); margin-left: -.5px; background: rgba(250, 247, 242, .45); box-shadow: 0 0 8px rgba(20, 16, 12, .35); overflow: hidden; z-index: 1; }
+.descendre::before { content: ""; position: absolute; left: 0; top: -40%; width: 100%; height: 40%; background: #FAF7F2; animation: goutte 2.6s cubic-bezier(.65, 0, .35, 1) 1.2s infinite; }
+.descendre::after { content: ""; position: absolute; inset: 0 -14px; }
+@keyframes goutte { from { top: -40%; } to { top: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  html.refonte body.home .cover .passe img, .descendre::before { animation: none; }
+  html.refonte body.home .cover-quote.a-venir { opacity: 1; transform: none; transition: none; }
+}
