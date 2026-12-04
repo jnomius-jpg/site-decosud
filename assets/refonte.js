@@ -15,6 +15,25 @@
   if (!bar || !nav || !menuBtn) return;
   var root = document.documentElement;
   root.classList.add("refonte");
+  /* essai 04/12 : photos d'ouverture de l'accueil (?ouverture=beurrier | beurrier-dessus | armoire | duo | huiliers) */
+  var OUV = {
+    "beurrier": [[["accueil-beurrier.jpg", "50% 42%"]], "dessous"],
+    "beurrier-dessus": [[["accueil-beurrier.jpg", "50% 42%"]], "dessus"],
+    "armoire": [[["accueil-armoire.jpg", "50% 44%"]], "dessous"],
+    "duo": [[["accueil-armoire.jpg", "50% 44%"], ["accueil-beurrier.jpg", "50% 45%"]], "dessous"],
+    "huiliers": [[["accueil-huiliers.jpg", "50% 45%"]], "dessus"]
+  };
+  var ouv = OUV[(location.search.match(/[?&]ouverture=([\w-]+)/) || [])[1]];
+  if (ouv) {
+    root.classList.add("ouv-" + ouv[1]);
+    document.addEventListener("DOMContentLoaded", function () {
+      var fig = document.querySelector("body.home .cover .passe"), im = fig && fig.querySelector("img");
+      if (!im) return;
+      im.src = "assets/img/" + ouv[0][0][0]; im.style.objectPosition = ouv[0][0][1];
+      for (var i = 1; i < ouv[0].length; i++) { var c = im.cloneNode(); c.src = "assets/img/" + ouv[0][i][0]; c.style.objectPosition = ouv[0][i][1]; fig.appendChild(c); }
+      if (ouv[0].length > 1) fig.classList.add("passe-duo");
+    });
+  }
 
   /* ---------- Bandeau de Noël ---------- */
   var noelOn = typeof SAISON_NOEL_ACTIVE !== "undefined" && SAISON_NOEL_ACTIVE;
