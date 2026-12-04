@@ -15,21 +15,39 @@
   if (!bar || !nav || !menuBtn) return;
   var root = document.documentElement;
   root.classList.add("refonte");
-  /* Accueil : la citation apparaît en fondu quand elle entre à l'écran */
+  /* Accueil : la photo reste en place, la page remonte dessus ; flou et voile suivent le défilement */
   var citation = document.querySelector("body.home .cover-quote");
-  if (citation && "IntersectionObserver" in window) {
-    citation.classList.add("a-venir");
-    var obs = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { citation.classList.add("vue"); obs.disconnect(); } });
-    }, { threshold: 0.6 });
-    obs.observe(citation);
-  }
-  /* trait en bas de la photo : descend jusqu'à la citation */
   var passe = document.querySelector("body.home .cover .passe");
   if (passe && citation) {
+    var photo = passe.querySelector("img");
+    /* tout ce qui suit l'ouverture passe au-dessus de la photo, sur fond papier s'il n'en a pas */
+    var apres = [].slice.call(document.querySelectorAll("body.home main > :not(.cover), body.home .footer"));
+    apres.forEach(function (el) { var bg = getComputedStyle(el).backgroundColor; if (bg === "rgba(0, 0, 0, 0)" || bg === "transparent") el.style.backgroundColor = "var(--lin)"; });
+    var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var enCours = false;
+    var suivre = function () {
+      enCours = false;
+      var h = passe.offsetHeight || window.innerHeight, p = Math.min(Math.max(window.scrollY / h, 0), 1.2);
+      passe.style.setProperty("--p", p.toFixed(3));
+      passe.style.setProperty("--voile", (Math.min(p, 1) * 0.35).toFixed(3));
+      if (photo && !calme) photo.style.filter = p > 0.005 ? "blur(" + (Math.min(p, 1) * 14).toFixed(1) + "px)" : "";
+      passe.style.visibility = p >= 1.15 ? "hidden" : "";
+    };
+    window.addEventListener("scroll", function () { if (!enCours) { enCours = true; requestAnimationFrame(suivre); } }, { passive: true });
+    window.addEventListener("resize", suivre);
+    suivre();
+    /* la citation se pose quand la feuille arrive */
+    if ("IntersectionObserver" in window) {
+      citation.classList.add("a-venir");
+      var obs = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { citation.classList.add("vue"); obs.disconnect(); } });
+      }, { rootMargin: "0px 0px -22% 0px" });
+      obs.observe(citation.querySelector("blockquote") || citation);
+    }
+    /* trait en bas de la photo : fait remonter la page */
     var trait = document.createElement("a");
     trait.className = "descendre"; trait.href = "#coups"; trait.setAttribute("aria-label", "Descendre");
-    trait.addEventListener("click", function (ev) { ev.preventDefault(); citation.scrollIntoView({ behavior: "smooth", block: "center" }); });
+    trait.addEventListener("click", function (ev) { ev.preventDefault(); window.scrollTo({ top: passe.offsetHeight * 0.85, behavior: "smooth" }); });
     passe.appendChild(trait);
   }
 

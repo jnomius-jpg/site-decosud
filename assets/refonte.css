@@ -163,13 +163,17 @@ html.refonte body.disques-page:not(.vue-disque) .ambiance b { opacity: 0 !import
    ACCUEIL : la citation en ouverture, sans le grand titre (essai 03/12)
    ========================================================== */
 .cache-titre { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0 !important; }
-/* Ouverture : une seule photo en plein écran sous l'en-tête (façon Aman / Rolex), la citation juste en dessous */
-html.refonte body.home .cover { position: relative; display: flex; flex-direction: column; padding: 76px 0 0; }
-html.refonte body.home .cover .passe { order: -1; position: relative; width: 100%; max-width: none; aspect-ratio: auto; height: calc(100vh - 76px - var(--bandeau, 0px)); height: calc(100svh - 76px - var(--bandeau, 0px)); min-height: 440px; }
-html.refonte body.home .cover .passe { overflow: hidden; }
-html.refonte body.home .cover .passe img { object-position: 50% 18%; transform-origin: 50% 30%; animation: respire 16s cubic-bezier(.25, .1, .25, 1) both; }
-@keyframes respire { from { transform: scale(1.07); } to { transform: scale(1); } }
-html.refonte body.home .cover-quote { margin: clamp(48px, 7vh, 80px) auto 0; }
+/* Ouverture : la photo reste en place sous l'en-tête ; la page remonte par-dessus comme une feuille de papier,
+   la photo se floute et s'assombrit doucement derrière (réglé par refonte.js) */
+html.refonte body.home .cover { position: relative; padding: calc(76px + 100vh - var(--bandeau, 0px) - var(--barre)) 0 0; padding-top: calc(76px + 100svh - var(--bandeau, 0px) - var(--barre)); }
+html.refonte body.home .cover .passe { position: fixed; z-index: 0; left: 0; right: 0; top: calc(var(--bandeau, 0px) + var(--barre)); width: 100%; max-width: none; margin: 0; aspect-ratio: auto; height: calc(100vh - var(--bandeau, 0px) - var(--barre)); height: calc(100svh - var(--bandeau, 0px) - var(--barre)); overflow: hidden; background: #2a1a10; }
+html.refonte body.home .cover .passe img { object-position: 50% 18%; transform-origin: 50% 32%; animation: respire 24s cubic-bezier(.33, 0, .2, 1) .3s both; will-change: transform, filter; }
+@keyframes respire { from { transform: scale(1); } to { transform: scale(1.06); } }
+html.refonte body.home .cover .passe::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: #1a120c; opacity: var(--voile, 0); }
+/* la feuille : bord haut qui se fond dans la photo, avec un léger dépoli */
+html.refonte body.home .cover-quote { position: relative; z-index: 1; margin: 0; padding: clamp(120px, 16vh, 170px) 24px clamp(56px, 8vh, 96px); background: linear-gradient(to bottom, rgba(252, 250, 246, 0) 0, rgba(252, 250, 246, .82) clamp(70px, 9vh, 100px), var(--lin) clamp(110px, 14vh, 150px)); }
+html.refonte body.home .cover-quote::before { content: ""; position: absolute; inset: 0 0 auto; height: clamp(110px, 14vh, 150px); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 70%); mask-image: linear-gradient(to bottom, transparent, #000 70%); z-index: -1; pointer-events: none; }
+html.refonte body.home main > :not(.cover), html.refonte body.home .footer { position: relative; z-index: 1; }
 
 /* Logo : « DÉCO » rapproché de « Sud », graisses plus fines */
 html.refonte .logo, html.refonte .header .logo { gap: 6px; align-items: baseline; }
@@ -180,14 +184,15 @@ html.refonte .header .logo .b { font-size: 36px; }
 html.refonte .logo .cig { margin-left: 4px; transform: rotate(18deg) translateY(-3px); }
 @media (max-width: 700px) { html.refonte .header .logo .b { font-size: 29px; } html.refonte .header .logo .a { font-size: 10.5px; } }
 
-/* Citation en fondu, trait d'invitation à descendre */
-html.refonte body.home .cover-quote.a-venir { opacity: 0; transform: translateY(14px); transition: opacity 1.4s var(--sortie), transform 1.4s var(--sortie); }
-html.refonte body.home .cover-quote.a-venir.vue { opacity: 1; transform: none; }
-.descendre { position: absolute; left: 50%; bottom: 0; width: 1px; height: clamp(48px, 8vh, 80px); margin-left: -.5px; background: rgba(250, 247, 242, .45); box-shadow: 0 0 8px rgba(20, 16, 12, .35); overflow: hidden; z-index: 1; }
+/* Citation : elle se pose quand la feuille arrive (fondu, léger flou qui se dissipe), la signature suit */
+html.refonte body.home .cover-quote.a-venir blockquote, html.refonte body.home .cover-quote.a-venir figcaption { opacity: 0; transform: translateY(16px); filter: blur(6px); transition: opacity 1.8s var(--sortie), transform 1.8s var(--sortie), filter 1.8s var(--sortie); }
+html.refonte body.home .cover-quote.a-venir figcaption { transition-delay: .45s; }
+html.refonte body.home .cover-quote.a-venir.vue blockquote, html.refonte body.home .cover-quote.a-venir.vue figcaption { opacity: 1; transform: none; filter: none; }
+.descendre { position: absolute; left: 50%; bottom: 0; width: 1px; height: clamp(48px, 8vh, 80px); margin-left: -.5px; background: rgba(250, 247, 242, .45); box-shadow: 0 0 8px rgba(20, 16, 12, .35); overflow: hidden; z-index: 1; transition: opacity .6s; opacity: calc(1 - var(--p, 0) * 4); }
 .descendre::before { content: ""; position: absolute; left: 0; top: -40%; width: 100%; height: 40%; background: #FAF7F2; animation: goutte 2.6s cubic-bezier(.65, 0, .35, 1) 1.2s infinite; }
 .descendre::after { content: ""; position: absolute; inset: 0 -14px; }
 @keyframes goutte { from { top: -40%; } to { top: 100%; } }
 @media (prefers-reduced-motion: reduce) {
   html.refonte body.home .cover .passe img, .descendre::before { animation: none; }
-  html.refonte body.home .cover-quote.a-venir { opacity: 1; transform: none; transition: none; }
+  html.refonte body.home .cover-quote.a-venir blockquote, html.refonte body.home .cover-quote.a-venir figcaption { opacity: 1; transform: none; filter: none; transition: none; }
 }
