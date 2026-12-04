@@ -15,21 +15,41 @@
   if (!bar || !nav || !menuBtn) return;
   var root = document.documentElement;
   root.classList.add("refonte");
-  /* Accueil : la citation apparaît en fondu quand elle entre à l'écran */
+  /* Accueil : la imgOuv reste en place, la page remonte dessus ; flou et voile suivent le défilement */
   var citation = document.querySelector("body.home .cover-quote");
-  if (citation && "IntersectionObserver" in window) {
-    citation.classList.add("a-venir");
-    var obs = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { citation.classList.add("vue"); obs.disconnect(); } });
-    }, { threshold: 0.6 });
-    obs.observe(citation);
-  }
-  /* trait en bas de la photo : descend jusqu'à la citation */
   var passe = document.querySelector("body.home .cover .passe");
   if (passe && citation) {
+    var imgOuv = passe.querySelector("img"), coups = document.querySelector("body.home .coups");
+    /* tout ce qui suit l'ouverture passe au-dessus de la imgOuv, sur fond papier s'il n'en a pas */
+    var apres = [].slice.call(document.querySelectorAll("body.home main > :not(.cover):not(.coups), body.home .footer"));
+    apres.forEach(function (el) { var bg = getComputedStyle(el).backgroundColor; if (bg === "rgba(0, 0, 0, 0)" || bg === "transparent") el.style.backgroundColor = "var(--lin)"; });
+    var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var enCours = false;
+    var suivre = function () {
+      enCours = false;
+      var h = passe.offsetHeight || window.innerHeight, y = window.scrollY, p = Math.min(Math.max(y / (h * 0.7), 0), 1);
+      var e = p * p * (3 - 2 * p); /* départ et arrivée en douceur */
+      passe.style.setProperty("--p", p.toFixed(3));
+      passe.style.setProperty("--voile", (e * 0.6).toFixed(3));
+      if (imgOuv && !calme) imgOuv.style.filter = e > 0.003 ? "blur(" + (e * 22).toFixed(1) + "px)" : "";
+      var fin = coups ? coups.offsetTop + coups.offsetHeight : h * 2;
+      passe.style.visibility = y > fin ? "hidden" : "";
+    };
+    window.addEventListener("scroll", function () { if (!enCours) { enCours = true; requestAnimationFrame(suivre); } }, { passive: true });
+    window.addEventListener("resize", suivre);
+    suivre();
+    /* la citation se pose quand la feuille arrive */
+    if ("IntersectionObserver" in window) {
+      citation.classList.add("a-venir");
+      var obs = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { citation.classList.add("vue"); obs.disconnect(); } });
+      }, { rootMargin: "0px 0px -22% 0px" });
+      obs.observe(citation.querySelector("blockquote") || citation);
+    }
+    /* trait en bas de la photo : fait remonter la page */
     var trait = document.createElement("a");
     trait.className = "descendre"; trait.href = "#coups"; trait.setAttribute("aria-label", "Descendre");
-    trait.addEventListener("click", function (ev) { ev.preventDefault(); citation.scrollIntoView({ behavior: "smooth", block: "center" }); });
+    trait.addEventListener("click", function (ev) { ev.preventDefault(); window.scrollTo({ top: passe.offsetHeight * 0.85, behavior: "smooth" }); });
     passe.appendChild(trait);
   }
 
