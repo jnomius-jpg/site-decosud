@@ -1,10 +1,5 @@
 {
-  "nom": "Paire de bougies torsadées LED",
-  "par": "Véritable paraffine crème · La paire",
-  "univers": [
-    "matieres-et-lumieres",
-    "noel"
-  ],
+  "rang": 54,
   "photos": [
     {
       "src": "/assets/img/Bougie torsadée.jpeg",
@@ -12,9 +7,21 @@
       "variante": ""
     }
   ],
+  "nom": "Paire de bougies torsadées LED",
+  "par": "Véritable paraffine crème · La paire",
+  "univers": [
+    "matieres-et-lumieres",
+    "noel"
+  ],
   "description": "Paire de bougies LED torsadées en véritable paraffine crème, à flamme vacillante chaleureuse. Fonctionne avec 2 piles AAA (LR03) par bougie.",
   "tarif": "14 € la paire",
+  "formatsTarifs": [],
+  "coloris": [],
+  "epuise": true,
   "cadeau": true,
-  "epuise": false,
-  "rang": 54
+  "formats": [],
+  "modeles": [],
+  "motifs": [],
+  "senteurs": [],
+  "camaieux": []
 }
