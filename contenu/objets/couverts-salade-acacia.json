@@ -1,0 +1,19 @@
+{
+  "nom": "Couverts à salade en acacia",
+  "par": "Bois d'acacia · La paire",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Couverts salade acacia.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Paire de couverts à salade plats en bois d'acacia naturel, aux lignes épurées et chaleureuses. Légers et agréables en main pour le service à table.",
+  "tarif": "17 € la paire",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 20
+}

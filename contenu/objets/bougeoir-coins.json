@@ -1,0 +1,33 @@
+{
+  "nom": "Bougeoir « Coins » en verre soufflé",
+  "par": "Verre soufflé & pastilles fumées · H. 22 cm ou 27 cm",
+  "univers": [
+    "objets-de-decoration"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Bougeoir coins.jpeg",
+      "legende": "Duo grand et petit modèle",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Bougeoir coins GM.jpeg",
+      "legende": "Grand modèle, H. 27 cm",
+      "variante": "Grand modèle, H. 27 cm (68 €)"
+    },
+    {
+      "src": "/assets/img/Bougeoir coins PM.jpeg",
+      "legende": "Petit modèle, H. 22 cm",
+      "variante": "Petit modèle, H. 22 cm (56 €)"
+    }
+  ],
+  "description": "Bougeoir sculptural en verre soufflé composé d'une grappe de disques organiques translucides et fumés aux reflets gris anthracite et céladon, surmontée d'une large coupelle pour bougie pilier. Décliné en deux hauteurs, à exposer seul ou en duo architectural.",
+  "tarif": "À partir de 56 €",
+  "formatsTarifs": [
+    "Petit modèle, H. 22 cm (56 €)",
+    "Grand modèle, H. 27 cm (68 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 75
+}

@@ -1,0 +1,29 @@
+{
+  "nom": "Saladier « Madeira » en grès émaillé",
+  "par": "Grès émaillé réactif · Ø 44 × H. 12 cm · 3 coloris à mixer",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Madeira saladiers.jpeg",
+      "legende": "Les 3 coloris empilés : crème, gris et bleu",
+      "variante": ""
+    }
+  ],
+  "description": "Grand saladier en grès émaillé de la gamme Madeira (Ø 44 × H. 12 cm), habillé d'un émail réactif subtilement craquelé aux bordures nuancées et mouchetées et monté sur un petit pied en terre brute. Ses lignes amples et équilibrées mettent en valeur les salades composées, fruits de saison ou plats à partager, dans les trois teintes minérales de la collection à assortir ou panacher.",
+  "tarif": "48 € pièce",
+  "coloris": [
+    "Bleu",
+    "Gris",
+    "Crème"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "teintes": {
+    "Bleu": "#76C3BC",
+    "Gris": "#8C8F8E",
+    "Crème": "#EAE2CE"
+  },
+  "rang": 92
+}

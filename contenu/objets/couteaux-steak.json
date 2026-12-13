@@ -1,0 +1,19 @@
+{
+  "nom": "Couteaux à steak",
+  "par": "Manche en bois naturel & lame dentelée",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Couteaux à steak.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Couteau de table à lame dentelée en acier inoxydable et manche galbé en bois naturel riveté. Vendu à l'unité pour composer son service.",
+  "tarif": "8 € pièce",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 21
+}

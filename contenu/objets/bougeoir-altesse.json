@@ -1,0 +1,23 @@
+{
+  "nom": "Bougeoir « Altesse » en verre",
+  "par": "Verre transparent moulé · H. 30 cm ou 35 cm",
+  "univers": [
+    "objets-de-decoration"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Bougeoir ALTESSE.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Bougeoir élancé en verre transparent moulé de la ligne Altesse, au fût finement côtelé ponctué de bagues et d'une sphère travaillée. Ses deux hauteurs permettent de composer des jeux de rythme et de capter la lumière de la flamme sur une table de fête ou une console.",
+  "tarif": "À partir de 30 €",
+  "formatsTarifs": [
+    "Petit modèle, H. 30 cm (30 €)",
+    "Grand modèle, H. 35 cm (35 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 74
+}

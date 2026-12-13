@@ -1,0 +1,23 @@
+{
+  "nom": "Carafe en verre recyclé",
+  "par": "Verre côtelé teinté olive",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/carafe-verre-recycle.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Pichet en verre recyclé côtelé à col festonné, aussi juste en carafe à table qu'en vase de saison.",
+  "formatsTarifs": [
+    "Petit modèle (28 €)",
+    "Grand modèle (32 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "coupDeCoeur": 5,
+  "rang": 17
+}

@@ -1,0 +1,29 @@
+{
+  "nom": "Boîte de 120 allumettes illustrées",
+  "par": "120 allumettes longues (9,4 cm) · 7 décors illustrés · La boîte",
+  "univers": [
+    "noel",
+    "objets-de-decoration"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Allumettes illustrees.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Coffret carré renfermant 120 allumettes longues (9,4 cm), habillé de délicates illustrations inspirées de l'esprit des fêtes, de l'estampe japonaise ou du bestiaire poétique. Un objet du quotidien aussi pratique que décoratif à poser près d'une cheminée ou d'un bougeoir, ou à glisser en attention de fin d'année.",
+  "tarif": "10 € la boîte",
+  "modeles": [
+    "Ange de Noël",
+    "Teckels « It's a long story »",
+    "Poinsettia & houx",
+    "Merry Christmas doré",
+    "Paon & feuillage",
+    "La Grande Vague",
+    "Botanique ocre & mauve"
+  ],
+  "cadeau": true,
+  "epuise": false,
+  "rang": 85
+}

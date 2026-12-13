@@ -1,0 +1,25 @@
+{
+  "nom": "Vase « Napoli » en céramique",
+  "par": "Céramique mate blanc craie · Coulures craquelées en relief · H. 13 cm",
+  "univers": [
+    "objets-de-decoration",
+    "matieres-et-lumieres"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Vase Napoli.jpeg",
+      "legende": "",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Vase Napoli detail.jpeg",
+      "legende": "Détail de la matière",
+      "variante": ""
+    }
+  ],
+  "description": "Petit vase boule en céramique au fini mat blanc craie, animé de coulures d'émail épais délicatement craquelées en relief qui donnent à chaque pièce un caractère minéral et singulier. Avec son format compact de 13 cm de hauteur et sa silhouette douce, il se pose aussi bien seul sur une étagère qu'en accumulation, garni de quelques fleurs séchées ou laissé brut.",
+  "tarif": "29 € pièce",
+  "cadeau": true,
+  "epuise": false,
+  "rang": 105
+}

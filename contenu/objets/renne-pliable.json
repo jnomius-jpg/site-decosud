@@ -1,0 +1,23 @@
+{
+  "nom": "Suspension renne pliable",
+  "par": "Papier alvéolé · Pliable à plat",
+  "univers": [
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Suspension renne pliable.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Suspension de Noël en papier alvéolé en forme de renne, qui se déploie en volume et se replie à plat après les fêtes pour se ranger facilement. Disponible en blanc ou camel.",
+  "tarif": "6 € l'unité",
+  "coloris": [
+    "Blanc",
+    "Camel"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 12
+}

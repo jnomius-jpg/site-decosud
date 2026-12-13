@@ -1,0 +1,23 @@
+{
+  "nom": "Verres Piano",
+  "par": "Véritable cristallin · Eau & Vin",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/verres-piano.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Verres à eau et à vin en véritable cristallin, à la silhouette fine et intemporelle.",
+  "tarif": "9 € pièce",
+  "formats": [
+    "Verre à eau",
+    "Verre à vin"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 15
+}

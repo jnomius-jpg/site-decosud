@@ -1,0 +1,19 @@
+{
+  "nom": "Renne doré",
+  "par": "Métal doré · Silhouette élancée",
+  "univers": [
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Rennes dores.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Renne en métal doré à la silhouette élancée et aux grands bois, posé ici dans une couronne de verdure. Une pièce presque statuaire, chic et moderne, qui donne de la hauteur à une table de fête ou à une console.",
+  "tarif": "39 €",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 10
+}

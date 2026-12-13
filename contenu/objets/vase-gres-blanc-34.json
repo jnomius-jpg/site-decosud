@@ -1,0 +1,19 @@
+{
+  "nom": "Vase en grès blanc texturé (34 cm)",
+  "par": "Grès blanc mat texturé · H. 34 cm",
+  "univers": [
+    "objets-de-decoration"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Vase 34cm grès blanc.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Grand vase ovoïde de 34 cm en grès blanc mat, délicatement strié et texturé, terminé par un petit col resserré. Une silhouette sobre et lumineuse qui met en valeur quelques branches séchées ou se suffit à elle-même.",
+  "tarif": "58 €",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 68
+}

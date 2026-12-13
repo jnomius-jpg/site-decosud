@@ -1,0 +1,24 @@
+{
+  "nom": "Trousse velours imprimé léopard",
+  "par": "Velours imprimé & zip doré · 3 coloris",
+  "univers": [
+    "linge-et-etoffes"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Trousse leopard.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Trousse souple en velours imprimé léopard à fermeture éclair dorée, déclinée en trois nuances chaleureuses pour glisser l'essentiel dans un sac ou une valise.",
+  "tarif": "18 € pièce",
+  "coloris": [
+    "Ocre",
+    "Terracotta",
+    "Taupe"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 82
+}

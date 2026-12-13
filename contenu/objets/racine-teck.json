@@ -1,0 +1,22 @@
+{
+  "nom": "Coupe en racine de teck",
+  "par": "Bois brut · Pièce unique",
+  "univers": [
+    "matieres-et-lumieres"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Racine de tek.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Grande coupe sculptée dans une racine de teck naturelle, aux courbes organiques et au veinage chaleureux. Une pièce unique qui habille une table ou une console à elle seule.",
+  "tarif": "149 €",
+  "formats": [
+    "Pièce unique"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 51
+}

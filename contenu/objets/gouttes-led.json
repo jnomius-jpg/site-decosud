@@ -1,0 +1,23 @@
+{
+  "nom": "Gouttes lumineuses LED",
+  "par": "Verre mercurisé doré · 3 formats",
+  "univers": [
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/gouttes-led.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Gouttes lumineuses en verre doré effet mercurisé, éclairées par LED. À poser seules ou en trio.",
+  "formatsTarifs": [
+    "Petit modèle (12 €)",
+    "Moyen modèle (17 €)",
+    "Grand modèle (22 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 6
+}

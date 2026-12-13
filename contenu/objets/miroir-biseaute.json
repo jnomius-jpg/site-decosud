@@ -1,0 +1,35 @@
+{
+  "nom": "Miroir rectangulaire biseauté",
+  "par": "Double encadrement biseauté · Métal bronze patiné · 99 × 73,5 cm",
+  "univers": [
+    "objets-de-decoration",
+    "matieres-et-lumieres"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Miroir biseaute.jpeg",
+      "legende": "",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Miroir biseaute angle.jpeg",
+      "legende": "Angle supérieur et double biseau",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Miroir biseaute facettes.jpeg",
+      "legende": "Détail des facettes biseautées",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Miroir biseaute profil.jpeg",
+      "legende": "Profil et finition du cadre en métal",
+      "variante": ""
+    }
+  ],
+  "description": "Grand miroir rectangulaire souligné d'une double bordure de parecloses biseautées et serti d'un fin encadrement en métal patiné aux nuances bronze et rouille subtilement texturées. Ses multiples facettes captent et démultiplient la lumière naturelle comme l'éclat des bougies, apportant perspective et élégance au-dessus d'une cheminée, d'une console ou d'un buffet.",
+  "tarif": "149 €",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 108
+}

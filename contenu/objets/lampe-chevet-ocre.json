@@ -1,0 +1,19 @@
+{
+  "nom": "Lampe de chevet en céramique ocre & abat-jour texturé",
+  "par": "Céramique mate rayée · Abat-jour toile flammée · H. 31 cm",
+  "univers": [
+    "matieres-et-lumieres"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Lampe chevet ocre.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Petite lampe de chevet au charme méditerranéen associant un pied ventru en céramique mate couleur ocre sable, rythmé de fins filets blancs verticaux, à un abat-jour tambour en toile texturée naturelle. Avec son format compact de 31 cm de hauteur, elle diffuse une lumière douce et feutrée sur une table de nuit, une étagère ou un bout de canapé.",
+  "tarif": "34 €",
+  "cadeau": true,
+  "epuise": false,
+  "rang": 106
+}

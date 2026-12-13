@@ -1,0 +1,23 @@
+{
+  "nom": "Cloche Ange",
+  "par": "Finition pailletée, battant en bois & corde en jute",
+  "univers": [
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Cloche Ange.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Cloche décorative en forme d'ange habillée d'un fini pailleté, dotée d'un battant en bois et d'une attache en corde de jute tressée. À suspendre dans le sapin ou à poser sur une table de fête.",
+  "tarif": "13 € l'unité",
+  "coloris": [
+    "Blanc",
+    "Doré"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 11
+}

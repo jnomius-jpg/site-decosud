@@ -1,0 +1,25 @@
+{
+  "nom": "Lampe à poser lobée, pied blanc mat & abat-jour tissé",
+  "par": "Pied colonne blanc mat · Abat-jour festonné tissé · H. 64 cm",
+  "univers": [
+    "matieres-et-lumieres",
+    "objets-de-decoration"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Lampe lobee.jpeg",
+      "legende": "",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Lampe lobee detail.jpeg",
+      "legende": "Détail du tissage",
+      "variante": ""
+    }
+  ],
+  "description": "Grande lampe à poser à la silhouette architecturale et douce, associant un pied colonne lobé en finition blanc mat à un abat-jour assorti aux courbes festonnées, habillé d'un tissage naturel brun mordoré subtilement ajouré d'un motif quadrillé. Avec ses 64 cm de hauteur, elle diffuse une lumière chaude et tamisée à travers la trame du textile, affirmant une présence sculpturale sur une console, un buffet ou un bout de canapé.",
+  "tarif": "99 €",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 109
+}

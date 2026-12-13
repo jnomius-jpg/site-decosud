@@ -1,0 +1,19 @@
+{
+  "nom": "Couteau à beurre en bois d'acacia",
+  "par": "Manche en acacia & lame inox",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Couteaux beurre bois.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Petit couteau tartineur à lame ronde en acier inoxydable et manche tourné en bois d'acacia chaleureux. Vendu à l'unité.",
+  "tarif": "8 € pièce",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 22
+}

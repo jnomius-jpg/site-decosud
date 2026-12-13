@@ -1,0 +1,27 @@
+{
+  "nom": "Bougies chandelles nacrées",
+  "par": "Cire scintillante nacrée · Mèche coton · 5 coloris",
+  "univers": [
+    "matieres-et-lumieres",
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/bougies-chandelles-nacrees-noel.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Bougies chandelles effilées habillées d'un fini nacré subtilement scintillant et dotées d'une mèche en coton tressé. Déclinées en cinq nuances festives, champagne, or bronze, argent, rouge carmin et vert sapin, pour réchauffer une table de réveillon ou illuminer un bougeoir. Vendues à l'unité.",
+  "tarif": "3,80 € pièce",
+  "coloris": [
+    "Champagne",
+    "Or bronze",
+    "Argent",
+    "Rouge carmin",
+    "Vert sapin"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 57
+}

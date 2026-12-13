@@ -1,0 +1,25 @@
+{
+  "nom": "Couverts de service « Vitoria Transparente »",
+  "par": "Acier inoxydable, virole ciselée & manche transparent · 5 pièces",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Couverts à service VITORIA TRANSPARENTE.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Couverts de service assortis de la gamme Vitoria Transparente, dotés du même manche facetté transparent et d'une bague ciselée. Cinq pièces vendues à l'unité pour le service du beurre, des fromages, des salades ou des desserts (compatibles lave-vaisselle).",
+  "formatsTarifs": [
+    "Couteau à beurre (14 €)",
+    "Couteau à fromage (18 €)",
+    "Couteau à gâteaux (30 €)",
+    "Cuillère à salade (28 €)",
+    "Pelle à tarte (39 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 34
+}

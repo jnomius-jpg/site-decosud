@@ -1,0 +1,45 @@
+{
+  "nom": "Tasse à café « La Sardine »",
+  "par": "Céramique faite main à Cassis · Double cuisson · 25 coloris",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Couverture TC la sardine.jpeg",
+      "legende": "Teintes chaudes et naturelles",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/tasses-cafe-la-sardine-teintes-bleues-vertes.jpeg",
+      "legende": "Teintes bleues et vertes",
+      "variante": ""
+    }
+  ],
+  "description": "Tasse à café sans anse façonnée à la main à Cassis par l'atelier La Sardine. Sa ligne pure, soulignée d'un fin liseré de terre brute sur le buvant, se décline dans une palette vibrante de 25 émaux pour twister l'heure du café.",
+  "tarif": "12 € pièce",
+  "cadeau": false,
+  "epuise": false,
+  "nuancier": {
+    "Chambray": "assets/img/TC Couleur chambray.jpeg",
+    "Bleu canard": "assets/img/TC Couleur Bleu canard.jpeg",
+    "Lagon": "assets/img/Lagon.jpeg",
+    "Ciel": "assets/img/TC couleur ciel.jpeg",
+    "Pomme": "assets/img/TC couleur Pomme.jpeg",
+    "Herbe": "assets/img/TC couleur herbe.jpeg",
+    "Hollywood": "assets/img/TC couleur Hollywood.jpeg",
+    "Réglisse": "assets/img/TC couleur Réglisse.jpeg",
+    "Ficelle": "assets/img/TC couleur Ficelle.jpeg",
+    "Bronze": "assets/img/TC couleur Bronze.jpeg",
+    "Absinthe": "assets/img/TC couleur Absinthe.jpeg",
+    "Daim": "assets/img/TC couleur Daim.jpeg",
+    "Ocre doré": "assets/img/TC couleur Ocre doré.jpeg",
+    "Corail": "assets/img/TC couleur Corail.jpeg",
+    "Pêche": "assets/img/TC couleur Pêche.jpeg",
+    "Framboise": "assets/img/TC couleur Framboise.jpeg",
+    "Rouge": "assets/img/TC couleur Rouge.jpeg",
+    "Orange": "assets/img/TC couleur Orange.jpeg",
+    "Jaune": "assets/img/TC couleur Jaune.jpeg"
+  },
+  "rang": 39
+}

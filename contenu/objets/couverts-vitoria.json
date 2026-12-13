@@ -1,0 +1,24 @@
+{
+  "nom": "Couverts « Vitoria Transparente »",
+  "par": "Manches transparents facettés & virole ciselée · Lave-vaisselle",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/couverts VITORIA TRANSPARENTE.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Modèle intemporel de la boutique : couverts en acier inoxydable de la gamme Vitoria Transparente, mariant un manche facetté translucide à une bague ciselée d'inspiration classique. Compatibles avec le lave-vaisselle et vendus à l'unité pour composer son service.",
+  "formatsTarifs": [
+    "Fourchette (16 €)",
+    "Cuillère à soupe (16 €)",
+    "Couteau (16 €)",
+    "Cuillère à café (14 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 33
+}

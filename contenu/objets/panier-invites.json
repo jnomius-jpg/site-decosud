@@ -1,0 +1,25 @@
+{
+  "nom": "Panier invités",
+  "par": "6 serviettes 30 × 30 cm · 4 coloris",
+  "univers": [
+    "linge-et-etoffes"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Panier invités.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Panier souple en éponge et rebord nid d'abeille blanc, garni de six serviettes d'invités individuelles (30 × 30 cm). Une attention simple et soignée pour recevoir dans la salle de bain.",
+  "tarif": "14 € l'unité",
+  "coloris": [
+    "Blanc",
+    "Beige",
+    "Ocre",
+    "Taupe"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 84
+}

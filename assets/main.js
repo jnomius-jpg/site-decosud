@@ -116,6 +116,10 @@
     if (!p.cadeau) return "";
     return '<span class="gift">' + BOW + esc(typeof p.cadeau === "string" ? p.cadeau : "Idée cadeau") + "</span>";
   }
+  /* « Plus en stock » (champ epuise de la fiche) : mention discrète, l'objet reste visible */
+  function stockHTML(p) {
+    return p.epuise ? '<span class="stock' + (priceOf(p) ? "" : " seul") + '">Plus en stock</span>' : "";
+  }
   /* Nuancier : une pastille par teinte (25 émaux pour La Sardine, sinon les coloris de l'objet),
      une ligne « Teinte : … » au-dessus. Plusieurs teintes possibles, un second clic retire. */
   function nuancierHTML(p) {
@@ -153,7 +157,7 @@
       '<div class="zoom">' + visual + giftHTML(p) + views + (coups ? chanteHTML(p) : '') + '</div>' +
       '<div class="cap"><p class="name">' + esc(fr(p.nom)) + '</p>' +
       '<p class="by">' + esc(fr(p.par)) + '</p>' +
-      (price ? '<p class="price">' + esc(fr(price)) + "</p>" : "") +
+      (price || p.epuise ? '<p class="price">' + esc(fr(price)) + stockHTML(p) + "</p>" : "") +
       '<span class="ask">Se renseigner <span aria-hidden="true">→</span></span></div></a>';
   }
   document.querySelectorAll("[data-pieces]").forEach(function (el) {
@@ -362,7 +366,8 @@
       current = p; prefill = ""; shown = 0; sel = {}; teintes = [];
       askForm.reset(); askForm.classList.remove("sent"); askForm.hidden = false; intro.hidden = false; done.hidden = true;
       askForm.querySelector(".err").hidden = true;
-      askForm.elements.objet.value = p ? p.nom + (p.par ? " (" + p.par + ")" : "") : "";
+      askForm.elements.objet.value = p ? p.nom + (p.par ? " (" + p.par + ")" : "") + (p.epuise ? " · plus en stock" : "") : "";
+      askForm.elements.message.placeholder = p && p.epuise ? "Prévenez-moi quand cette pièce revient…" : "Disponibilité, couleur, envoi…";
       panel.querySelector(".ask-free").hidden = !!p;
       var gallery = p && (p._images.length > 1 || p._teintes);
       var many = p && p._images.length > 1;
@@ -376,6 +381,7 @@
               "</div>"
             : '<div class="ask-thumb">' + (p._image ? '<img src="' + src(p._image) + '" alt="">' : '<div class="placeholder grain" style="background:' + (COLORS[p.couleur] || COLORS.terra) + '">' + cig() + "</div>") + "</div>") +
           '<div><p class="eyebrow">' + esc(p._univ.map(univName).filter(Boolean).join(" · ")) + '</p><h2 id="ask-titre">' + esc(fr(p.nom)) + '</h2><p class="by">' + esc(fr(p.par)) + "</p>" + giftHTML(p) +
+          (p.epuise ? '<p class="ask-stock">Plus en stock pour le moment. Écrivez à Lucie : elle vous préviendra dès son retour.</p>' : "") +
           (p._teintes ? nuancierHTML(p) : "") + "</div>"
         : '<div><p class="eyebrow">Une question, un envoi ?</p><h2 id="ask-titre">Faire une <em>demande</em></h2></div>';
       /* Petit bloc de détails : seulement les champs renseignés.
@@ -429,7 +435,7 @@
         if (v.length) { lines.push((v.length > 1 ? PLURAL[k] : k) + " : " + v.join(", ")); vals = vals.concat(v); }
       });
       if (lines.length && current.tarif && !current.formatsTarifs) lines[0] += " (" + current.tarif + ")";
-      askForm.elements.objet.value = current.nom + (current.par ? " (" + current.par + ")" : "") + (vals.length ? " · " + vals.join(", ") : "");
+      askForm.elements.objet.value = current.nom + (current.par ? " (" + current.par + ")" : "") + (vals.length ? " · " + vals.join(", ") : "") + (current.epuise ? " · plus en stock" : "");
       var msg = askForm.elements.message, text = lines.join("\n");
       /* sans écraser ce que la personne a écrit */
       if (!msg.value.trim() || msg.value === prefill) msg.value = text;

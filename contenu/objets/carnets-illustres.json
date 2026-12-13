@@ -1,0 +1,51 @@
+{
+  "nom": "Carnets illustrés",
+  "par": "Couverture souple · 5 motifs au choix",
+  "univers": [
+    "objets-de-decoration"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/carnet-soleil-bleu.jpeg",
+      "legende": "Soleil bleu nuit",
+      "variante": "Soleil bleu nuit"
+    },
+    {
+      "src": "/assets/img/carnet-corail-rose.jpeg",
+      "legende": "Corail rose",
+      "variante": "Corail rose"
+    },
+    {
+      "src": "/assets/img/carnet-soleils-corail.jpeg",
+      "legende": "Soleils corail",
+      "variante": "Soleils corail"
+    },
+    {
+      "src": "/assets/img/carnet-lune-noir.jpeg",
+      "legende": "Lune noire",
+      "variante": "Lune noire"
+    },
+    {
+      "src": "/assets/img/carnet-oeil-ecru.jpeg",
+      "legende": "Œil & lune écru",
+      "variante": "Œil & lune écru"
+    },
+    {
+      "src": "/assets/img/carnet-interieur.jpeg",
+      "legende": "Vue intérieure, pages lignées",
+      "variante": ""
+    }
+  ],
+  "description": "Carnet souple à pages lignées, décliné en cinq couvertures illustrées aux motifs solaires et marins (soleil doré, corail, lune étoilée).",
+  "tarif": "9 € l'unité",
+  "motifs": [
+    "Soleil bleu nuit",
+    "Corail rose",
+    "Soleils corail",
+    "Lune noire",
+    "Œil & lune écru"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 66
+}

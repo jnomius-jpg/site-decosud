@@ -1,0 +1,27 @@
+{
+  "nom": "Plat à gratin / saladier « La Sardine »",
+  "par": "Céramique faite main à Cassis · Passe au four · 2 tailles & 25 coloris",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/plats-gratin-la-sardine-bleu-canard-orange-profil.jpeg",
+      "legende": "PM en Bleu canard, GM en Orange, de profil",
+      "variante": ""
+    }
+  ],
+  "description": "Pièce polyvalente façonnée à la main à Cassis par La Sardine, conçue pour passer directement du four à la table, aussi bien comme plat à gratin que comme saladier de service. Disponible en deux formats (PM et GM).",
+  "tarif": "À partir de 50 €",
+  "formatsTarifs": [
+    "Petit modèle PM, Ø 22 × H. 7 cm (50 €)",
+    "Grand modèle GM, Ø 26 × H. 8 cm (60 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "nuancier": {
+    "Bleu canard": true,
+    "Orange": "assets/img/plat-gratin-la-sardine-orange.jpeg"
+  },
+  "rang": 47
+}

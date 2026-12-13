@@ -1,0 +1,42 @@
+{
+  "nom": "Tablier japonais en toile texturée",
+  "par": "Toile épaisse texturée · Bretelles croisées · 6 coloris",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Tablier japonais naturel.jpeg",
+      "legende": "Coloris Naturel",
+      "variante": "Naturel"
+    },
+    {
+      "src": "/assets/img/Tablier japonais Encre kaki.jpeg",
+      "legende": "Coloris Kaki & Encre",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Tablier japonais ganache.jpeg",
+      "legende": "Coloris Terre brûlée, Encre & Kaki",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Tablier japonais terre brulee gold.jpeg",
+      "legende": "Coloris Ganache & Gold",
+      "variante": ""
+    }
+  ],
+  "description": "Tablier japonais en toile épaisse et souple à larges bretelles croisées dans le dos, qui s'enfile d'un geste sans lien à nouer. Doté d'une poche plaquée profonde sur le devant, il accompagne la cuisine, le jardin ou l'atelier dans six teintes sourdes et intemporelles.",
+  "tarif": "42 €",
+  "coloris": [
+    "Naturel",
+    "Encre",
+    "Kaki",
+    "Terre brûlée",
+    "Gold",
+    "Ganache"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 37
+}

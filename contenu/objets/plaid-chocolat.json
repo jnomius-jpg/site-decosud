@@ -1,0 +1,17 @@
+{
+  "nom": "Plaid chocolat",
+  "par": "Linge de maison",
+  "univers": [
+    "linge-et-etoffes"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/insta-3.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 76
+}

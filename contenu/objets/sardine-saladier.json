@@ -1,0 +1,27 @@
+{
+  "nom": "Saladier en céramique « La Sardine »",
+  "par": "Céramique faite main à Cassis · Double cuisson · 2 tailles & 25 coloris",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/saladiers-ceramique-la-sardine-blanc-absinthe.jpeg",
+      "legende": "GM en Blanc, PM en Absinthe",
+      "variante": ""
+    }
+  ],
+  "description": "Saladier généreux sur petit pied façonné à la main à Cassis par La Sardine, rythmé de fines stries de tournage intérieures et bordé d'un liseré de terre brute. Proposé en deux formats (PM et GM).",
+  "tarif": "À partir de 45 €",
+  "formatsTarifs": [
+    "Petit modèle PM, Ø 19 × H. 11 cm (45 €)",
+    "Grand modèle GM, Ø 24 × H. 14 cm (60 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "nuancier": {
+    "Blanc": true,
+    "Absinthe": true
+  },
+  "rang": 44
+}

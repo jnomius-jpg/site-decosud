@@ -1,0 +1,23 @@
+{
+  "nom": "Carnet velours imprimé léopard",
+  "par": "Velours imprimé & fermeture élastique",
+  "univers": [
+    "objets-de-decoration"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Carnet velours leopard.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Carnet en velours imprimé léopard à fermeture élastique, décliné en deux nuances pour accompagner vos notes du quotidien.",
+  "tarif": "15 € pièce",
+  "coloris": [
+    "Taupe",
+    "Ocre"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 65
+}

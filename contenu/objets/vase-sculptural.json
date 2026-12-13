@@ -1,0 +1,17 @@
+{
+  "nom": "Vase sculptural ajouré",
+  "par": "Céramique",
+  "univers": [
+    "objets-de-decoration"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/univers-objets.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 62
+}

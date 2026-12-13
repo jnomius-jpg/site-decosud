@@ -1,0 +1,45 @@
+{
+  "nom": "Verrerie « Guirlande » en verre cristallin ciselé",
+  "par": "Verre cristallin ciselé · Frise florale gravée · 4 formats à l'unité",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Guirlande 4 formats.jpeg",
+      "legende": "Les 4 formats réunis",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Guirlande verre a vin.jpeg",
+      "legende": "Verre à vin",
+      "variante": "Verre à vin (12 € l'unité)"
+    },
+    {
+      "src": "/assets/img/Guirlande verre a eau.jpeg",
+      "legende": "Verre à eau",
+      "variante": "Verre à eau (13 € l'unité)"
+    },
+    {
+      "src": "/assets/img/Guirlande flute.jpeg",
+      "legende": "Flûte à champagne",
+      "variante": "Flûte à champagne (13 € l'unité)"
+    },
+    {
+      "src": "/assets/img/Guirlande whisky.jpeg",
+      "legende": "Verre à whisky",
+      "variante": "Verre à whisky (14 € l'unité)"
+    }
+  ],
+  "description": "Service de verres en verre cristallin finement ciselé de délicates guirlandes florales et de frises perlées d'inspiration classique. Entre transparence éclatante, jambe à bouton sur les verres à pied et fond épais sur le gobelet bas, chaque pièce accroche subtilement la lumière sur une table de réception comme au quotidien. Proposés à l'unité en quatre formats assortis (verre à vin, verre à eau, flûte à champagne et verre à whisky) pour composer librement son service.",
+  "tarif": "À partir de 12 € l'unité",
+  "formatsTarifs": [
+    "Verre à vin (12 € l'unité)",
+    "Verre à eau (13 € l'unité)",
+    "Flûte à champagne (13 € l'unité)",
+    "Verre à whisky (14 € l'unité)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 104
+}

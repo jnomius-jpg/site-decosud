@@ -1,0 +1,38 @@
+{
+  "nom": "Collection en grès émaillé « Riviera »",
+  "par": "Grès émaillé craquelé & extérieur noir mat",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/vaisselle-riviera-ensemble.jpeg",
+      "legende": "Assiettes, bols et mug",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/vaisselle-riviera-assiettes.jpeg",
+      "legende": "Les 3 formats d'assiettes",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/vaisselle-riviera-service.jpeg",
+      "legende": "Plat ovale de service & saladier",
+      "variante": ""
+    }
+  ],
+  "description": "Collection en grès émaillé turquoise à l'effet craquelé, associant assiettes, mug, bols sur pied et pièces de service à l'extérieur noir mat. Pièces vendues à l'unité pour composer sa table.",
+  "formatsTarifs": [
+    "Assiette à pain (11 €)",
+    "Assiette à dessert (15 €)",
+    "Assiette plate (17,50 €)",
+    "Mug (14 €)",
+    "Bol à pied PM (15 €)",
+    "Bol à pied GM (17 €)",
+    "Saladier (47 €)",
+    "Plat ovale de service (60 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 19
+}

@@ -1,0 +1,23 @@
+{
+  "nom": "Plaid Brun & Écru ou Tartan Kaki",
+  "par": "130 × 170 cm · Frangé",
+  "univers": [
+    "linge-et-etoffes"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/plaid-tartan-brun-kaki.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Plaid épais et moelleux à franges (130 × 170 cm), décliné en carreaux brun et écru ou tartan kaki pour réchauffer un canapé ou un bout de lit.",
+  "tarif": "89 €",
+  "coloris": [
+    "Brun & écru",
+    "Tartan kaki"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 78
+}

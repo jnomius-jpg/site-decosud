@@ -1,0 +1,25 @@
+{
+  "nom": "Trousse « Birdy »",
+  "par": "Velours fleuri & oiseaux · 4 coloris",
+  "univers": [
+    "linge-et-etoffes"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Trousse Birdy.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Trousse en velours doux à imprimé oiseaux et fleurs, finition zip doré. Quatre coloris lumineux à collectionner ou à offrir.",
+  "tarif": "18 € l'unité",
+  "coloris": [
+    "Sable",
+    "Pêche",
+    "Taupe",
+    "Jaune moutarde"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 83
+}

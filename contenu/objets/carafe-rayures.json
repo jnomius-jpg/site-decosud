@@ -1,0 +1,20 @@
+{
+  "nom": "Carafe en céramique à rayures",
+  "par": "Céramique émaillée craquelée · Rayures brunes & ocre",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/carafe lignes.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Carafe généreuse en céramique émaillée à l'effet craquelé et finement moucheté, rythmée de rayures verticales brunes et ocre peintes à la main. Aussi belle sur une table d'été que détournée en vase.",
+  "tarif": "54 €",
+  "cadeau": false,
+  "epuise": false,
+  "coupDeCoeur": 7,
+  "rang": 28
+}

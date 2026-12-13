@@ -1,0 +1,45 @@
+{
+  "nom": "Oiseau en terre cuite sur pied métal",
+  "par": "Terre cuite émaillée craquelée & pattes en métal · 4 coloris",
+  "univers": [
+    "objets-de-decoration"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Oiseau en terre cuite sur pied métal.jpeg",
+      "legende": "Les 4 coloris",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Oiseau en terre cuite gris.jpeg",
+      "legende": "Coloris Gris",
+      "variante": "Gris"
+    },
+    {
+      "src": "/assets/img/Oiseau en terre cuite bleu.jpeg",
+      "legende": "Coloris Bleu",
+      "variante": "Bleu"
+    },
+    {
+      "src": "/assets/img/Oiseau en terre cuite vert.jpeg",
+      "legende": "Coloris Vert",
+      "variante": "Vert"
+    },
+    {
+      "src": "/assets/img/Oiseau en terre cuite blanc.jpeg",
+      "legende": "Coloris Blanc",
+      "variante": "Blanc"
+    }
+  ],
+  "description": "Figurine décorative d'oiseau en terre cuite émaillée à l'effet craquelé et patiné, montée sur de fines pattes en métal blanchi. Déclinée en quatre teintes douces (gris, bleu céladon, vert et blanc cassé) à poser sur une étagère, un bureau ou une table.",
+  "tarif": "9 € l'unité",
+  "coloris": [
+    "Gris",
+    "Bleu",
+    "Vert",
+    "Blanc"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 72
+}

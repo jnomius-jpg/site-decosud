@@ -1,0 +1,26 @@
+{
+  "nom": "Carnet en velours côtelé",
+  "par": "Velours côtelé · 5 coloris",
+  "univers": [
+    "objets-de-decoration"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Carnet en velours côtelé.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Carnet recouvert de velours côtelé à fermeture élastique, décliné en cinq teintes douces et chaleureuses.",
+  "tarif": "15 € pièce",
+  "coloris": [
+    "Ocre",
+    "Chocolat",
+    "Vert sauge",
+    "Écru",
+    "Vieux rose"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 64
+}

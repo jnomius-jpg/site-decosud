@@ -1,0 +1,29 @@
+{
+  "nom": "Huilier en céramique « La Sardine »",
+  "par": "Céramique faite main à Cassis · Bec verseur inox · 3 tailles & 25 coloris",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/huiliers-ceramique-la-sardine-cassis.jpeg",
+      "legende": "GM en Herbe, PM en Chambray, BB en Pêche",
+      "variante": ""
+    }
+  ],
+  "description": "Huilier conique façonné à la main à Cassis par La Sardine, équipé d'un bouchon en liège et d'un bec verseur en acier inoxydable. Décliné en trois tailles (BB, PM et GM) pour apporter une note méditerranéenne de la cuisine jusqu'à la table.",
+  "tarif": "À partir de 25 €",
+  "formatsTarifs": [
+    "Format BB (25 €)",
+    "Petit modèle PM (29 €)",
+    "Grand modèle GM (35 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "nuancier": {
+    "Herbe": true,
+    "Chambray": true,
+    "Pêche": true
+  },
+  "rang": 43
+}

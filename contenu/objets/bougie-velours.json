@@ -1,0 +1,22 @@
+{
+  "nom": "Bougie velours brodée",
+  "par": "Velours vert sapin & perles dorées",
+  "univers": [
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/bougie-velours.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Bougie habillée de velours vert sapin et brodée de sapins en perles dorées, facile à réutiliser ensuite en photophore.",
+  "formatsTarifs": [
+    "Petit modèle, 3 mèches (32 €)",
+    "Grand modèle, 4 mèches (42 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 5
+}

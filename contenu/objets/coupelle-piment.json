@@ -1,0 +1,24 @@
+{
+  "nom": "Coupelle piment",
+  "par": "Céramique émaillée · Passe au four",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Coupelle piment.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Coupelle en céramique émaillée en forme de piment, résistante au four. Idéale pour servir des tapas, des condiments ou de petites préparations chaudes.",
+  "tarif": "12 € pièce",
+  "coloris": [
+    "Aubergine",
+    "Curry",
+    "Rhubarbe"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 24
+}

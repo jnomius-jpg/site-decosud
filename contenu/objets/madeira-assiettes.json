@@ -1,0 +1,49 @@
+{
+  "nom": "Service d'assiettes « Madeira » en grès émaillé",
+  "par": "Grès émaillé réactif · 3 formats · 3 coloris à mixer",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Madeira assiettes melange.jpeg",
+      "legende": "Vue d'ensemble, les 3 coloris panachés",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Madeira assiettes bleu.jpeg",
+      "legende": "Coloris bleu",
+      "variante": "Bleu"
+    },
+    {
+      "src": "/assets/img/Madeira assiettes creme.jpeg",
+      "legende": "Coloris crème",
+      "variante": "Crème"
+    },
+    {
+      "src": "/assets/img/Madeira assiettes gris.jpeg",
+      "legende": "Coloris gris",
+      "variante": "Gris"
+    }
+  ],
+  "description": "Service de table en grès émaillé de la gamme Madeira, habillé d'un émail réactif subtilement craquelé aux bordures nuancées et mouchetées qui rend chaque pièce singulière. Décliné en trois formats (assiette à dessert, assiette creuse à pâtes et assiette plate) et trois teintes minérales (bleu céladon, crème et gris) pensées pour être coordonnées ou librement panachées à table.",
+  "tarif": "À partir de 15 €",
+  "formatsTarifs": [
+    "Assiette dessert (15 €)",
+    "Assiette pasta / creuse (16 €)",
+    "Assiette plate (17 €)"
+  ],
+  "coloris": [
+    "Bleu",
+    "Crème",
+    "Gris"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "teintes": {
+    "Bleu": "#76C3BC",
+    "Gris": "#8C8F8E",
+    "Crème": "#EAE2CE"
+  },
+  "rang": 89
+}

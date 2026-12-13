@@ -1,0 +1,24 @@
+{
+  "nom": "Vaisselle en grès, gamme « Brisa »",
+  "par": "Grès émaillé crème & bordure bleu océan · 4 pièces",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Vaisselle en grès. Gamme BRISA.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Collection de vaisselle en grès émaillé blanc cassé au fini brillant, soulignée sur le bord d'un émail réactif bleu océan aux nuances fondues. Pièces vendues à l'unité pour composer son service.",
+  "formatsTarifs": [
+    "Carafe (44 €)",
+    "Mug (14 €)",
+    "Petite assiette (17,50 €)",
+    "Coupelle (16 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 30
+}

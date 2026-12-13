@@ -1,0 +1,46 @@
+{
+  "nom": "Mug de Noël en verre",
+  "par": "Verre transparent & figurine intérieure · 4 modèles",
+  "univers": [
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Mug de Noël.jpeg",
+      "legende": "Les 4 modèles",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Mug sapin.jpeg",
+      "legende": "Modèle Sapin",
+      "variante": "Sapin"
+    },
+    {
+      "src": "/assets/img/Mug couronne.jpeg",
+      "legende": "Modèle Couronne",
+      "variante": "Couronne"
+    },
+    {
+      "src": "/assets/img/Mug Bambi.jpeg",
+      "legende": "Modèle Bambi",
+      "variante": "Bambi"
+    },
+    {
+      "src": "/assets/img/Mug bonhomme de neige.jpeg",
+      "legende": "Modèle Bonhomme de neige",
+      "variante": "Bonhomme de neige"
+    }
+  ],
+  "description": "Mug en verre transparent à anse colorée abritant une figurine de Noël en verre modelé (sapin étoilé, couronne au ruban rouge, faon ou bonhomme de neige). Une attention originale à petit prix, idéale pour un Secret Santa ou un chocolat chaud d'hiver.",
+  "tarif": "9 € l'unité",
+  "modeles": [
+    "Sapin",
+    "Couronne",
+    "Bambi",
+    "Bonhomme de neige"
+  ],
+  "cadeau": true,
+  "cadeauLibelle": "Idée cadeau · Secret Santa",
+  "epuise": false,
+  "rang": 13
+}
