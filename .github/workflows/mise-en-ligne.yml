@@ -12,10 +12,12 @@ permissions:
   pages: write
   id-token: write
 
-# Une seule mise en ligne à la fois ; une nouvelle remplace celle qui attend.
+# Une seule mise en ligne à la fois. Celle en cours n'est jamais interrompue (une publication
+# coupée en plein milieu laisse le site sans sa mise en page, vu le 13/12) ; si plusieurs
+# modifications arrivent pendant ce temps, seule la plus récente attend son tour (elle les contient toutes).
 concurrency:
   group: mise-en-ligne
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   # 1) Préparer le paquet du site
