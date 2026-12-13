@@ -1,0 +1,19 @@
+{
+  "nom": "Coussin carré brodé avec pompons",
+  "par": "Velours taupe & broderie florale",
+  "univers": [
+    "linge-et-etoffes"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Coussin carré pompons.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Coussin carré en velours taupe orné d'une riche broderie florale en relief et souligné de pompons aux quatre coins. Une pièce textile travaillée qui apporte du caractère et de la douceur à un canapé ou un lit.",
+  "tarif": "85 €",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 79
+}

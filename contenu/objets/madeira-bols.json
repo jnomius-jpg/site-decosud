@@ -1,0 +1,70 @@
+{
+  "nom": "Bols « Madeira » en grès émaillé",
+  "par": "Grès émaillé réactif · 4 tailles (3 en crème) · 3 coloris à mixer",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Madeira bols bleu emboites.jpeg",
+      "legende": "Bleu, emboîtés",
+      "variante": "Bleu"
+    },
+    {
+      "src": "/assets/img/Madeira bols bleu profil.jpeg",
+      "legende": "Bleu, les 4 tailles de profil",
+      "variante": "Bleu"
+    },
+    {
+      "src": "/assets/img/Madeira bols bleu dessus.jpeg",
+      "legende": "Bleu, vue de dessus",
+      "variante": "Bleu"
+    },
+    {
+      "src": "/assets/img/Madeira bols gris emboites.jpeg",
+      "legende": "Gris, emboîtés",
+      "variante": "Gris"
+    },
+    {
+      "src": "/assets/img/Madeira bols gris profil.jpeg",
+      "legende": "Gris, de profil",
+      "variante": "Gris"
+    },
+    {
+      "src": "/assets/img/Madeira bols gris dessus.jpeg",
+      "legende": "Gris, vue de dessus",
+      "variante": "Gris"
+    },
+    {
+      "src": "/assets/img/Madeira bols creme emboites.jpeg",
+      "legende": "Crème, emboîtés",
+      "variante": "Crème"
+    },
+    {
+      "src": "/assets/img/Madeira bols creme dessus.jpeg",
+      "legende": "Crème, les 3 tailles vues de dessus",
+      "variante": "Crème"
+    }
+  ],
+  "description": "Bols gigognes en grès émaillé de la gamme Madeira, habillés d'un émail réactif subtilement craquelé aux bordures nuancées et mouchetées qui rend chaque pièce singulière. Déclinés en quatre diamètres, de la petite coupelle de 6,5 cm au grand bol de 14 cm, et trois teintes minérales à panacher (bleu céladon, gris et crème, ce dernier étant proposé uniquement dans les trois plus grands formats de 9, 11 et 14 cm).",
+  "tarif": "À partir de 6 €",
+  "formatsTarifs": [
+    "Mini bol / coupelle - Ø 6,5 cm (6 €, bleu ou gris uniquement)",
+    "Petit bol - Ø 9 cm (7,50 €)",
+    "Bol moyen - Ø 11 cm (10 €)",
+    "Grand bol - Ø 14 cm (16 €)"
+  ],
+  "coloris": [
+    "Bleu",
+    "Gris",
+    "Crème"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "teintes": {
+    "Bleu": "#76C3BC",
+    "Gris": "#8C8F8E",
+    "Crème": "#EAE2CE"
+  },
+  "rang": 90
+}

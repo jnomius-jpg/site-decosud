@@ -1,0 +1,33 @@
+{
+  "nom": "Verrerie « Amboise » - La Rochère",
+  "par": "Maison française La Rochère · Verre pressé · 2 formats à l'unité",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Amboise duo.jpeg",
+      "legende": "Verre à eau et verre à vin",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Amboise verre a vin.jpeg",
+      "legende": "Verre à vin",
+      "variante": "Verre à vin (8 € l'unité)"
+    },
+    {
+      "src": "/assets/img/Amboise verre a eau.jpeg",
+      "legende": "Verre à eau",
+      "variante": "Verre à eau (9 € l'unité)"
+    }
+  ],
+  "description": "Collection emblématique de la maison française La Rochère, inspirée des arabesques et motifs floraux de la Renaissance. Façonnés en verre pressé épais et lumineux, ces verres à pied moulé dévoilent un riche décor végétal en relief qui accroche délicatement la lumière sur la table. Proposés à l'unité en deux formats assortis, verre à vin et verre à eau, pour composer ou compléter librement son service.",
+  "tarif": "À partir de 8 € l'unité",
+  "formatsTarifs": [
+    "Verre à vin (8 € l'unité)",
+    "Verre à eau (9 € l'unité)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 103
+}

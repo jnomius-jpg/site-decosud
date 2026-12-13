@@ -23,6 +23,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Objets : les fiches contenu/objets/*.json (espace d'administration) deviennent assets/catalogue.js,
+      # les photos de téléphone trop lourdes sont redimensionnées (jamais retouchées),
+      # puis la grille de la Sélection est recalculée selon la charte couleurs.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Outils de la charte
+        run: pip install --quiet pillow numpy scikit-image
+      - name: Catalogue, photos et grille
+        run: |
+          node outils/construire-catalogue.js
+          node outils/exporter-pieces.js > /tmp/pieces.json
+          python3 outils/alleger-photos.py /tmp/pieces.json --sur-place
+          python3 outils/ordonner_grille.py /tmp/pieces.json
+          # les navigateurs rechargent le catalogue et la grille à chaque mise en ligne
+          sed -i "s/\(catalogue\|grille\)\.js?v=[A-Za-z0-9]*/\1.js?v=${GITHUB_SHA::8}/g" *.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

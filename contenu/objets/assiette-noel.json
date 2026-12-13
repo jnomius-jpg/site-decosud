@@ -1,0 +1,19 @@
+{
+  "nom": "Assiette de Noël en porcelaine",
+  "par": "Motif poinsettias & baies d'hiver",
+  "univers": [
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/assiette-noel.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Assiette en porcelaine décorée de fleurs de Noël et de baies d'hiver sur fond vert olive, pour égayer les tables de fêtes.",
+  "tarif": "13 € pièce",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 2
+}

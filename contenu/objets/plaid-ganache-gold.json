@@ -1,0 +1,23 @@
+{
+  "nom": "Plaid Ganache ou Gold",
+  "par": "130 × 180 cm",
+  "univers": [
+    "linge-et-etoffes"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/plaid-ganache-gold.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Plaid doux et enveloppant au format généreux (130 × 180 cm), décliné en teintes chaudes ganache et gold.",
+  "tarif": "59 €",
+  "coloris": [
+    "Ganache",
+    "Gold"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 77
+}

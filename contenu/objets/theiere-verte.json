@@ -1,0 +1,24 @@
+{
+  "nom": "Théière en grès vert (1 L)",
+  "par": "Grès vert mat, couvercle en céramique & filtre inox · 1 L",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Théière verte.jpeg",
+      "legende": "Vue fermée",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Théière verte ouverte.jpeg",
+      "legende": "Vue ouverte avec filtre inox",
+      "variante": ""
+    }
+  ],
+  "description": "Grande théière en grès vert mat aux lignes droites, dotée d'un couvercle en céramique claire et d'un filtre amovible en acier inoxydable intégré. Contenance 1 L.",
+  "tarif": "32 €",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 27
+}

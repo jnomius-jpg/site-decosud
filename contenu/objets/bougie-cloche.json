@@ -1,0 +1,22 @@
+{
+  "nom": "Bougie sous cloche",
+  "par": "Verre doré & ruban velours bordeaux",
+  "univers": [
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/bougie-cloche.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Bougie dans un contenant doré sous cloche en verre transparent, habillée d'un ruban en velours bordeaux.",
+  "formatsTarifs": [
+    "Petit modèle (32 €)",
+    "Grand modèle (47 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 4
+}

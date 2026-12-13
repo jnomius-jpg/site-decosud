@@ -254,6 +254,9 @@ a:hover .zoom img, .zoom:hover img { transform: scale(1.05); }
 .piece .views { position: absolute; right: 10px; bottom: 10px; z-index: 1; padding: 2px 8px; border-radius: 999px; background: rgba(252, 250, 246, .82);
   color: var(--taupe); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
 .ask-head .gift { margin-top: 12px; }
+.piece .price .stock { display: block; margin-top: 3px; font-family: var(--sans); font-style: normal; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #A4532F; }
+.piece .price .stock.seul { margin-top: 0; }
+.ask-head .ask-stock { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: #A4532F; }
 @media (max-width: 560px) { .piece .gift { top: 8px; left: 8px; font-size: 12px; padding: 3px 8px 3px 6px; } .gift .bow { width: 15px; height: 11px; } }
 .piece .name { font-size: 13.5px; font-weight: 500; margin: 14px 0 0; letter-spacing: .01em; }
 .piece .by { font-size: 13px; color: var(--taupe); margin: 2px 0 0; }

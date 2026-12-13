@@ -1,0 +1,19 @@
+{
+  "nom": "Vase en verre transparent (34 cm)",
+  "par": "Verre transparent · Ligne épurée · H. 34 cm",
+  "univers": [
+    "objets-de-decoration"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Vase 34cm en verre.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Grand vase en verre transparent aux lignes épurées, mêlant volume généreux et col droit délicat. Intemporel et lumineux, idéal pour accueillir de grands bouquets ou des feuillages élancés.",
+  "tarif": "59 €",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 70
+}

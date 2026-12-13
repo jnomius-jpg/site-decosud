@@ -1,0 +1,23 @@
+{
+  "nom": "Suspension sapin en perles",
+  "par": "Brodé à la main",
+  "univers": [
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/sapin-perles.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Suspension en forme de sapin, entièrement brodée à la main de perles et de sequins dorés.",
+  "tarif": "6 € pièce",
+  "coloris": [
+    "Vert sapin",
+    "Rouge"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 1
+}

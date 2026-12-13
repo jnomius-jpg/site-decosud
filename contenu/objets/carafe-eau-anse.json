@@ -1,0 +1,19 @@
+{
+  "nom": "Carafe à eau en verre",
+  "par": "Verre transparent · Panse généreuse & anse galbée",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Carafe a eau anse.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Carafe à eau en verre transparent aux lignes douces et intemporelles, portée par une panse généreuse, un col légèrement évasé à bec verseur pincé et une anse galbée offrant une prise en main naturelle. Un essentiel lumineux pour habiller la table du déjeuner comme du dîner, aussi à l'aise pour servir l'eau fraîche que les infusions glacées.",
+  "tarif": "21 €",
+  "cadeau": true,
+  "epuise": false,
+  "rang": 100
+}

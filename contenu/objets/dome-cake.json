@@ -1,0 +1,19 @@
+{
+  "nom": "Dôme à cake",
+  "par": "Plateau en bois foncé, cloche en verre & anse en cuir",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Dome à cak.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Plat à cake rectangulaire en bois foncé surmonté d'une cloche en verre transparent à poignée en cuir naturel. Une pièce sobre et élégante pour présenter et conserver pâtisseries ou fromages.",
+  "tarif": "49 €",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 23
+}

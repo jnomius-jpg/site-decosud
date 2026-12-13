@@ -1,0 +1,45 @@
+{
+  "nom": "Carnets en tissu du Ghana",
+  "par": "Tissu du Ghana & élastique · 4 motifs",
+  "univers": [
+    "couleurs-du-sud"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/carnet-ghana-jaune.jpeg",
+      "legende": "Vagues jaune & brun",
+      "variante": "Vagues jaune & brun"
+    },
+    {
+      "src": "/assets/img/carnet-ghana-rose-orange.jpeg",
+      "legende": "Géométrique rose & orange",
+      "variante": "Géométrique rose & orange"
+    },
+    {
+      "src": "/assets/img/carnet-ghana-fuchsia-jaune.jpeg",
+      "legende": "Triangles fuchsia & jaune",
+      "variante": "Triangles fuchsia & jaune"
+    },
+    {
+      "src": "/assets/img/carnet-ghana-vert.jpeg",
+      "legende": "Végétal vert & bordeaux",
+      "variante": "Végétal vert & bordeaux"
+    },
+    {
+      "src": "/assets/img/carnet-ghana-interieur.jpeg",
+      "legende": "Vue intérieure, pages lignées datables",
+      "variante": ""
+    }
+  ],
+  "description": "Carnet habillé d'un tissu du Ghana aux motifs graphiques et lumineux, maintenu par un élastique noir. Intérieur à pages lignées datables, décliné en quatre imprimés.",
+  "tarif": "21 € l'unité",
+  "motifs": [
+    "Vagues jaune & brun",
+    "Géométrique rose & orange",
+    "Triangles fuchsia & jaune",
+    "Végétal vert & bordeaux"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 61
+}

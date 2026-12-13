@@ -1,0 +1,23 @@
+{
+  "nom": "Bol à thé « La Sardine »",
+  "par": "Céramique faite main à Cassis · Double cuisson · 25 coloris",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Couverture Bol à thé.jpeg",
+      "legende": "Duo Blanc & Green curry",
+      "variante": ""
+    }
+  ],
+  "description": "Bol à thé monté sur un délicat petit pied, façonné à la main à Cassis par La Sardine. Agréable au creux des mains et rehaussé d'un fin filet de terre brute sur le bord, il accueille thés, infusions, bouillons ou desserts.",
+  "tarif": "18 € l'unité",
+  "cadeau": false,
+  "epuise": false,
+  "nuancier": {
+    "Blanc": "assets/img/Bol à thé blanc.jpeg",
+    "Green curry": "assets/img/Bol à thé green curry.jpeg"
+  },
+  "rang": 41
+}

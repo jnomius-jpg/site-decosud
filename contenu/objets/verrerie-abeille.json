@@ -1,0 +1,45 @@
+{
+  "nom": "Verrerie « Abeille » - La Rochère",
+  "par": "Maison française La Rochère · Verre pressé · 4 formats à l'unité",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Abeille 4 formats.jpeg",
+      "legende": "Les 4 formats réunis",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Abeille gobelet.jpeg",
+      "legende": "Gobelet",
+      "variante": "Gobelet (8 € l'unité)"
+    },
+    {
+      "src": "/assets/img/Abeille verre a vin.jpeg",
+      "legende": "Verre à vin",
+      "variante": "Verre à vin (8 € l'unité)"
+    },
+    {
+      "src": "/assets/img/Abeille verre a eau.jpeg",
+      "legende": "Verre à eau",
+      "variante": "Verre à eau (9 € l'unité)"
+    },
+    {
+      "src": "/assets/img/Abeille long drink.jpeg",
+      "legende": "Long drink",
+      "variante": "Long drink (9 € l'unité)"
+    }
+  ],
+  "description": "Collection iconique de la maison française La Rochère, plus ancienne verrerie d'art de France. Façonnés en verre pressé épais et lumineux, ces verres intemporels sont ponctués de quatre abeilles sculptées en relief et posés sur un pied moulé ou un talon généreux. Proposés à l'unité en quatre silhouettes complémentaires (gobelet, verre à vin, verre à eau sur pied et grand verre long drink) pour composer ou compléter librement sa table du quotidien comme des grands jours.",
+  "tarif": "À partir de 8 € l'unité",
+  "formatsTarifs": [
+    "Gobelet (8 € l'unité)",
+    "Verre à vin (8 € l'unité)",
+    "Verre à eau (9 € l'unité)",
+    "Long drink (9 € l'unité)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 102
+}

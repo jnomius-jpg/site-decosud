@@ -1,0 +1,32 @@
+{
+  "nom": "Bougie parfumée",
+  "par": "La Bastide des Senteurs · Cire végétale & parfums de Grasse",
+  "univers": [
+    "matieres-et-lumieres",
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Bougie parfumée.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Bougie parfumée coulée en cire végétale avec mèche en coton et parfums de Grasse (La Bastide des Senteurs, Saint-Rémy-de-Provence). Présentée dans un verre noir orné d'un médaillon doré et livrée dans son coffret, déclinée en dix senteurs.",
+  "tarif": "39 €",
+  "senteurs": [
+    "Basilic menthe",
+    "Figue de Provence",
+    "Velours musqué",
+    "Feuille de tomate",
+    "Oud d'Orient",
+    "Nuage de coton",
+    "Cachemire & Soie",
+    "Escale marine",
+    "Fleur d'oranger",
+    "Massif des Alpilles"
+  ],
+  "cadeau": true,
+  "epuise": false,
+  "rang": 55
+}

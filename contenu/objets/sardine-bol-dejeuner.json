@@ -1,0 +1,23 @@
+{
+  "nom": "Grand bol déjeuner « La Sardine »",
+  "par": "Céramique faite main à Cassis · Ø 14 × H. 8,5 cm · 25 coloris",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/bols-dejeuner-la-sardine-ficelle-herbe.jpeg",
+      "legende": "Duo Ficelle & Herbe",
+      "variante": ""
+    }
+  ],
+  "description": "Grand bol déjeuner (environ Ø 14 × H. 8,5 cm) façonné à la main à Cassis par La Sardine. Sa contenance généreuse et ses lignes pures en font le compagnon idéal du petit-déjeuner comme d'un velouté du soir.",
+  "tarif": "19 € l'unité",
+  "cadeau": false,
+  "epuise": false,
+  "nuancier": {
+    "Ficelle": true,
+    "Herbe": true
+  },
+  "rang": 45
+}

@@ -1,0 +1,23 @@
+{
+  "nom": "Saladier conique « La Sardine »",
+  "par": "Céramique faite main à Cassis · Ø 22 × H. 9 cm · 25 coloris",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/saladier-conique-la-sardine-ficelle-lagon-profil.jpeg",
+      "legende": "Duo Ficelle & Lagon, de profil",
+      "variante": ""
+    }
+  ],
+  "description": "Saladier à la silhouette conique évasée (environ Ø 22 × H. 9 cm) façonné à la main à Cassis par La Sardine. Ses stries de tournage intérieures captent la lumière et subliment les salades et plats à partager.",
+  "tarif": "46 € l'unité",
+  "cadeau": false,
+  "epuise": false,
+  "nuancier": {
+    "Ficelle": true,
+    "Lagon": "assets/img/saladier-conique-la-sardine-lagon.jpeg"
+  },
+  "rang": 46
+}

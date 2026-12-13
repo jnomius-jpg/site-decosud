@@ -1,0 +1,52 @@
+{
+  "nom": "Bougies chandelles colorées",
+  "par": "Cire légèrement givrée · Mèche coton · Palette de teintes",
+  "univers": [
+    "matieres-et-lumieres"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/bougies-chandelles-colorees-tons-naturels-camel.jpeg",
+      "legende": "Camaïeu naturel, sable & camel",
+      "variante": "Tons naturels & camel"
+    },
+    {
+      "src": "/assets/img/bougies-chandelles-colorees-anthracite-ardoise.jpeg",
+      "legende": "Camaïeu anthracite, gris & ardoise",
+      "variante": "Anthracite & ardoise"
+    },
+    {
+      "src": "/assets/img/bougies-chandelles-colorees-bordeaux-ocre.jpeg",
+      "legende": "Camaïeu bordeaux & ocre",
+      "variante": "Bordeaux & ocre"
+    },
+    {
+      "src": "/assets/img/bougies-chandelles-colorees-rose-orange.jpeg",
+      "legende": "Camaïeu rose poudré, mauve & orange",
+      "variante": "Rose & orange"
+    },
+    {
+      "src": "/assets/img/bougies-chandelles-colorees-bleu-cobalt.jpeg",
+      "legende": "Camaïeu bleu cobalt & bleu grisé",
+      "variante": "Bleu cobalt & grisé"
+    },
+    {
+      "src": "/assets/img/bougies-chandelles-colorees-vert-sauge-foret.jpeg",
+      "legende": "Camaïeu vert sauge, forêt & anis",
+      "variante": "Vert sauge & forêt"
+    }
+  ],
+  "description": "Bougies chandelles effilées à la cire légèrement givrée et aux longues mèches en coton tressé, déclinées dans une riche palette de teintes sourdes ou solaires. Vendues à l'unité pour composer des harmonies de couleurs sur mesure au fil des saisons.",
+  "tarif": "2,90 € pièce",
+  "camaieux": [
+    "Tons naturels & camel",
+    "Anthracite & ardoise",
+    "Bordeaux & ocre",
+    "Rose & orange",
+    "Bleu cobalt & grisé",
+    "Vert sauge & forêt"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 56
+}

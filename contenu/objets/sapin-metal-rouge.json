@@ -1,0 +1,22 @@
+{
+  "nom": "Sapin décoratif en métal rouge et bois",
+  "par": "Métal rouge & bois brut · 2 hauteurs",
+  "univers": [
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Sapin metal rouge.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Sapin décoratif à poser composé d'une silhouette étoilée en métal rouge montée sur une branche et un rondin de bois naturel avec écorce. À disposer seul ou en duo sur une console, un buffet ou près du sapin.",
+  "formatsTarifs": [
+    "Petit modèle, 46 cm (14 €)",
+    "Grand modèle, 60 cm (22 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 8
+}

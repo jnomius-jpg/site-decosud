@@ -1,0 +1,20 @@
+{
+  "nom": "Plat ovale Poisson",
+  "par": "Céramique blanche en relief",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/plat-poisson.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Grand plat de service ovale en céramique émaillée blanche, délicatement sculpté d'un motif poisson en relief.",
+  "tarif": "42 €",
+  "cadeau": false,
+  "epuise": false,
+  "coupDeCoeur": 4,
+  "rang": 16
+}

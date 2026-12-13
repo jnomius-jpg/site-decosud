@@ -1,0 +1,19 @@
+{
+  "nom": "Paire de bougies dorées LED",
+  "par": "Finition dorée texturée · La paire",
+  "univers": [
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/bougies doré led.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Paire de grands cierges LED à finition dorée texturée et flamme vacillante. Fonctionne avec 2 piles AAA (LR03) par bougie.",
+  "tarif": "16 € la paire",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 7
+}

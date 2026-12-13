@@ -1,0 +1,24 @@
+{
+  "nom": "Ramequin « La Sardine »",
+  "par": "Céramique faite main à Cassis · Double cuisson · 25 coloris",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Couverture Ramequins la Sardine.jpeg",
+      "legende": "Trio Griotte, Goyave & Terracotta",
+      "variante": ""
+    }
+  ],
+  "description": "Ramequin évasé façonné à la main à Cassis par La Sardine. Sa silhouette nette et lumineuse accompagne aussi bien les mises en bouche de l'apéritif que les sauces, condiments ou desserts individuels.",
+  "tarif": "18 € l'unité",
+  "cadeau": false,
+  "epuise": false,
+  "nuancier": {
+    "Griotte": "assets/img/Ramequin couleur Griotte.jpeg",
+    "Goyave": "assets/img/Ramequin couleur Goyave.jpeg",
+    "Terracotta": "assets/img/Ramequin couleur Terracotta.jpeg"
+  },
+  "rang": 40
+}

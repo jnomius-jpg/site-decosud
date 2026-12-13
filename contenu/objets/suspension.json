@@ -1,0 +1,20 @@
+{
+  "nom": "Suspension en verre et cristal",
+  "par": "Fait main",
+  "univers": [
+    "matieres-et-lumieres"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/cc-suspension.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Suspension en verre et cristal façonnée à la main, dont les pampilles captent et diffusent la lumière avec douceur.",
+  "tarif": "595 €",
+  "cadeau": false,
+  "epuise": false,
+  "coupDeCoeur": 2,
+  "rang": 49
+}

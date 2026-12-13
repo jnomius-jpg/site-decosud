@@ -1,0 +1,23 @@
+{
+  "nom": "Nappe « Monza »",
+  "par": "Lin et coton · 160 × 250 cm · 2 coloris",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Nappe MONZA.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Grande nappe assortie de la gamme Monza en lin et coton (160 × 250 cm), encadrée sur tout son pourtour d'un large galon tissé. Son tombé souple et texturé habille les grandes tablées d'une élégance naturelle et sans apprêt, déclinée en blanc ou en gold.",
+  "tarif": "105 €",
+  "coloris": [
+    "Blanc",
+    "Gold"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 36
+}

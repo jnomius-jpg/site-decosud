@@ -1,0 +1,33 @@
+{
+  "nom": "Beurrier à eau en grès",
+  "par": "Grès émaillé · Conservation naturelle · 2 coloris",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Beurrier à eau en grès.jpeg",
+      "legende": "Les 2 coloris",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Beurrier à eau en grès vert.jpeg",
+      "legende": "Coloris Vert",
+      "variante": "Vert"
+    },
+    {
+      "src": "/assets/img/Beurrier à eau en grès blanc.jpeg",
+      "legende": "Coloris Blanc",
+      "variante": "Blanc"
+    }
+  ],
+  "description": "Beurrier conservateur traditionnel à eau en grès émaillé, orné de l'inscription BEURRE en relief, qui permet de conserver le beurre tendre et frais à température ambiante. Disponible en vert olive ou blanc moucheté.",
+  "tarif": "30 € l'unité",
+  "coloris": [
+    "Vert",
+    "Blanc"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 32
+}

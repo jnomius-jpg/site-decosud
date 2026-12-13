@@ -1,0 +1,23 @@
+{
+  "nom": "Crèche complète en résine",
+  "par": "Aspect bois blanchi & détails dorés",
+  "univers": [
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/creche-resine.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Crèche en résine à l'aspect bois sculpté, rehaussée de touches dorées. Réunit Marie, Joseph, l'enfant Jésus, l'ange et les trois Rois mages.",
+  "tarif": "109 €",
+  "formats": [
+    "Ensemble complet (7 pièces)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "coupDeCoeur": 6,
+  "rang": 0
+}

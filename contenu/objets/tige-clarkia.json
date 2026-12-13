@@ -1,0 +1,19 @@
+{
+  "nom": "Tige de 3 fleurs Clarkia",
+  "par": "Tissu rouge & liseré doré",
+  "univers": [
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/tige-clarkia.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Tige garnie de trois fleurs Clarkia en tissu rouge profond bordé d'un fil doré, idéale en centre de table ou en vase.",
+  "tarif": "22 € la tige",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 3
+}

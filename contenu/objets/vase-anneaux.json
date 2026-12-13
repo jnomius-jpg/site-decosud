@@ -1,0 +1,22 @@
+{
+  "nom": "Vase en grès à anneaux",
+  "par": "Grès texturé écru · 1 ou 2 anneaux",
+  "univers": [
+    "objets-de-decoration"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Vase en grès 1 ou 2 anneaux. 16€ 1 anneau 20€ 2 anneaux.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Vase sculptural en grès écru à la finition légèrement texturée, ajouré d'un ou deux anneaux superposés. À disposer seul ou en duo, vide ou accompagné de quelques tiges séchées.",
+  "formatsTarifs": [
+    "Modèle 1 anneau (16 €)",
+    "Modèle 2 anneaux (20 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 67
+}

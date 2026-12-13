@@ -1,0 +1,82 @@
+{
+  "nom": "Serviettes en papier illustrées",
+  "par": "Papier imprimé · 10 motifs au choix · Le paquet",
+  "univers": [
+    "arts-de-la-table",
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/serviettes-papier-illustrees-motifs-deco-sud.jpeg",
+      "legende": "Sélection de motifs, baies d'églantier au premier plan",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/serviettes-papier-baies-eglantier.jpeg",
+      "legende": "Baies d'églantier",
+      "variante": "Baies d'églantier"
+    },
+    {
+      "src": "/assets/img/serviettes-papier-champagne-feux-artifice.jpeg",
+      "legende": "Champagne & feux d'artifice",
+      "variante": "Champagne & feux d'artifice"
+    },
+    {
+      "src": "/assets/img/serviettes-papier-happy-new-year.jpeg",
+      "legende": "Happy New Year",
+      "variante": "Happy New Year"
+    },
+    {
+      "src": "/assets/img/serviettes-papier-couronne-noel.jpeg",
+      "legende": "Couronne de Noël",
+      "variante": "Couronne de Noël"
+    },
+    {
+      "src": "/assets/img/serviettes-papier-sapin-etoile-dore.jpeg",
+      "legende": "Sapin étoilé doré",
+      "variante": "Sapin étoilé doré"
+    },
+    {
+      "src": "/assets/img/serviettes-papier-feuillage-taupe.jpeg",
+      "legende": "Feuillage taupe",
+      "variante": "Feuillage taupe"
+    },
+    {
+      "src": "/assets/img/serviettes-papier-jardin-fleuri-oiseau.jpeg",
+      "legende": "Jardin fleuri & oiseau",
+      "variante": "Jardin fleuri & oiseau"
+    },
+    {
+      "src": "/assets/img/serviettes-papier-feuilles-vert-sauge.jpeg",
+      "legende": "Grandes feuilles vert sauge",
+      "variante": "Grandes feuilles vert sauge"
+    },
+    {
+      "src": "/assets/img/serviettes-papier-poisson-bleu.jpeg",
+      "legende": "Poisson bleu",
+      "variante": "Poisson bleu"
+    },
+    {
+      "src": "/assets/img/serviettes-papier-homard-rouge.jpeg",
+      "legende": "Homard rouge",
+      "variante": "Homard rouge"
+    }
+  ],
+  "description": "Collection de serviettes en papier illustrées aux motifs festifs, botaniques ou marins : couronne de houx, sapin étoilé doré, réveillon, feuillages délicats, fleurs sauvages, poisson ou homard. Une touche graphique et soignée pour dresser une table de fête comme un déjeuner d'été.",
+  "tarif": "5 € le paquet",
+  "modeles": [
+    "Baies d'églantier",
+    "Champagne & feux d'artifice",
+    "Happy New Year",
+    "Couronne de Noël",
+    "Sapin étoilé doré",
+    "Feuillage taupe",
+    "Jardin fleuri & oiseau",
+    "Grandes feuilles vert sauge",
+    "Poisson bleu",
+    "Homard rouge"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 38
+}

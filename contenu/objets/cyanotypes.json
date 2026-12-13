@@ -1,0 +1,21 @@
+{
+  "nom": "Cyanotypes",
+  "par": "Artiste de La Cadière",
+  "univers": [
+    "couleurs-du-sud"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/cc-cyanotypes.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Tirages originaux réalisés par un artiste de La Cadière-d'Azur. Chaque pièce est singulière : précisez vos envies dans votre message, Lucie vous enverra les modèles disponibles en boutique.",
+  "formats": [
+    "Plusieurs tirages et formats disponibles en boutique"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 58
+}

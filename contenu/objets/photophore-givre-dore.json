@@ -1,0 +1,20 @@
+{
+  "nom": "Photophore en verre givré & feuillage doré",
+  "par": "Verre texturé céladon · Nervures dorées en relief",
+  "univers": [
+    "matieres-et-lumieres",
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Photophore givre dore.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Photophore cylindrique en verre texturé subtilement givré aux nuances vert céladon, parcouru de nervures végétales dorées en relief et souligné d'un fin liseré or sur le buvant. Une fois éclairé d'une bougie chauffe-plat, son grain sablé filtre la flamme pour diffuser une lueur douce et chaleureuse sur une table de fête comme sur une console.",
+  "tarif": "12 €",
+  "cadeau": true,
+  "epuise": false,
+  "rang": 88
+}

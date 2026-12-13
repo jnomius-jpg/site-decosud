@@ -1,0 +1,22 @@
+{
+  "nom": "Bougeoir en marbre",
+  "par": "Marbre naturel · Volumes géométriques",
+  "univers": [
+    "matieres-et-lumieres"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Bougeoir en marbre.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Bougeoir sculptural composé de formes géométriques empilées en marbre naturel veiné. À poser seul ou en duo sur une table, une cheminée ou une console.",
+  "formatsTarifs": [
+    "Petit modèle, marbre terre (47 €)",
+    "Grand modèle, marbre blanc (49 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 53
+}

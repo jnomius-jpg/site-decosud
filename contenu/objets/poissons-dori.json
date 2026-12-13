@@ -1,0 +1,24 @@
+{
+  "nom": "Collection « Dori », poissons en grès émaillé",
+  "par": "Grès émaillé bleu profond & vert céladon · 4 formats",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Poisson en grès.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Série de plats et coupelles en forme de poisson en grès émaillé, mêlant un bord vert céladon à un cœur bleu outremer intense. Déclinée en quatre formats à associer pour les apéritifs et les grandes tablées d'été.",
+  "formatsTarifs": [
+    "Plat de service (41 €)",
+    "Plat de service long (49 €)",
+    "Coupelle ronde (17 €)",
+    "Coupelle longue (15 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 29
+}

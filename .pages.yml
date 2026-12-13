@@ -1,0 +1,141 @@
+# Espace d'administration du site Déco Sud (Pages CMS : https://app.pagescms.org)
+# Lucie y ajoute, modifie, retire les objets et les marque « Plus en stock », depuis son téléphone.
+# Chaque enregistrement crée une fiche contenu/objets/<id>.json ; la mise en ligne refait
+# assets/catalogue.js et la grille de la Sélection (voir .github/workflows/mise-en-ligne.yml).
+# Champs rares (nuancier La Sardine, teintes propres, cadrage, rang) : absents du formulaire,
+# mais conservés tels quels dans les fiches grâce à content.merge.
+
+settings:
+  content:
+    merge: true
+  commit:
+    templates:
+      create: "Objet ajouté : {path}"
+      update: "Objet modifié : {path}"
+      delete: "Objet retiré : {path}"
+
+media:
+  - name: photos
+    label: Photos
+    input: assets/img
+    output: /assets/img
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 20MB
+
+content:
+  - name: objets
+    label: Objets de la boutique
+    type: collection
+    path: contenu/objets
+    format: json
+    filename: "{primary}.json"
+    create:
+      label: Ajouter un objet
+    view:
+      primary: nom
+      fields: [nom, tarif, epuise]
+      search: [nom, par, description]
+      sort: [nom]
+      default:
+        sort: nom
+        order: asc
+    fields:
+      - name: photos
+        label: Photos
+        description: "La **première** photo est celle de la grille. Les suivantes se parcourent avec les flèches. Photos d'origine, jamais retouchées."
+        type: object
+        list: { min: 1, collapsible: { collapsed: true, summary: "Photo {index}. {legende}" } }
+        fields:
+          - name: src
+            label: Photo
+            type: image
+            required: true
+            options: { media: photos }
+          - name: legende
+            label: Légende (facultatif)
+            type: string
+            description: "Ex. Détail de la matière, Vue de dessus."
+          - name: variante
+            label: Coloris ou modèle montré (facultatif)
+            type: string
+            description: "Écrire exactement un des coloris ou modèles plus bas : un clic sur ce coloris affichera cette photo."
+      - name: nom
+        label: Nom de l'objet
+        type: string
+        required: true
+        description: "Ex. Carafe en verre recyclé"
+      - name: par
+        label: Sous-titre
+        type: string
+        description: "Matière, provenance, dimensions. Ex. Céramique mate · H. 31 cm"
+      - name: univers
+        label: Univers
+        type: select
+        required: true
+        options:
+          multiple: true
+          values:
+            - { value: noel, label: Noël }
+            - { value: arts-de-la-table, label: Arts de la table }
+            - { value: matieres-et-lumieres, label: Matières & lumières }
+            - { value: couleurs-du-sud, label: Couleurs du Sud }
+            - { value: objets-de-decoration, label: Objets de décoration }
+            - { value: linge-et-etoffes, label: Linge & étoffes }
+      - name: description
+        label: Description
+        type: text
+        description: "1 ou 2 phrases, dans la voix de la boutique."
+      - name: tarif
+        label: Prix
+        type: string
+        description: "Ex. 29 €, 13 € l'unité. Laisser vide si les formats ont chacun leur prix (champ suivant)."
+      - name: formatsTarifs
+        label: Formats avec leur prix (facultatif)
+        type: string
+        list: true
+        description: "Un format par ligne, prix entre parenthèses. Ex. Petit modèle, 27 cm (39 €)"
+      - name: coloris
+        label: Coloris (facultatif)
+        type: string
+        list: true
+        description: "Un coloris par ligne. Ex. Vert sapin"
+      - name: epuise
+        label: Plus en stock
+        type: boolean
+        default: false
+        description: "Affiche « Plus en stock » sur le site. L'objet reste visible, on peut demander à être prévenu de son retour."
+      - name: cadeau
+        label: Idée cadeau
+        type: boolean
+        default: false
+        description: "Ajoute le petit nœud rouge « Idée cadeau »."
+      - name: cadeauLibelle
+        label: Texte du badge cadeau (facultatif)
+        type: string
+        description: "Seulement pour remplacer « Idée cadeau ». Ex. Idée cadeau · Secret Santa"
+      - name: coupDeCoeur
+        label: Coup de cœur sur l'accueil (facultatif)
+        type: number
+        description: "1, 2, 3… = place dans les coups de cœur de l'accueil. Vide = pas sur l'accueil."
+      - name: formats
+        label: Formats sans prix différent (facultatif)
+        type: string
+        list: true
+        description: "Un format par ligne. Ex. Verre à eau"
+      - name: modeles
+        label: Modèles (facultatif)
+        type: string
+        list: true
+      - name: motifs
+        label: Motifs (facultatif)
+        type: string
+        list: true
+      - name: senteurs
+        label: Senteurs (facultatif)
+        type: string
+        list: true
+      - name: camaieux
+        label: Camaïeux (facultatif)
+        type: string
+        list: true

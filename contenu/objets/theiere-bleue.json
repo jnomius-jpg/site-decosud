@@ -1,0 +1,24 @@
+{
+  "nom": "Théière en grès bleu mat (75 cl)",
+  "par": "Grès bleu mat, couvercle en bois & filtre inox · 75 cl",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Théière bleu mat.jpeg",
+      "legende": "Vue fermée",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Théière bleu mat ouverte.jpeg",
+      "legende": "Vue ouverte avec filtre inox",
+      "variante": ""
+    }
+  ],
+  "description": "Théière en grès bleu profond au fini mat, coiffée d'un couvercle en bois naturel et équipée d'un filtre amovible en acier inoxydable pour le thé en vrac. Contenance 75 cl.",
+  "tarif": "30 €",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 26
+}

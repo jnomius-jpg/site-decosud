@@ -1,0 +1,25 @@
+{
+  "nom": "Ensemble de 4 coquetiers",
+  "par": "Céramique motif feuillage · Coffret cadeau",
+  "univers": [
+    "noel",
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Ensemble de 4 coquetiers. 1.jpeg",
+      "legende": "Présentation avec coffret cadeau",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/Ensemble de 4 coquetiers. 2.jpeg",
+      "legende": "Vue rapprochée des 4 coquetiers",
+      "variante": ""
+    }
+  ],
+  "description": "Coffret cadeau réunissant quatre coquetiers en céramique sculptée façon feuilles de chou (deux vert céladon et deux blanc cassé), livrés dans leur boîte rayée dorée nouée d'un ruban en raphia. Une attention prête à offrir pour les fêtes ou les petits-déjeuners du dimanche.",
+  "tarif": "16 € le coffret de 4",
+  "cadeau": true,
+  "epuise": false,
+  "rang": 31
+}

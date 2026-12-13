@@ -1,0 +1,23 @@
+{
+  "nom": "Radassier, banc du début XIXᵉ",
+  "par": "Pièce ancienne, région d'Avignon",
+  "univers": [
+    "matieres-et-lumieres"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/cc-radassier.jpg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Authentique radassier provençal du début du XIXᵉ siècle, chiné en région d'Avignon. Structure en bois patiné et assise paillée.",
+  "tarif": "800 €",
+  "formats": [
+    "Pièce unique"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "coupDeCoeur": 1,
+  "rang": 48
+}

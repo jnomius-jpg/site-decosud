@@ -1,0 +1,34 @@
+{
+  "nom": "Vase haut « Azur » en céramique",
+  "par": "Poterie émaillée réactive · Nuances azur, ocre & brun · H. 50,5 à 93 cm",
+  "univers": [
+    "objets-de-decoration"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Vase Azur MM.jpeg",
+      "legende": "Moyen modèle, H. 72 cm",
+      "variante": "Moyen modèle - MM, H. 72 × L. 33 cm, 13,49 kg (169 €)"
+    },
+    {
+      "src": "/assets/img/Vase Azur PM.jpeg",
+      "legende": "Petit modèle, H. 50,5 cm",
+      "variante": "Petit modèle - PM, H. 50,5 × L. 33,5 cm, 9,1 kg (89 €)"
+    },
+    {
+      "src": "/assets/img/Vase Azur duo.jpeg",
+      "legende": "Petit et moyen modèles réunis",
+      "variante": ""
+    }
+  ],
+  "description": "Jarre monumentale en poterie au galbe ample, habillée d'un émail réactif aux nuances azur, vert-bleu minéral et ocre glissant sur une base sombre et texturée. Façonnée pour structurer une entrée, un angle de salon ou une terrasse abritée, elle se décline en trois hauteurs généreuses dont le poids témoigne de la densité de la terre. À exposer seule comme pièce sculpturale ou garnie de hauts branchages séchés.",
+  "tarif": "À partir de 89 €",
+  "formatsTarifs": [
+    "Petit modèle - PM, H. 50,5 × L. 33,5 cm, 9,1 kg (89 €)",
+    "Moyen modèle - MM, H. 72 × L. 33 cm, 13,49 kg (169 €)",
+    "Grand modèle - GM, H. 93 × L. 35 cm, 18,78 kg (259 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 96
+}

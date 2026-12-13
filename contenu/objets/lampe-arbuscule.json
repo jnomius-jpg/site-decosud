@@ -1,0 +1,21 @@
+{
+  "nom": "Lampe à poser « Arbuscule » en résine",
+  "par": "Résine texturée ivoire · Lumière diffuse · Pièce sculpturale",
+  "univers": [
+    "matieres-et-lumieres",
+    "objets-de-decoration"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Lampe Arbuscule.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Lampe à poser sculpturale en résine texturée blanc ivoire, inspirée d'une concrétion marine ou d'un bouquet de coraux tubulaires finement striés. Une fois allumée, sa matière translucide filtre l'ampoule de l'intérieur pour diffuser une lumière chaude, ambrée et enveloppante, créant un point focal poétique sur une console, une bibliothèque ou une table de chevet.",
+  "tarif": "85 €",
+  "cadeau": false,
+  "epuise": false,
+  "coupDeCoeur": 3,
+  "rang": 95
+}

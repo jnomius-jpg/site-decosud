@@ -1,0 +1,19 @@
+{
+  "nom": "Boule de Noël baroque",
+  "par": "Arabesques ajourées & paillettes dorées · L'unité",
+  "univers": [
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Boule de Noël baroque.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Boule de Noël ajourée aux volutes baroques habillée de paillettes dorées, qui laisse filtrer la lumière des guirlandes du sapin. Vendue à l'unité.",
+  "tarif": "2 € l'unité",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 14
+}

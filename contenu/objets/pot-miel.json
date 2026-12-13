@@ -1,0 +1,19 @@
+{
+  "nom": "Pot à miel en verre",
+  "par": "Verre côtelé & cuillère assortie",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Pot à miel.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Pot à miel en verre transparent côtelé façon ruche, livré avec sa cuillère à miel en verre et son couvercle surmonté d'une petite abeille.",
+  "tarif": "16 €",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 25
+}

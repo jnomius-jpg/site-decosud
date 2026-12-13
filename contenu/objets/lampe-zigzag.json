@@ -1,0 +1,19 @@
+{
+  "nom": "Lampe « Zigzag » terracotta",
+  "par": "Métal mat terracotta",
+  "univers": [
+    "matieres-et-lumieres"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Lampe zigzag.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Lampe à poser en métal mat couleur terracotta, au pied ondulé plein de caractère et à l'abat-jour coupole. Diffuse une lumière douce et chaleureuse le soir venu.",
+  "tarif": "89 €",
+  "cadeau": false,
+  "epuise": false,
+  "rang": 52
+}

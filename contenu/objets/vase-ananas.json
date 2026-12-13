@@ -1,0 +1,33 @@
+{
+  "nom": "Vase ananas en verre teinté",
+  "par": "Verre épais moulé · Dégradé vert mousse & fumé · H. 20 cm ou 24 cm",
+  "univers": [
+    "objets-de-decoration"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Vase ananas duo.jpeg",
+      "legende": "Duo grand et petit modèle",
+      "variante": ""
+    },
+    {
+      "src": "/assets/img/ananas PM.jpeg",
+      "legende": "Petit modèle, H. 20 cm",
+      "variante": "Petit modèle - PM, H. 20 cm (29 €)"
+    },
+    {
+      "src": "/assets/img/ananas GM.jpeg",
+      "legende": "Grand modèle, H. 24 cm",
+      "variante": "Grand modèle - GM, H. 24 cm (39 €)"
+    }
+  ],
+  "description": "Vase sculptural en verre épais moulé façonné en silhouette d'ananas, avec un travail d'écailles facettées qui accrochent la lumière et un col découpé en couronne. Sa teinte nuancée mêle le vert mousse profond à des reflets fumés et ambrés. Décliné en deux hauteurs (20 cm et 24 cm) à exposer seul, garni de quelques tiges séchées ou en duo.",
+  "tarif": "À partir de 29 €",
+  "formatsTarifs": [
+    "Petit modèle - PM, H. 20 cm (29 €)",
+    "Grand modèle - GM, H. 24 cm (39 €)"
+  ],
+  "cadeau": false,
+  "epuise": false,
+  "rang": 86
+}

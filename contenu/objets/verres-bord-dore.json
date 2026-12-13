@@ -1,0 +1,24 @@
+{
+  "nom": "Série de verres à bord doré",
+  "par": "Verre fin & liseré doré · 3 formats",
+  "univers": [
+    "arts-de-la-table",
+    "noel"
+  ],
+  "photos": [
+    {
+      "src": "/assets/img/Serie de verre bord dore.jpeg",
+      "legende": "",
+      "variante": ""
+    }
+  ],
+  "description": "Verres transparents soulignés d'un fin liseré doré sur le buvant. Vendus à l'unité en trois formats pour habiller aussi bien une table de fête qu'un dîner d'été.",
+  "formatsTarifs": [
+    "Gobelet (11 €)",
+    "Flûte à champagne (12 €)",
+    "Verre à vin (13 €)"
+  ],
+  "cadeau": true,
+  "epuise": false,
+  "rang": 18
+}
