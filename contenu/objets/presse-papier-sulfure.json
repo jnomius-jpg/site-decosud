@@ -1,0 +1,28 @@
+{
+  "photos": [
+    {
+      "src": "/assets/img/img-7853.jpeg",
+      "legende": "Sulfure meduse ",
+      "variante": "vert"
+    },
+    {
+      "src": "/assets/img/img-7854.jpeg",
+      "legende": "sulfure meduse",
+      "variante": "brun"
+    },
+    {
+      "src": "/assets/img/img-7852.jpeg",
+      "legende": "sulfure meduse",
+      "variante": "bleu"
+    }
+  ],
+  "nom": "presse papier / sulfure",
+  "par": "en verre souffle",
+  "univers": [
+    "objets-de-decoration"
+  ],
+  "description": "sulfure. Existe 3 coloris: vert, bleu ou brun.",
+  "tarif": "18",
+  "epuise": false,
+  "cadeau": true
+}
