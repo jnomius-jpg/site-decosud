@@ -1,0 +1,21 @@
+{
+  "photos": [
+    {
+      "src": "/assets/img/img-7849.jpeg",
+      "legende": "PRESSE AGRUME EN MARBRE",
+      "variante": "MARBRE GRIS"
+    },
+    {
+      "src": "/assets/img/img-7850.jpeg"
+    }
+  ],
+  "nom": "presse agrumes",
+  "par": "marbre gris",
+  "univers": [
+    "arts-de-la-table"
+  ],
+  "description": "un objet a ne plus cacher dans les placards. Ce presse agrumes se montre et fera parti intégrante de votre décoration dans la cuisine ",
+  "tarif": "69",
+  "epuise": false,
+  "cadeau": false
+}
